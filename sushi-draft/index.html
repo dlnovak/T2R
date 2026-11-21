@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sushi Go — Online</title>
+<title>Sushi Draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -450,7 +450,7 @@ function chipsHTML(tab){
 function menuHTML(msg){
  const params=new URLSearchParams(location.search);const room=(params.get('room')||'').toUpperCase();
  return `<div class="wrap"><a class="back" href="../">← All games</a><div class="menu">
-  <div><div class="floaty"><span>🍣</span><span>🍤</span><span>🥟</span><span>🍮</span><span>🥢</span></div><h1 class="logo">Sushi <span>Go!</span></h1><p class="sub">Pick a card, pass the rest. Online for 2–5 players.</p></div>
+  <div><div class="floaty"><span>🍣</span><span>🍤</span><span>🥟</span><span>🍮</span><span>🥢</span></div><h1 class="logo">Sushi <span>Draft</span></h1><p class="sub">Pick a card, pass the rest. Online for 2–5 players.</p></div>
   ${msg?`<div class="panel">${esc(msg)}</div>`:`
   <div class="panel col">
    <div class="label">Your name</div>
@@ -469,7 +469,7 @@ function lobbyHTML(){
  const v=view,link=location.origin+location.pathname+'?room='+v.code;
  const online=v.net==='online';
  return `<div class="wrap"><div class="menu">
-  <div class="floaty"><span>🍣</span><span>🍤</span><span>🥟</span><span>🍮</span><span>🥢</span></div><h1 class="logo">Sushi <span>Go!</span></h1>
+  <div class="floaty"><span>🍣</span><span>🍤</span><span>🥟</span><span>🍮</span><span>🥢</span></div><h1 class="logo">Sushi <span>Draft</span></h1>
   <div class="panel col">
    <div class="label">Room code</div>
    <div class="code">${esc(v.code||'—')}</div>

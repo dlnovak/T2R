@@ -4,11 +4,12 @@ Browser board games. Open `index.html` to pick a game.
 
 | Game | Folder |
 |---|---|
-| Ticket to Ride | `ticket-to-ride/` |
+| Cross-Country Rails | `cross-country-rails/` |
 | Go-Stop (화투) | `go-stop/` |
 | Wahoo | `wahoo/` |
 | Chinese Checkers | `chinese-checkers/` |
-| The Downfall of Pompeii | `pompeii/` |
+| Sushi Draft | `sushi-draft/` |
+| Flight from Vesuvius | `pompeii/` |
 
 ## Adding a game
 1. Put the game in its own folder with an `index.html`.

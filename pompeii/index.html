@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Downfall of Pompeii</title>
+<title>Flight from Vesuvius</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital@1&display=swap" rel="stylesheet">
@@ -244,7 +244,7 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
 <body>
 <div id="app">
   <header>
-    <h1>The Downfall of Pompeii<small>AD 79</small></h1>
+    <h1>Flight from Vesuvius<small>AD 79</small></h1>
     <span class="chip" id="phase">Settling the city</span>
     <span class="chip" id="pile">Draw pile</span>
     <span class="spacer"></span>
@@ -284,7 +284,7 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
 <script>
 'use strict';
 /* ================= Board data =================
-   Rules follow the published rulebook (The Downfall of Pompeii, 2nd English edition).
+   Rules follow the published rulebook (2nd English edition).
    Board art and the exact positions of buildings on this map are original.
    Values marked [EST] could not be read clearly from the photos and are best estimates. */
 const N = 13, NR = 9, CS = 40;   // 11 x 7 city squares, plus a ring for the gates
@@ -1273,7 +1273,7 @@ function setupHTML() {
     <p id="setupErr" class="err"></p>
     <div class="row-btns"><button class="btn primary" id="joinBtn">Join room</button><button class="btn" id="setupRules">How to play</button></div>`;
   }
-  return `<div class="mbox"><h2>The Downfall of Pompeii</h2>${setupTabs()}${body}</div>`;
+  return `<div class="mbox"><h2>Flight from Vesuvius</h2>${setupTabs()}${body}</div>`;
 }
 function setErr(t) { const e = document.getElementById('setupErr'); if (e) e.textContent = t; }
 function openSetup() {
