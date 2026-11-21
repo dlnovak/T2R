@@ -169,7 +169,7 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
   .hand .card{font-size:clamp(6px,min(1.2vh,.5vw),13px)}
   .hand .discard .card{font-size:clamp(5px,.78vh,8px)}
   .hand-note{max-width:60ch}
-  .bottomrow{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px}
+  .bottomrow{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
   .bottomrow .panel{min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:6px 10px}
   .legend{gap:4px 8px}
   .legend .tile{width:3vh;height:3vh}
@@ -221,6 +221,11 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
 .chatform{display:flex;gap:6px}
 .chatform input{flex:1;min-width:0;background:#140d0c;color:var(--plaster);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
 .legend span span{display:none}
+.setup-row .who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.setup-row .sub{color:var(--ash);font-size:.8rem}
+.namein{font:inherit;font-weight:700;background:#140d0c;color:var(--plaster);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:100%;max-width:220px}
+.namein:focus{outline:2px solid var(--ochre)}
+.house .nm small{display:block;margin:0}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -249,7 +254,7 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
         <div class="hand" id="hand"></div>
       </div>
       <div class="bottomrow">
-        <div class="panel"><div class="section-h" style="margin-top:0">Lava symbols</div><div class="legend" id="legend"></div></div>
+        <div id="legend" hidden></div>
         <div class="panel logpanel"><div class="tabbar" role="tablist"><button id="tabLog" class="tab on" role="tab" aria-selected="true">Chronicle</button><button id="tabChat" class="tab" role="tab" aria-selected="false">Chat <span id="chatBadge" class="badge" hidden></span></button></div>
           <ol id="log"></ol>
           <div id="chatBox" hidden><ol id="chatList"></ol>
@@ -277,14 +282,15 @@ const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
 const OUTSIDE = new Set(['9,1','10,1','11,1','11,2','1,7','2,7','3,7']);
 const interior = (c, r) => c >= 1 && c <= 11 && r >= 1 && r <= 7 && !OUTSIDE.has(c + ',' + r);
 const INK = '#2b1d14', COL = '#f3e8cc';
+const escHTML = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hash(c, r) { return ((c * 73856093) ^ (r * 19349663)) >>> 0; }
 
 const HOUSES = [
-  {gens:'Umbricii', m:'Umbricius', f:'Umbricia', color:'#d63a2c', light:'#ff8a7a', trade:'garum makers'},
-  {gens:'Caecilii', m:'Caecilius', f:'Caecilia', color:'#2f67c8', light:'#8fb4ff', trade:'bankers'},
-  {gens:'Popidii',  m:'Popidius',  f:'Popidia',  color:'#e2ae1c', light:'#ffd862', trade:'old nobility'},
-  {gens:'Holconii', m:'Holconius', f:'Holconia', color:'#22a17a', light:'#6fe0bb', trade:'wine growers'},
+  {gens:'Umbricii', m:'Umbricius', f:'Umbricia', color:'#d63a2c', light:'#ff8a7a', trade:'garum makers', bot:'Aulus'},
+  {gens:'Caecilii', m:'Caecilius', f:'Caecilia', color:'#2f67c8', light:'#8fb4ff', trade:'bankers', bot:'Lucius'},
+  {gens:'Popidii',  m:'Popidius',  f:'Popidia',  color:'#e2ae1c', light:'#ffd862', trade:'old nobility', bot:'Celsinus'},
+  {gens:'Holconii', m:'Holconius', f:'Holconia', color:'#22a17a', light:'#6fe0bb', trade:'wine growers', bot:'Marcus'},
 ];
 const PRAE = ['Gaius','Lucius','Marcus','Publius','Quintus','Titus','Aulus','Decimus','Gnaeus','Sextus','Numerius','Spurius','Gaius','Lucius','Marcus'];
 const COGF = ['Prima','Secunda','Tertia','Maxima','Paulla','Rufa','Iusta','Fortunata','Felicula','Quarta','Quinta','Secundilla','Prisca','Vera','Lucilla'];
@@ -449,7 +455,8 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 
 function newState(cfg, opts = {}) {
   const n = cfg.length, pool = n === 4 ? 25 : 30;
-  const players = cfg.map(c => ({...HOUSES[c.house], hi:c.house, ai:c.ai, remote:!!c.remote, hand:[], escaped:0, lost:0}));
+  const players = cfg.map((c, i) => ({...HOUSES[c.house], hi:c.house, ai:c.ai, remote:!!c.remote, hand:[], escaped:0, lost:0,
+    name:String(c.name || '').trim().slice(0, 16) || (c.ai ? HOUSES[c.house].bot : `Player ${i + 1}`)}));
   const cits = []; let id = 0;
   players.forEach((p, pi) => { for (let i = 0; i < pool; i++) cits.push({id:id++, p:pi, state:'home', k:null, name: i % 2 ? `${p.f} ${COGF[i % COGF.length]}` : `${PRAE[i % PRAE.length]} ${p.m}`}); });
   // Draw deck exactly as the rulebook (p.3)
@@ -467,7 +474,7 @@ function newState(cfg, opts = {}) {
 const citsAt = k => S.cits.filter(c => c.state === 'board' && c.k === k);
 const boardCits = () => S.cits.filter(c => c.state === 'board');
 const homeCount = pi => S.cits.filter(c => c.p === pi && c.state === 'home').length;
-const hn = pi => `<span class="hn" style="--pc:${S.players[pi].light}">${S.players[pi].gens}</span>`;
+const hn = pi => `<span class="hn" style="--pc:${S.players[pi].light}">${escHTML(S.players[pi].name || S.players[pi].gens)}</span>`;
 const cn = c => `<span class="hn" style="--pc:${S.players[c.p].light}">${c.name}</span>`;
 const placeName = k => { const i = CELLINFO.get(k); return !i ? 'an open square' : i.neutral ? 'a neutral house' : `${i.part.name} (${i.b.n})`; };
 const manh = (a, b) => { const [x1,y1] = P(a), [x2,y2] = P(b); return Math.abs(x1-x2) + Math.abs(y1-y2); };
@@ -532,14 +539,14 @@ function lavaTargets(sym) {
 }
 function kill(c, how, by) {
   c.state = 'lost'; S.players[c.p].lost++;
-  const t = {lava:`is buried by lava on ${placeName(c.k)}`, blocked:`is cut off from every gate and thrown into the volcano`, omen:`is thrown into the volcano by the ${by != null ? S.players[by].gens : 'gods'}`, end:`is still in the city when the last lava falls`}[how];
+  const t = {lava:`is buried by lava on ${placeName(c.k)}`, blocked:`is cut off from every gate and thrown into the volcano`, omen:`is thrown into the volcano by ${by != null ? S.players[by].name : 'the gods'}`, end:`is still in the city when the last lava falls`}[how];
   log(`${how === 'omen' ? '☉ ' : ''}${cn(c)} ${t}.`, how === 'omen' ? 'omen' : null, how === 'omen' ? null : 'thud');
   if (c.k) S.killMarks.push(c.k);
 }
 function removeBlocked() { const d = distMap(); boardCits().filter(c => !d.has(c.k)).forEach(c => kill(c, 'blocked')); }
 function placeLava(k, sym, pi) {
   S.lava.set(k, sym); S.fresh = k; S.lavaPlaced++;
-  log(`${hn(pi)} place a ${SYM[sym].name} lava tile${VENT_AT.has(k) ? ' on its first lava square' : ''}.`, null, 'lava');
+  log(`${hn(pi)} places a ${SYM[sym].name} lava tile${VENT_AT.has(k) ? ' on its first lava square' : ''}.`, null, 'lava');
   citsAt(k).forEach(c => kill(c, 'lava')); removeBlocked();
 }
 
@@ -555,7 +562,7 @@ function pick(spec) {
     return guard(new Promise(res => {
       NET.pending.set(seat, res); NET.pendingSpec.set(seat, spec);
       sendTo(seat, {t:'pick', spec});
-      setPrompt(`Waiting for the ${hn(seat)}…`); render();
+      setPrompt(`Waiting for ${hn(seat)}…`); render();
     }));
   }
   if (!S.players[spec.pi].ai) turnDing(spec.pi);
@@ -574,7 +581,7 @@ function showLocalCard(html, label, cb) {
   document.getElementById('mOk2').onclick = () => { m.hidden = true; m.innerHTML = ''; if (cb) cb(); };
 }
 function showCard(card, pi) {
-  const html = `<div class="mbox cardbox">${cardHTML(card, 'big')}<div class="drawnby">Drawn by the ${hn(pi)}</div>`;
+  const html = `<div class="mbox cardbox">${cardHTML(card, 'big')}<div class="drawnby">Drawn by ${hn(pi)}</div>`;
   if (NET.mode === 'host') {
     flushBroadcast();
     for (const [, conn] of NET.conns) conn.send({t:'card', html, pi});
@@ -743,12 +750,12 @@ function insula(c, r) {
 async function gameLoop() {
   const n = S.players.length; let lastHuman = -1;
   const humans = S.players.filter(p => !p.ai).length;
-  log(`The citizens of Pompeii begin their daily work. The ${S.players[S.cur].gens} play first.`, true); render();
+  log(`The citizens of Pompeii begin their daily work. ${S.players[S.cur].name} plays first.`, true); render();
   const handoff = async pi => {
     const p = S.players[pi];
     if (NET.mode === 'local' && !p.ai && humans > 1 && lastHuman !== pi) {
       S.handoff = true; render();
-      await showModal(`<div class="mbox"><h2>Pass to the ${p.gens}</h2><p>Hand the device to the player of the ${hn(pi)}. Other players look away.</p>`, `I am the ${p.gens}`);
+      await showModal(`<div class="mbox"><h2>Pass to ${escHTML(p.name)}</h2><p>Hand the device to ${hn(pi)} (the ${p.gens}). Other players look away.</p>`, `I am ${escHTML(p.name)}`);
       S.handoff = false; lastHuman = pi;
     }
   };
@@ -756,7 +763,7 @@ async function gameLoop() {
   let trigger = null;
   while (S.phase === 'place') {
     const pi = S.cur; S.turnNo++; S.marks[pi] = []; S.killMarks = []; await handoff(pi);
-    if (S.players[pi].ai) setPrompt(`The ${hn(pi)} are deciding…`);
+    if (S.players[pi].ai) setPrompt(`${hn(pi)} is deciding…`);
     trigger = await placeTurn(pi);
     render();
     if (trigger != null) break;
@@ -774,7 +781,7 @@ async function gameLoop() {
   while (!S.over) {
     if (!boardCits().length) { S.over = true; break; }
     const pi = S.cur; S.turnNo++; S.marks[pi] = []; S.killMarks = []; await handoff(pi);
-    if (S.players[pi].ai) setPrompt(`The ${hn(pi)} are deciding…`);
+    if (S.players[pi].ai) setPrompt(`${hn(pi)} is deciding…`);
     await flightTurn(pi); render();
     if (!S.bag.length || !boardCits().length) {
       if (boardCits().length) { log('The last lava tile has been drawn. Everyone still in the city is lost.', true); boardCits().forEach(c => kill(c, 'end')); }
@@ -799,13 +806,13 @@ async function placeTurn(pi) {
     ch = await pick({kind:'place', pi, cardOpts:opts.map(o => ({cells:o.cells, wild:o.wild})), buttons: canErupt ? [{label:'The volcano erupts!', value:'erupt'}] : []});
   }
   if (ch === 'erupt') {
-    log(`${hn(pi)} have only wild cards and call out: "The volcano erupts!"`, 'ad', 'erupt');
-    await showModal(`<div class="mbox"><h2>"The volcano erupts!"</h2><p>The ${hn(pi)} show their hand: every card is for a building that is already full. The eruption begins now.</p><div class="row-btns" style="margin:10px 0">${p.hand.map(c => cardHTML(c, '', true)).join('')}</div>`);
+    log(`${hn(pi)} has only wild cards and calls out: "The volcano erupts!"`, 'ad', 'erupt');
+    await showModal(`<div class="mbox"><h2>"The volcano erupts!"</h2><p>${hn(pi)} shows their hand: every card is for a building that is already full. The eruption begins now.</p><div class="row-btns" style="margin:10px 0">${p.hand.map(c => cardHTML(c, '', true)).join('')}</div>`);
     return pi;
   }
   const card = p.hand.splice(ch.idx, 1)[0], b = BY_NUM.get(card.b), o = opts[ch.idx];
   S.discard = card;
-  if (ch.k == null) log(`${hn(pi)} discard a ${b.n} card.`);
+  if (ch.k == null) log(`${hn(pi)} discards a ${b.n} card.`);
   else {
     const info = CELLINFO.get(ch.k), part = info.neutral ? null : info.part;
     const before = (!o.wild && part) ? partPieces(part) : 0;
@@ -837,13 +844,13 @@ async function placeTurn(pi) {
     if (c.type === 'pompeii') { p.hand.push(c); break; }
     if (c.type === 'ad79') {
       S.adSeen++;
-      if (S.adSeen === 1) { await showCard({type:'ad79', second:false}, pi); S.stirred = true; log(`<b>AD 79 · Vesuvius seethes</b> (drawn by the ${hn(pi)}). Omens and Relatives now apply.`, 'ad', 'rumble'); render(); continue; }
-      log(`<b>AD 79 · The second card!</b> Drawn by the ${hn(pi)}.`, 'ad', 'rumble');
+      if (S.adSeen === 1) { await showCard({type:'ad79', second:false}, pi); S.stirred = true; log(`<b>AD 79 · Vesuvius seethes</b> (drawn by ${hn(pi)}). Omens and Relatives now apply.`, 'ad', 'rumble'); render(); continue; }
+      log(`<b>AD 79 · The second card!</b> Drawn by ${hn(pi)}.`, 'ad', 'rumble');
       await showCard({type:'ad79', second:true}, pi); return pi;
     }
     if (c.type === 'omen') {
       S.discard = c;
-      log(`<b>☉ OMEN: ${OMENS[c.o].title}</b> drawn by the ${hn(pi)}.`, 'omen', 'omen');
+      log(`<b>☉ OMEN: ${OMENS[c.o].title}</b> drawn by ${hn(pi)}.`, 'omen', 'omen');
       render();
       await showCard(c, pi);
       const targets = boardCits().filter(x => x.p !== pi);
@@ -855,7 +862,7 @@ async function placeTurn(pi) {
       let owner = owners[0];
       if (owners.length > 1) {
         if (p.ai) owner = owners.sort((a, b) => (S.players[b].escaped + boardCits().filter(x => x.p === b).length) - (S.players[a].escaped + boardCits().filter(x => x.p === a).length))[0];
-        else { setPrompt('Whose piece goes into the volcano?'); owner = await pick({kind:'choice', pi, buttons:owners.map(o => ({label:S.players[o].gens, value:o}))}); }
+        else { setPrompt('Whose piece goes into the volcano?'); owner = await pick({kind:'choice', pi, buttons:owners.map(o => ({label:S.players[o].name, value:o}))}); }
       }
       kill(victims.find(x => x.p === owner), 'omen', pi); render(); continue;
     }
@@ -877,7 +884,7 @@ async function lavaStep(pi) {
   const cells = lavaTargets(sym);
   if (!cells.length) { log(`The ${SYM[sym].name} flow has nowhere to go. The tile is set aside.`); await sleep(600); S.tile = null; return; }
   let k;
-  if (p.ai) { setPrompt(`The ${hn(pi)} drew a <b>${SYM[sym].name}</b> lava tile.`); await sleep(800); k = aiLava(pi, sym, cells); }
+  if (p.ai) { setPrompt(`${hn(pi)} drew a <b>${SYM[sym].name}</b> lava tile.`); await sleep(800); k = aiLava(pi, sym, cells); }
   else { setPrompt(`You drew a <b>${SYM[sym].name}</b> lava tile. Place it on a glowing square${[...S.lava.values()].includes(sym) ? `, next to another ${SYM[sym].name} tile` : ', its first lava square'}.`); k = await pick({kind:'cell', pi, cells, buttons:[]}); }
   placeLava(k, sym, pi); S.tile = null; render(); await sleep(300);
 }
@@ -895,7 +902,7 @@ async function flightTurn(pi) {
   const p = S.players[pi];
   await lavaStep(pi);
   const mine = () => boardCits().filter(c => c.p === pi);
-  if (!mine().length) { log(`${hn(pi)} have no one left in the city and only place lava.`); await sleep(250); return; }
+  if (!mine().length) { log(`${hn(pi)} has no one left in the city and only places lava.`); await sleep(250); return; }
   const aloneAtStart = new Set(mine().filter(c => citsAt(c.k).length === 1).map(c => c.id));
   const moved = [];
   for (let m = 0; m < 2; m++) {
@@ -910,7 +917,7 @@ async function flightTurn(pi) {
     const c = S.cits.find(x => x.id === ch.cid);
     const g = GATE_BY_KEY.get(ch.dest), pts = citsAt(c.k).length;
     if (g) { c.state = 'escaped'; c.k = null; p.escaped++; log(`${cn(c)} escapes through the <b>${g.name}</b> (${pts} move point${pts > 1 ? 's' : ''}).`, null, 'escape'); mark(pi, g.k); }
-    else { c.k = ch.dest; log(`${hn(pi)} move ${cn(c)} (${pts} move point${pts > 1 ? 's' : ''}).`, null, 'step'); mark(pi, ch.dest); }
+    else { c.k = ch.dest; log(`${hn(pi)} moves ${cn(c)} (${pts} move point${pts > 1 ? 's' : ''}).`, null, 'step'); mark(pi, ch.dest); }
     moved.push(c.id); S.fresh = null; render();
   }
 }
@@ -1087,7 +1094,7 @@ function renderHouses() {
   document.getElementById('houses').innerHTML = S.players.map((p, i) => {
     const home = homeCount(i), board = boardCits().filter(c => c.p === i).length;
     const who = NET.mode !== 'local' && i === NET.mySeat ? 'you' : p.ai ? 'computer' : p.remote || NET.mode === 'guest' ? 'online' : 'player';
-    return `<div class="house ${i === S.cur && !S.over ? 'cur' : ''}" style="--pc:${p.color}"><span class="sw"></span><span class="nm">${p.gens}<small>${who}<span class="tr"> · ${p.trade}</span></small></span><span class="esc" title="Saved">${p.escaped}</span>
+    return `<div class="house ${i === S.cur && !S.over ? 'cur' : ''}" style="--pc:${p.color}"><span class="sw"></span><span class="nm">${escHTML(p.name)}<small>${p.gens} · ${who}</small></span><span class="esc" title="Saved">${p.escaped}</span>
       <div class="st"><span>Supply <b>${S.phase === 'place' ? home : 0}</b></span><span>In city <b>${board}</b></span><span>Saved <b>${p.escaped}</b></span><span>Volcano <b>${p.lost}</b></span></div></div>`;
   }).join('');
 }
@@ -1119,7 +1126,7 @@ function renderHand() {
     return;
   }
   if (v < 0) { title.textContent = 'Hand hidden'; h.innerHTML = '<div class="hand-note">Waiting for the next player.</div>' + disc; return; }
-  const p = S.players[v]; title.innerHTML = `Hand of the ${p.gens}`;
+  const p = S.players[v]; title.innerHTML = `Hand of ${escHTML(p.name)}`;
   const pk = S.pick && S.pick.kind === 'place' && S.pick.pi === v ? S.pick : null;
   h.innerHTML = p.hand.map((c, i) => { const b = BY_NUM.get(c.b), wild = pk ? pk.cardOpts[i].wild : !buildingFreeCells(b).length;
     return buildingCard(b, `data-idx="${i}" role="button" tabindex="0" aria-label="Card ${b.n}, ${b.name}"`, pk && pk.sel === i ? 'sel' : (pk && pk.sel != null ? 'dim' : ''), wild); }).join('') + disc;
@@ -1210,6 +1217,10 @@ let setupMode = 'local';
 let setupDual = false;
 let setupCfg = [{house:0, ai:false, on:true}, {house:1, ai:true, on:true}, {house:2, ai:true, on:true}, {house:3, ai:true, on:false}];
 let onlineCfg = [{house:0, role:'me'}, {house:1, role:'friend'}, {house:2, role:'off'}, {house:3, role:'off'}];
+let MYNAME = '';
+try { const n = JSON.parse(localStorage.getItem('pompeii-names') || '[]'); setupCfg.forEach((c, i) => c.name = n[i] || ''); MYNAME = localStorage.getItem('pompeii-myname') || n[0] || ''; } catch (e) {}
+function saveNames() { try { localStorage.setItem('pompeii-names', JSON.stringify(setupCfg.map(c => c.name || ''))); localStorage.setItem('pompeii-myname', MYNAME); } catch (e) {} }
+const nameInput = (attr, val, ph) => `<input class="namein" ${attr} maxlength="16" autocomplete="off" spellcheck="false" value="${escHTML(val || '')}" placeholder="${ph}" aria-label="${ph}">`;
 const ROLE_LABEL = {me:'Me', friend:'Friend', ai:'Computer', off:'Out'};
 
 function setupTabs() {
@@ -1219,19 +1230,21 @@ function setupHTML() {
   let body = '';
   if (setupMode === 'local') {
     body = `<p>Everyone plays on this screen. Choose who plays each family.</p>
-    ${setupCfg.map((c, i) => { const h = HOUSES[c.house]; return `<div class="setup-row ${c.on ? '' : 'off'}"><span class="dot" style="background:${h.color}"></span><span><b style="font-family:var(--display)">${h.gens}</b><span style="display:block;color:var(--ash);font-size:.8rem">${h.trade}</span></span>
+    ${setupCfg.map((c, i) => { const h = HOUSES[c.house]; return `<div class="setup-row ${c.on ? '' : 'off'}"><span class="dot" style="background:${h.color}"></span><span class="who">${c.on && !c.ai ? nameInput(`data-ni="${i}"`, c.name, `Player ${setupCfg.filter((x, j) => j <= i && x.on).length} name`) : c.on ? `<b>${h.bot}</b> <span class="sub">computer</span>` : '<span class="sub">not playing</span>'}<span class="sub fam">the ${h.gens} · ${h.trade}</span></span>
       <span class="seg" role="group" aria-label="${h.gens}">${i > 1 ? `<button data-i="${i}" data-v="off" aria-pressed="${!c.on}">Out</button>` : ''}<button data-i="${i}" data-v="human" aria-pressed="${c.on && !c.ai}">Player</button><button data-i="${i}" data-v="ai" aria-pressed="${c.on && c.ai}">Computer</button></span></div>`; }).join('')}
     <p id="setupErr" class="err"></p>
     <div class="row-btns"><button class="btn primary" id="startBtn">Begin the day</button><button class="btn" id="setupRules">How to play</button></div>`;
   } else if (setupMode === 'host') {
     body = `<p>Each friend plays on their own computer and sees only their own cards. Pick your family and theirs, then create a room and send them the code.</p>
-    ${onlineCfg.map((c, i) => { const h = HOUSES[c.house]; return `<div class="setup-row ${c.role === 'off' ? 'off' : ''}"><span class="dot" style="background:${h.color}"></span><span><b style="font-family:var(--display)">${h.gens}</b></span>
+    ${onlineCfg.map((c, i) => { const h = HOUSES[c.house]; return `<div class="setup-row ${c.role === 'off' ? 'off' : ''}"><span class="dot" style="background:${h.color}"></span><span class="who">${c.role === 'me' ? nameInput('id="myName"', MYNAME, 'Your name') : c.role === 'ai' ? `<b>${h.bot}</b> <span class="sub">computer</span>` : c.role === 'friend' ? '<span class="sub">friend types their own name</span>' : '<span class="sub">not playing</span>'}<span class="sub fam">the ${h.gens}</span></span>
       <span class="seg" role="group" aria-label="${h.gens}">${['me','friend','ai','off'].filter(r => r !== 'off' || i > 1).map(r => `<button data-oi="${i}" data-r="${r}" aria-pressed="${c.role === r}">${ROLE_LABEL[r]}</button>`).join('')}</span></div>`; }).join('')}
     <p id="setupErr" class="err"></p>
     <div class="row-btns"><button class="btn primary" id="hostBtn">Create room</button><button class="btn" id="setupRules">How to play</button></div>`;
   } else {
     body = `<p>Ask the host for their room code, then enter it here. Keep this page open for the whole game.</p>
-    <label for="codeIn" class="lbl">Room code</label>
+    <label for="joinName" class="lbl">Your name</label>
+    ${nameInput('id="joinName"', MYNAME, 'Your name')}
+    <label for="codeIn" class="lbl" style="margin-top:10px">Room code</label>
     <input id="codeIn" class="codein" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABC12">
     <p id="setupErr" class="err"></p>
     <div class="row-btns"><button class="btn primary" id="joinBtn">Join room</button><button class="btn" id="setupRules">How to play</button></div>`;
@@ -1242,6 +1255,8 @@ function setErr(t) { const e = document.getElementById('setupErr'); if (e) e.tex
 function openSetup() {
   const m = document.getElementById('modal'); m.innerHTML = setupHTML(); m.hidden = false;
   const dc = document.getElementById('dualChk'); if (dc) dc.onchange = () => { setupDual = dc.checked; };
+  m.querySelectorAll('input[data-ni]').forEach(inp => inp.oninput = () => { setupCfg[+inp.dataset.ni].name = inp.value; if (+inp.dataset.ni === 0) MYNAME = inp.value; saveNames(); });
+  ['myName', 'joinName'].forEach(id => { const inp = document.getElementById(id); if (inp) inp.oninput = () => { MYNAME = inp.value; saveNames(); }; });
   m.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { setupMode = b.dataset.mode; openSetup(); });
   m.querySelectorAll('.seg button[data-i]').forEach(b => b.onclick = () => { const c = setupCfg[+b.dataset.i]; if (b.dataset.v === 'off') c.on = false; else { c.on = true; c.ai = b.dataset.v === 'ai'; } openSetup(); });
   m.querySelectorAll('.seg button[data-oi]').forEach(b => b.onclick = () => {
@@ -1312,7 +1327,8 @@ function hostRoom(seats) {
       const free = NET.seats.findIndex((c, i) => c.role === 'friend' && !NET.conns.has(i));
       if (free < 0 || NET.started) { conn.send({t:'full'}); setTimeout(() => conn.close(), 500); return; }
       conn.seat = free; NET.conns.set(free, conn);
-      conn.send({t:'welcome', seat:free, gens:HOUSES[NET.seats[free].house].gens});
+      NET.seats[free].name = String((conn.metadata && conn.metadata.name) || '').trim().slice(0, 16) || `Friend ${free + 1}`;
+      conn.send({t:'welcome', seat:free, gens:HOUSES[NET.seats[free].house].gens, name:NET.seats[free].name});
       renderLobby();
     });
     conn.on('data', d => onHostData(conn.seat, d));
@@ -1327,19 +1343,19 @@ function renderLobby(note) {
     ${open ? `<p>Send this code to your friend. They open this same page, choose <b>Join online</b> and enter it.</p><div class="roomcode" aria-label="Room code">${NET.code}</div><div class="row-btns"><button class="btn" id="copyCode">Copy code</button></div>` : `<p>${note || 'Opening the room…'}</p>`}
     ${open && note ? `<p class="err">${note}</p>` : ''}
     ${NET.seats.map((c, i) => { const h = HOUSES[c.house]; const st = c.role === 'me' ? 'You' : c.role === 'ai' ? 'Computer' : NET.conns.has(i) ? '<b style="color:#7fe0b0">Connected</b>' : 'Waiting for a friend…';
-      return `<div class="setup-row"><span class="dot" style="background:${h.color}"></span><b style="font-family:var(--display)">${h.gens}</b><span>${st}</span></div>`; }).join('')}
+      return `<div class="setup-row"><span class="dot" style="background:${h.color}"></span><span class="who"><b>${escHTML(c.role === 'me' ? (MYNAME || 'You') : c.role === 'ai' ? h.bot : NET.conns.has(i) ? c.name : '…')}</b><span class="sub fam">the ${h.gens}</span></span><span>${st}</span></div>`; }).join('')}
     <div class="row-btns" style="margin-top:14px"><button class="btn primary" id="beginOnline" ${ready && open ? '' : 'disabled'}>Begin the day</button><button class="btn" id="cancelRoom">Cancel</button></div></div>`;
   m.hidden = false;
   const cc = document.getElementById('copyCode'); if (cc) cc.onclick = () => { navigator.clipboard.writeText(NET.code).then(() => cc.textContent = 'Copied', () => cc.textContent = 'Copy failed: type it instead'); };
   document.getElementById('cancelRoom').onclick = () => { resetNet(); openSetup(); };
   document.getElementById('beginOnline').onclick = () => {
     NET.started = true; m.hidden = true; m.innerHTML = '';
-    startGame(NET.seats.map(c => ({house:c.house, ai:c.role === 'ai', remote:c.role === 'friend'})), {dual:setupDual});
+    startGame(NET.seats.map(c => ({house:c.house, ai:c.role === 'ai', remote:c.role === 'friend', name:c.role === 'me' ? MYNAME : c.name})), {dual:setupDual});
   };
 }
 function onHostData(seat, d) {
   if (seat == null || !d) return;
-  if (d.t === 'chat' && S && S.players[seat]) { const m = {seat, name:S.players[seat].gens, color:S.players[seat].light, text:String(d.text || '').slice(0, 200)};
+  if (d.t === 'chat' && S && S.players[seat]) { const m = {seat, name:S.players[seat].name, color:S.players[seat].light, text:String(d.text || '').slice(0, 200)};
     for (const [, c] of NET.conns) if (c.open) c.send({t:'chat', m}); addChat(m); return; }
   if (d.t === 'answer') { const r = NET.pending.get(seat); if (r) { NET.pending.delete(seat); NET.pendingSpec.delete(seat); r(d.v); } }
   else if (d.t === 'ack') { const a = NET.acks.get(seat); if (a) { NET.acks.delete(seat); a(); } }
@@ -1349,7 +1365,7 @@ function onGuestLeft(conn) {
   const seat = conn.seat; NET.conns.delete(seat);
   if (!NET.started) { renderLobby(); return; }
   const p = S.players[seat]; p.remote = false; p.ai = true;
-  log(`The ${hn(seat)} lost their connection. The computer takes over their household.`, true);
+  log(`${hn(seat)} lost their connection. The computer takes over their household.`, true);
   const spec = NET.pendingSpec.get(seat), r = NET.pending.get(seat);
   if (r) {
     NET.pending.delete(seat); NET.pendingSpec.delete(seat);
@@ -1371,7 +1387,7 @@ function joinRoom(code) {
   const fail = t => { if (NET.peer !== peer) return; resetNet(); setupMode = 'join'; openSetup(); setErr(t); };
   peer.on('error', e => fail(e.type === 'peer-unavailable' ? `No open room with code ${code}. Check the code and that the host's page is still open.` : `Could not connect (${e.type}). Try again.`));
   peer.on('open', () => {
-    const conn = peer.connect(PEER_PREFIX + code, {reliable:true}); NET.host = conn;
+    const conn = peer.connect(PEER_PREFIX + code, {reliable:true, serialization:'json', metadata:{name:MYNAME.trim().slice(0, 16)}}); NET.host = conn;
     conn.on('data', onGuestData);
     conn.on('close', () => { if (NET.host !== conn) return; const was = NET.mySeat != null; resetNet(); if (was) showInfo(`<h2>Disconnected</h2><p>The connection to the host was lost. Ask them to create a new room, then join again.</p>`); });
     setTimeout(() => { if (NET.host === conn && NET.mySeat == null) fail(`The room ${code} did not answer. Check the code and try again.`); }, 12000);
@@ -1381,7 +1397,7 @@ function onGuestData(d) {
   const m = document.getElementById('modal');
   if (d.t === 'welcome') {
     NET.mySeat = d.seat;
-    m.innerHTML = `<div class="mbox"><h2>You are the ${d.gens}</h2><p>You're in the room. The game starts when the host begins the day. Keep this page open.</p><button class="btn" id="leave">Leave room</button></div>`; m.hidden = false;
+    m.innerHTML = `<div class="mbox"><h2>Welcome, ${escHTML(d.name)}</h2><p>You're playing the ${d.gens}.</p><p>You're in the room. The game starts when the host begins the day. Keep this page open.</p><button class="btn" id="leave">Leave room</button></div>`; m.hidden = false;
     document.getElementById('leave').onclick = () => { resetNet(); openSetup(); };
   } else if (d.t === 'full') {
     resetNet(); setupMode = 'join'; openSetup(); setErr('That room is full or the game has already started.');
@@ -1389,7 +1405,7 @@ function onGuestData(d) {
     if (!NET.inGame) { NET.inGame = true; m.hidden = true; m.innerHTML = ''; }
     const pk = S && S.pick, s = d.s;
     S = {...s, deck:Array(s.deckN).fill(0), lava:new Map(s.lava), pick:pk || null};
-    S.prompt = pk ? pk.prompt : s.over ? '' : S.cur === NET.mySeat ? 'Your turn…' : `The ${hn(S.cur)} are taking their turn.`;
+    S.prompt = pk ? pk.prompt : s.over ? '' : S.cur === NET.mySeat ? 'Your turn…' : `${hn(S.cur)} is taking their turn.`;
     render();
   } else if (d.t === 'pick') {
     const sp = d.spec;
@@ -1455,10 +1471,10 @@ function turnDing(pi) { if (DING.turn === S.turnNo) return; DING.turn = S.turnNo
 /* ================= Chat ================= */
 const CHAT = {msgs:[], unread:0, tab:'log', local:false};
 const EMOTES = ['👍', '😱', '😂', '🌋', '🙏', '😈'];
-const escHTML = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const escHTML0 = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 function chatMe() {
   const seat = NET.mode !== 'local' ? NET.mySeat : viewer();
-  return seat != null && seat >= 0 && S && S.players[seat] ? {seat, name:S.players[seat].gens, color:S.players[seat].light} : {seat:-1, name:'Player', color:'#f1e5c9'};
+  return seat != null && seat >= 0 && S && S.players[seat] ? {seat, name:S.players[seat].name, color:S.players[seat].light} : {seat:-1, name:'Player', color:'#f1e5c9'};
 }
 function addChat(m) { CHAT.msgs.push(m); if (CHAT.msgs.length > 120) CHAT.msgs.shift(); if (CHAT.tab !== 'chat') CHAT.unread++; renderChat(); if (!m.mine && !m.sys) sfx('chat'); }
 function renderChat() {
@@ -1492,10 +1508,10 @@ function gameOver() {
   if (NET.mode === 'host') { flushBroadcast(); for (const [, conn] of NET.conns) conn.send({t:'over'}); }
   const order = S.players.map((p, i) => ({p, i})).sort((a, b) => b.p.escaped - a.p.escaped || a.p.lost - b.p.lost);
   const w = order[0], winners = order.filter(o => o.p.escaped === w.p.escaped && o.p.lost === w.p.lost);
-  setPrompt(winners.length > 1 ? 'The game ends in a tie.' : `The <b>${w.p.gens}</b> saved the most of their people.`);
-  showInfo(`<h2>${winners.length > 1 ? 'A shared survival' : `The ${w.p.gens} win`}</h2>
-    <p>${winners.length > 1 ? 'Tied on pieces saved and pieces in the volcano.' : `The ${hn(w.i)} saved the most pieces${order[1] && order[1].p.escaped === w.p.escaped ? ', and won the tie with fewer in the volcano' : ''}.`}</p>
-    ${order.map((o, r) => `<div class="result"><span class="rk">${r + 1}</span><span><span class="dot" style="background:${o.p.color}"></span> <b>${o.p.gens}</b> <span style="color:var(--ash);font-size:.85rem">${o.p.ai ? 'computer' : 'player'}</span></span><span>${o.p.escaped} saved · ${o.p.lost} in volcano</span></div>`).join('')}
+  setPrompt(winners.length > 1 ? 'The game ends in a tie.' : `<b>${escHTML(w.p.name)}</b> saved the most people.`);
+  showInfo(`<h2>${winners.length > 1 ? 'A shared survival' : `${escHTML(w.p.name)} wins`}</h2>
+    <p>${winners.length > 1 ? 'Tied on pieces saved and pieces in the volcano.' : `${hn(w.i)} saved the most pieces${order[1] && order[1].p.escaped === w.p.escaped ? ', and won the tie with fewer in the volcano' : ''}.`}</p>
+    ${order.map((o, r) => `<div class="result"><span class="rk">${r + 1}</span><span><span class="dot" style="background:${o.p.color}"></span> <b>${escHTML(o.p.name)}</b> <span style="color:var(--ash);font-size:.85rem">${o.p.gens} · ${o.p.ai ? 'computer' : 'player'}</span></span><span>${o.p.escaped} saved · ${o.p.lost} in volcano</span></div>`).join('')}
     <div class="row-btns" style="margin-top:14px"><button class="btn primary" id="again">Play again</button><a class="btn" href="../" style="text-decoration:none">← Game table</a></div>`);
   const a = document.getElementById('again'); if (a) a.onclick = () => { document.getElementById('modal').hidden = true; resetNet(); openSetup(); };
 }
