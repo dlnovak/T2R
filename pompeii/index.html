@@ -56,7 +56,12 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
 #board .mk{transform-box:fill-box;transform-origin:center;animation:mk 1.1s ease-in-out infinite alternate}
 @keyframes mk{from{opacity:.35;transform:scale(.85)}to{opacity:.95;transform:scale(1.15)}}
 #board .killmk{animation:vpulse .6s ease-in-out infinite alternate}
-#board .fresh{animation:fresh 1.2s ease-out 1}
+#board .rise{opacity:0;animation:rise 1.8s cubic-bezier(.3,.6,.4,1) 1 both;pointer-events:none}
+@keyframes rise{0%{opacity:1;transform:translate(0,0) scale(1)}25%{opacity:1;transform:translate(0,-8px) scale(1.25)}100%{opacity:0;transform:translate(-60px,-140px) scale(.4) rotate(-120deg)}}
+#board .rise{transform-box:fill-box;transform-origin:center}
+#board .burst{opacity:0;transform-box:fill-box;transform-origin:center;animation:burst 1s ease-out 1 both;pointer-events:none}
+@keyframes burst{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(2.4)}}
+#board .fresh{opacity:0;animation:fresh 1.2s ease-out 1 both;pointer-events:none}
 @keyframes fresh{from{opacity:.9}to{opacity:0}}
 .promptbar{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;background:linear-gradient(90deg,rgba(155,45,32,.35),rgba(33,22,20,.9));border:1px solid var(--line);border-radius:12px;min-height:58px}
 #prompt{flex:1;font-size:.95rem}
@@ -226,6 +231,13 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
 .namein{font:inherit;font-weight:700;background:#140d0c;color:var(--plaster);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:100%;max-width:220px}
 .namein:focus{outline:2px solid var(--ochre)}
 .house .nm small{display:block;margin:0}
+#log li.death{color:#ffb0a8;border-left:3px solid #b3261e;padding-left:8px}
+#log li.death.mine{background:linear-gradient(90deg,rgba(150,20,15,.8),rgba(70,10,8,.3));border-left:4px solid #ff4d3d;padding:8px 10px;margin:4px 0;border-radius:6px;font-size:1.05em;color:#fff}
+.banner.death{background:linear-gradient(120deg,#5a0c08,#b3261e);border:2px solid #ff8a7a}
+.banner.show.death{animation:shake .5s 1}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;box-shadow:inset 0 0 140px 40px rgba(220,30,20,.85)}
+.flash.on{animation:flash 1.1s ease-out 1}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -264,6 +276,7 @@ h1 small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.22em;col
     </div>
   </div>
 </div>
+<div class="flash" id="flash" aria-hidden="true"></div>
 <div class="banner" id="banner" hidden role="status" aria-live="polite"></div>
 <div class="modal" id="modal" hidden></div>
 
@@ -479,7 +492,7 @@ const cn = c => `<span class="hn" style="--pc:${S.players[c.p].light}">${c.name}
 const placeName = k => { const i = CELLINFO.get(k); return !i ? 'an open square' : i.neutral ? 'a neutral house' : `${i.part.name} (${i.b.n})`; };
 const manh = (a, b) => { const [x1,y1] = P(a), [x2,y2] = P(b); return Math.abs(x1-x2) + Math.abs(y1-y2); };
 /* kind: true/'ev' event line, 'omen' or 'ad' card line (shown big), snd: sound to play */
-function log(html, kind, snd) { S.logSeq = (S.logSeq || 0) + 1; S.log.unshift({id:S.logSeq, html, ev:kind, snd}); if (S.log.length > 150) S.log.pop(); }
+function log(html, kind, snd, p) { S.logSeq = (S.logSeq || 0) + 1; S.log.unshift({id:S.logSeq, html, ev:kind, snd, p}); if (S.log.length > 150) S.log.pop(); }
 function mark(pi, k) { (S.marks[pi] = S.marks[pi] || []).push(k); }
 const freeAt = k => capAt(k) - citsAt(k).length;
 
@@ -540,12 +553,12 @@ function lavaTargets(sym) {
 function kill(c, how, by) {
   c.state = 'lost'; S.players[c.p].lost++;
   const t = {lava:`is buried by lava on ${placeName(c.k)}`, blocked:`is cut off from every gate and thrown into the volcano`, omen:`is thrown into the volcano by ${by != null ? S.players[by].name : 'the gods'}`, end:`is still in the city when the last lava falls`}[how];
-  log(`${how === 'omen' ? '☉ ' : ''}${cn(c)} ${t}.`, how === 'omen' ? 'omen' : null, how === 'omen' ? null : 'thud');
-  if (c.k) S.killMarks.push(c.k);
+  log(`💀 ${cn(c)} ${t}.`, 'death', 'thud', c.p);
+  if (c.k) S.killMarks.push({k:c.k, color:S.players[c.p].color, t:Date.now(), i:S.killMarks.length});
 }
 function removeBlocked() { const d = distMap(); boardCits().filter(c => !d.has(c.k)).forEach(c => kill(c, 'blocked')); }
 function placeLava(k, sym, pi) {
-  S.lava.set(k, sym); S.fresh = k; S.lavaPlaced++;
+  S.lava.set(k, sym); S.fresh = k; S.freshT = Date.now(); S.lavaPlaced++;
   log(`${hn(pi)} places a ${SYM[sym].name} lava tile${VENT_AT.has(k) ? ' on its first lava square' : ''}.`, null, 'lava');
   citsAt(k).forEach(c => kill(c, 'lava')); removeBlocked();
 }
@@ -1048,7 +1061,7 @@ function renderBoard() {
     s += `<rect x="${x}" y="${y}" width="40" height="40" fill="url(#lavaG)"/><path d="M${x+3} ${y+8+h%9} l9 3 l5 -4 l8 6 M${x+22} ${y+30-h%7} l7 -3 l8 4" stroke="#7a1606" stroke-width="1.6" fill="none" opacity=".7"/>
       <g transform="translate(${x+20} ${y+20})">${glyph(sym, .95, 'rgba(80,12,2,.75)')}</g>`;
     if (!REDUCED) s += `<rect class="glow" x="${x}" y="${y}" width="40" height="40" fill="#ffe08a" style="animation-delay:-${(h%16)/10}s"/>`;
-    if (k === S.fresh) s += `<rect class="fresh" x="${x}" y="${y}" width="40" height="40" fill="#fff6c8"/>`; }
+    if (k === S.fresh && !REDUCED) { const el = Date.now() - (S.freshT || 0); if (el < 1400) s += `<rect class="fresh" x="${x}" y="${y}" width="40" height="40" fill="#fff6c8" style="animation-delay:-${el}ms"/>`; } }
   // pieces
   const byCell = new Map(); boardCits().forEach(c => { if (!byCell.has(c.k)) byCell.set(c.k, []); byCell.get(c.k).push(c); });
   const pk = S.pick;
@@ -1066,9 +1079,12 @@ function renderBoard() {
     if (S.phase === 'flight' || S.phase === 'erupting') s += `<text x="${c*CS+37}" y="${r*CS+38}" text-anchor="end" font-size="8" font-weight="700" fill="#fff" stroke="#120b08" stroke-width="2.2" paint-order="stroke">${list.length}</text>`;
     if (pk && pk.kind === 'move' && pk.selCid == null && list.some(ct => pk.movables[ct.id])) s += `<rect x="${x-19}" y="${y-20}" width="38" height="38" rx="4" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>`;
   }
-  for (const k of S.killMarks || []) { const [c, r] = P(k); s += `<g class="${REDUCED ? '' : 'killmk'}"><circle cx="${c*CS+20}" cy="${r*CS+20}" r="15" fill="none" stroke="#ff2d2d" stroke-width="3"/><path d="M${c*CS+11} ${r*CS+11} l18 18 M${c*CS+29} ${r*CS+11} l-18 18" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round"/></g>`; }
+  for (const m of S.killMarks || []) { const k = m.k || m, [c, r] = P(k), el = Date.now() - (m.t || 0);
+    if (!REDUCED && el < 1800) s += `<g class="rise" style="animation-delay:-${el + (m.i || 0) * 0}ms">${pawn(c*CS+20, r*CS+21, 1.1, m.color || '#888')}</g><circle class="burst" cx="${c*CS+20}" cy="${r*CS+20}" r="18" fill="none" stroke="#ff2d2d" stroke-width="4" style="animation-delay:-${el}ms"/>`;
+    s += `<g class="${REDUCED ? '' : 'killmk'}"><circle cx="${c*CS+20}" cy="${r*CS+20}" r="15" fill="none" stroke="#ff2d2d" stroke-width="3"/><path d="M${c*CS+11} ${r*CS+11} l18 18 M${c*CS+29} ${r*CS+11} l-18 18" stroke="#ff2d2d" stroke-width="3" stroke-linecap="round"/></g>`; }
   for (const [p, ks] of Object.entries(S.marks || {})) for (const k of ks) if (GATE_BY_KEY.has(k)) { const g = GATE_BY_KEY.get(k), [ix, iy] = P(g.inner), ex = (g.c*CS + ix*CS)/2 + 20, ey = (g.r*CS + iy*CS)/2 + 20;
-    s += `<circle class="${REDUCED ? '' : 'mk'}" cx="${ex}" cy="${ey}" r="16" fill="${S.players[p].color}" opacity=".7" filter="url(#pglow)"/>`; }
+    const [dx, dy] = g.dir, px = ex - dx*22, py = ey - dy*22;
+    s += `<circle class="${REDUCED ? '' : 'mk'}" cx="${px}" cy="${py}" r="13" fill="${S.players[p].color}" opacity=".6" filter="url(#pglow)"/>${pawn(px, py, .8, S.players[p].color)}<g transform="translate(${px + 9} ${py - 11})"><circle r="6" fill="#2e9e5b" stroke="#fff" stroke-width="1.2"/><path d="M-3 0 l2 2.4 l4 -4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`; }
   for (const k of highlightCells()) { const [c, r] = P(k); s += `<rect class="hl" x="${c*CS+2}" y="${r*CS+2}" width="36" height="36" rx="4"/>`; }
   for (let r = 0; r < NR; r++) for (let c = 0; c < N; c++) if (interior(c, r) || GATE_BY_KEY.has(K(c, r))) s += `<rect class="hit" data-k="${K(c, r)}" x="${c*CS}" y="${r*CS}" width="40" height="40"/>`;
   svg.innerHTML = s;
@@ -1132,18 +1148,26 @@ function renderHand() {
     return buildingCard(b, `data-idx="${i}" role="button" tabindex="0" aria-label="Card ${b.n}, ${b.name}"`, pk && pk.sel === i ? 'sel' : (pk && pk.sel != null ? 'dim' : ''), wild); }).join('') + disc;
 }
 function renderLog() {
-  document.getElementById('log').innerHTML = S.log.map(l => `<li class="${l.ev === 'omen' ? 'omen' : l.ev === 'ad' ? 'ad' : l.ev ? 'ev' : ''}">${l.html}</li>`).join('');
+  document.getElementById('log').innerHTML = S.log.map(l => `<li class="${['omen', 'ad', 'death'].includes(l.ev) ? l.ev : l.ev ? 'ev' : ''}${l.ev === 'death' && isMine(l.p) ? ' mine' : ''}">${l.html}</li>`).join('');
   // sounds and banners for log lines we have not seen yet (works the same for online guests)
   const fresh = S.log.filter(l => l.id > (LAST_LOG.run === RUN ? LAST_LOG.id : Infinity));
   if (LAST_LOG.run !== RUN) { LAST_LOG.run = RUN; LAST_LOG.id = S.logSeq || 0; return; }
   LAST_LOG.id = Math.max(LAST_LOG.id, S.logSeq || 0);
   const snds = [...new Set(fresh.map(l => l.snd).filter(Boolean))].slice(0, 3); snds.forEach((n, i) => setTimeout(() => sfx(n), i * 90));
-  const big = fresh.find(l => l.ev === 'omen' || l.ev === 'ad'); if (big) banner(big.html, big.ev);
+  const mineLost = fresh.filter(l => l.ev === 'death' && isMine(l.p));
+  if (mineLost.length) {
+    const who = S.players[mineLost[0].p];
+    banner(mineLost.length === 1 ? mineLost[0].html.replace('💀 ', '') : `<b>${mineLost.length} of ${escHTML(who.name)}'s people are lost!</b> ${mineLost.map(l => l.html.replace('💀 ', '')).join(' ')}`, 'death');
+    setTimeout(() => sfx('doom'), 120); flashScreen();
+  } else { const big = fresh.find(l => l.ev === 'omen' || l.ev === 'ad'); if (big) banner(big.html, big.ev); }
 }
+/* Is this seat one of the people looking at this screen? */
+function isMine(p) { if (p == null || !S.players[p]) return false; if (NET.mode !== 'local') return p === NET.mySeat; return !S.players[p].ai; }
+function flashScreen() { if (REDUCED) return; const f = document.getElementById('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 const LAST_LOG = {run:-1, id:0};
 let bannerTimer = null;
 function banner(html, kind) {
-  const b = document.getElementById('banner'); b.className = 'banner ' + kind; b.innerHTML = `<span class="bicon">${kind === 'omen' ? '⚠️' : '🌋'}</span><span>${html}</span>`;
+  const b = document.getElementById('banner'); b.className = 'banner ' + kind; b.innerHTML = `<span class="bicon">${kind === 'omen' ? '⚠️' : kind === 'death' ? '💀' : '🌋'}</span><span>${html}</span>`;
   b.hidden = false; void b.offsetWidth; b.classList.add('show');
   clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.classList.remove('show'); setTimeout(() => b.hidden = true, 400); }, 4200);
 }
@@ -1306,7 +1330,7 @@ function flushBroadcast() {
 function snapshot(seat) {
   const key = t => t.dual ? 'z' + t.dual.join() : t.sym;
   return {players:S.players.map((p, i) => ({...p, hand: i === seat ? p.hand : []})), cits:S.cits, deckN:S.deck.length, discard:S.discard,
-    bag:[...S.bag].sort((a, b) => key(a) < key(b) ? -1 : 1), lava:[...S.lava], phase:S.phase, stirred:S.stirred, cur:S.cur, tile:S.tile, fresh:S.fresh,
+    bag:[...S.bag].sort((a, b) => key(a) < key(b) ? -1 : 1), lava:[...S.lava], phase:S.phase, stirred:S.stirred, cur:S.cur, tile:S.tile, fresh:S.fresh, freshT:S.freshT,
     log:S.log, over:S.over, dual:S.dual, lavaPlaced:S.lavaPlaced, pool:S.pool, marks:S.marks, killMarks:S.killMarks, turnNo:S.turnNo, logSeq:S.logSeq};
 }
 function noPeerLib() { if (window.Peer) return false; setErr('Online play could not load its connection library. Check your internet connection and reload the page.'); return true; }
@@ -1449,6 +1473,7 @@ function sfx(n) {
     case 'place': tone(520, .09, 'triangle', .16); tone(780, .07, 'sine', .07, .04); break;
     case 'step': tone(340, .07, 'triangle', .12); break;
     case 'lava': noise(.55, .28, 650); tone(95, .5, 'sawtooth', .07, 0, 50); break;
+    case 'doom': tone(70, 1.1, 'sawtooth', .18, 0, 35); tone(140, .9, 'square', .06, 0, 60); noise(.8, .3, 220); break;
     case 'thud': tone(120, .4, 'sine', .35, 0, 40); noise(.25, .14, 300); break;
     case 'escape': [660, 880, 1100].forEach((f, i) => tone(f, .2, 'sine', .14, i * .08)); break;
     case 'omen': tone(98, 1.5, 'sine', .25); tone(196, 1.3, 'sawtooth', .07, 0, 180); tone(233, 1.3, 'triangle', .1, .08); tone(277, 1.1, 'triangle', .08, .2); break;
