@@ -34,7 +34,7 @@ button:disabled{cursor:default}
 .gp{outline:3px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(242,193,78,.35),0 0 18px rgba(242,193,78,.8)!important}
 /* ---------- start ---------- */
 #start{align-items:center;justify-content:center;flex-direction:column;padding:20px;overflow:auto}
-#startBoard{position:absolute;inset:0;width:100%;height:100%;opacity:.55;filter:blur(1px) saturate(1.1)}
+#startBoard{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .startCard{position:relative;max-width:520px;width:100%;background:linear-gradient(rgba(40,26,14,.88),rgba(28,18,10,.92));border:1px solid rgba(242,193,78,.35);border-radius:22px;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
 .startCard h1{margin:.1em 0 0;font-size:clamp(2.2rem,7vw,3.2rem);color:var(--gold);text-shadow:0 3px 0 #6b4210,0 6px 20px rgba(0,0,0,.6);letter-spacing:.01em}
 .startCard .sub{margin:.3em 0 1em;opacity:.85}
@@ -174,7 +174,7 @@ button:disabled{cursor:default}
 #turnBanner .tb{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,transparent,rgba(20,12,6,.9) 15%,rgba(20,12,6,.9) 85%,transparent);padding:14px 80px;font-family:Fraunces,Georgia,serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:800;color:var(--gold);animation:tb 1.5s ease forwards}
 @keyframes tb{0%{opacity:0;transform:translateX(-60px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateX(60px)}}
 /* modal */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,6,2,.55);padding:14px;backdrop-filter:blur(2px)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,6,2,.62);padding:14px}
 .modal.on{display:flex}
 .sheet{width:100%;max-width:520px;max-height:calc(100dvh - 28px);overflow:auto;background:linear-gradient(#fbf3df,#efdfbb);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:sheet .25s ease}
 @keyframes sheet{from{transform:translateY(20px);opacity:0}}
@@ -271,6 +271,25 @@ button:disabled{cursor:default}
 #side .plist .pl .av{width:28px;height:28px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+.lastHalo{fill:none;stroke-width:4;opacity:.9;filter:url(#blurF);animation:lastp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes lastp{50%{opacity:.35;transform:scale(1.15)}}
+.landRing{fill:none;stroke-width:5;animation:land 1s ease-out forwards;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes land{from{transform:scale(.5);opacity:1}to{transform:scale(2.4);opacity:0}}
+.trail{animation:trail 2.2s ease forwards;opacity:.7}
+@keyframes trail{to{opacity:0}}
+.flash{animation:flash .7s ease 3}
+@keyframes flash{50%{filter:brightness(1.8) drop-shadow(0 0 12px #fff6a0)}}
+.av.xs{width:20px;height:20px;font-size:11px;box-shadow:0 0 0 1.5px rgba(255,255,255,.8);margin-right:6px;vertical-align:middle}
+.av.xs .bot{display:none}
+#log .lg{display:flex;align-items:center;padding:2px 4px;border-radius:6px}
+#log .lg.has{cursor:pointer}#log .lg.has:hover{background:rgba(255,255,255,.08)}
+#log .see{opacity:.5;font-size:.75em}
+.pk{display:inline-block;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.08);font-weight:700;font-size:.85rem;min-width:44px;text-align:center}
+.pk.done{background:#8cc152;color:#fff}.pk.now{background:var(--gold);animation:pulse 1s infinite}.pk.lit{background:#2f67c4;color:#fff;transform:scale(1.08)}
+a.btn{text-decoration:none}
+@media (max-width:760px) and (orientation:portrait){#padHint{display:none!important}}
+@media (prefers-reduced-motion:reduce){.lastHalo{animation:none!important;opacity:.9}.landRing{display:none}}
+
 </style>
 </head>
 <body>
@@ -287,7 +306,7 @@ button:disabled{cursor:default}
       <button class="btn soon" id="mTV"><span>📺 Host on TV (Party)</span><small>next update</small></button>
       <button class="btn soon" id="mJoin"><span>🔑 Join game</span><small>next update</small></button>
     </div>
-    <a class="backlink" href="../">← Back to the game table</a>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:14px;display:flex;flex-wrap:wrap"><a class="btn dark" href="../" id="homeBtn">🏠 Game Table</a><button class="btn dark" id="padSetupBtn">🎮 Controller setup</button></div>
   </div>
 </section>
 
@@ -308,7 +327,7 @@ button:disabled{cursor:default}
     <div id="coach"></div>
     <div class="box" id="hand"></div>
     <div id="actions"></div>
-    <div class="box" id="logBox"><h3>Game log</h3><div id="log"></div></div>
+    <div class="box" id="logBox"><h3>Recent moves · tap to find on board</h3><div id="log"></div></div>
   </aside>
 </section>
 
@@ -318,7 +337,7 @@ button:disabled{cursor:default}
 <div id="turnBanner"></div>
 <div id="fx"></div>
 <canvas id="confetti"></canvas>
-<div id="padHint"><span><b style="background:#3a9a3a">A</b>Select</span><span><b style="background:#c0392b">B</b>Back</span><span><b style="background:#2f67c4">X</b>Roll / End</span><span><b style="background:#d4a017">Y</b>Trade</span><span>LB/RB Board ⇄ Buttons</span><span>☰ Menu</span></div>
+<div id="padHint"></div>
 <script>
 /* ===================== ENGINE (pure, no DOM) ===================== */
 const RES=['brick','lumber','wool','grain','ore'];
@@ -408,7 +427,7 @@ function newGame(opts){
 }
 
 const nameOf=(G,p)=>G.players[p].name;
-function log(G,msg,p){G.log.push({msg,p,turn:G.turnNo});if(G.log.length>200)G.log.shift();}
+function log(G,msg,p,key){G.log.push({msg,p,key,turn:G.turnNo});if(G.log.length>200)G.log.shift();}
 
 function canSettle(G,p,v,setup){
   if(G.bld[v])return false;
@@ -514,11 +533,11 @@ function act(G,p,a){
     G.bld[a.v]={p,t:1};P.settlements--;G.setup.lastV=a.v;G.setup.stage='road';
     ev.push({k:'build',what:'settlement',at:a.v,p});
     if(G.setup.idx>=G.players.length){const gains=[];GEO.verts[a.v].hexes.forEach(hi=>{const r=TERRAIN_RES[G.terrain[hi]];if(r&&G.bank[r]>0){P.hand[r]++;G.bank[r]--;gains.push({p,r,n:1,hex:hi,v:a.v});}});ev.push({k:'produce',gains,setup:true});}
-    log(G,`${P.name} placed a settlement.`,p);break;}
+    log(G,`${P.name} placed a settlement.`,p,'v'+a.v);break;}
   case 'placeRoad':{
     if(G.phase!=='setup'||G.setup.stage!=='road')return fail('Not now');
     if(!canRoad(G,p,a.e,G.setup.lastV))return fail('Illegal road');
-    G.road[a.e]=p;P.roads--;ev.push({k:'build',what:'road',at:a.e,p});
+    G.road[a.e]=p;P.roads--;ev.push({k:'build',what:'road',at:a.e,p});log(G,`${P.name} placed a road.`,p,'e'+a.e);
     G.setup.idx++;G.setup.stage='settlement';G.setup.lastV=-1;
     if(G.setup.idx>=G.setup.order.length){G.phase='main';G.cur=0;G.turnNo=1;G.rolled=false;ev.push({k:'turn',p:0});log(G,`Setup done. First turn: ${nameOf(G,0)}.`);}
     else ev.push({k:'setupNext',p:G.setup.order[G.setup.idx]});
@@ -545,7 +564,7 @@ function act(G,p,a){
     if(a.hex===G.robber||a.hex==null||a.hex<0||a.hex>18)return fail('Must move the robber');
     const vics=robberVictims(G,a.hex,p);
     if(vics.length&&!vics.includes(a.victim))return fail('Pick a victim');
-    G.robber=a.hex;ev.push({k:'robber',hex:a.hex,p});log(G,`${P.name} moved the robber to ${TERRAIN_NAME[G.terrain[a.hex]]}${G.nums[a.hex]?' '+G.nums[a.hex]:''}.`,p);
+    G.robber=a.hex;ev.push({k:'robber',hex:a.hex,p});log(G,`${P.name} moved the robber to ${TERRAIN_NAME[G.terrain[a.hex]]}${G.nums[a.hex]?' '+G.nums[a.hex]:''}.`,p,'h'+a.hex);
     if(vics.length){const r=giveRandom(G,a.victim,p);if(r){P.stats.stolen++;G.players[a.victim].stats.robbed++;ev.push({k:'steal',from:a.victim,to:p,r});log(G,`${P.name} stole a card from ${nameOf(G,a.victim)}.`,p);}}
     G.pending=null;break;}
   case 'build':{
@@ -554,13 +573,13 @@ function act(G,p,a){
     if(!free&&(!G.rolled||G.pending))return fail('Roll first');
     if(a.what==='road'){if(!canRoad(G,p,a.at))return fail('Illegal road');
       if(!free){if(!hasRes(P.hand,COST.road))return fail('Need brick + lumber');pay(G,p,COST.road);}
-      G.road[a.at]=p;P.roads--;P.stats.built.road++;ev.push({k:'build',what:'road',at:a.at,p});log(G,`${P.name} built a road${free?' (free)':''}.`,p);
+      G.road[a.at]=p;P.roads--;P.stats.built.road++;ev.push({k:'build',what:'road',at:a.at,p});log(G,`${P.name} built a road${free?' (free)':''}.`,p,'e'+a.at);
       if(free){G.pending.left--;if(G.pending.left<=0||P.roads<=0||!legalRoads(G,p).length)G.pending=null;}
       updateLongest(G,ev);}
     else if(a.what==='settlement'){if(!canSettle(G,p,a.at,false))return fail('Illegal settlement');if(!hasRes(P.hand,COST.settlement))return fail('Not enough resources');
-      pay(G,p,COST.settlement);G.bld[a.at]={p,t:1};P.settlements--;P.stats.built.settlement++;ev.push({k:'build',what:'settlement',at:a.at,p});log(G,`${P.name} built a settlement.`,p);updateLongest(G,ev);}
+      pay(G,p,COST.settlement);G.bld[a.at]={p,t:1};P.settlements--;P.stats.built.settlement++;ev.push({k:'build',what:'settlement',at:a.at,p});log(G,`${P.name} built a settlement.`,p,'v'+a.at);updateLongest(G,ev);}
     else if(a.what==='city'){if(!canCity(G,p,a.at))return fail('Illegal city');if(!hasRes(P.hand,COST.city))return fail('Not enough resources');
-      pay(G,p,COST.city);G.bld[a.at]={p,t:2};P.cities--;P.settlements++;P.stats.built.city++;ev.push({k:'build',what:'city',at:a.at,p});log(G,`${P.name} built a city.`,p);
+      pay(G,p,COST.city);G.bld[a.at]={p,t:2};P.cities--;P.settlements++;P.stats.built.city++;ev.push({k:'build',what:'city',at:a.at,p});log(G,`${P.name} built a city.`,p,'v'+a.at);
       if(P.stats.built.city===1)G.moments.push({turn:G.turnNo,p,text:'built a first city'});}
     else return fail('?');
     break;}
@@ -872,8 +891,10 @@ const COLORS=[{n:'Red',c:'#c8382e',d:'#6e1912',l:'#f07a6c'},{n:'Blue',c:'#2f67c4
 const AVATARS=['🧑‍🌾','👩‍🌾','🧔','👷','🧙','🤠','👸','🧝','🦊','🐻','🐸','🐼','🦁','🐯','🦄','🐙'];
 const BOTS=[{name:'Brick Baron',av:'🦫',persona:'builder',blurb:'loves roads'},{name:'Wooly Wendy',av:'🐑',persona:'trader',blurb:'happy to trade'},{name:'Captain Ore',av:'🦜',persona:'aggressive',blurb:'robber-happy'},{name:'Grainne',av:'🐮',persona:'careful',blurb:'plays it safe'},{name:'Old Owl',av:'🦉',persona:'collector',blurb:'hoards cards'}];
 const S=100;
+const GLYPH=['●','▲','■','◆'];
+const glowCol=ci=>COLORS[ci].n==='White'?'#ffffff':COLORS[ci].l;
 let G=null,CFG=null;
-const UI={viewer:-1,mode:null,undo:[],fresh:new Set(),botOffers:{},td:null,hint:false,fb:null,seen:{},advice:null,curtain:false,botT:null};
+const UI={last:{},robPrev:null,robTrail:false,hintOnce:false,viewer:-1,mode:null,undo:[],fresh:new Set(),botOffers:{},td:null,hint:false,fb:null,seen:{},advice:null,curtain:false,botT:null};
 const SET=Object.assign({sfx:true,music:false,speed:'normal',coach:'coach',layout:'beginner'},store.get('isles-settings',{}));
 const saveSet=()=>store.set('isles-settings',SET);
 let PROFILE=Object.assign({name:'You',av:'🧑‍🌾',color:0},store.get('isles-profile',{}));
@@ -938,6 +959,8 @@ function defsHTML(players){
   <radialGradient id="seaGlow" cx=".5" cy=".5" r=".55"><stop offset=".6" stop-color="#7fd0ff" stop-opacity=".0"/><stop offset="1" stop-color="#001a33" stop-opacity=".45"/></radialGradient>
   <filter id="sh" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="2.5" dy="5" stdDeviation="2.5" flood-color="#000" flood-opacity=".5"/></filter>
   <filter id="tileSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#00203a" flood-opacity=".55"/></filter>
+  <filter id="blurF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  ${(players||[]).map((P,i)=>{const c=COLORS[P.color];return `<filter id="glow${i}" x="-90%" y="-90%" width="280%" height="280%"><feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="${glowCol(P.color)}" flood-opacity="1"/><feDropShadow dx="2.5" dy="5" stdDeviation="2.5" flood-color="#000" flood-opacity=".45"/></filter>`;}).join('')}
   ${pg}</defs>`;
 }
 function staticBoardHTML(G){
@@ -956,7 +979,7 @@ function staticBoardHTML(G){
       ${t==='any'?`<text y="9" text-anchor="middle" font-size="25" font-weight="800" font-family="Georgia,serif" fill="#3a2a14">3:1</text>`:`<g transform="translate(-17 -21) scale(.85)">${ICON[t].replace('<svg viewBox="0 0 40 40">','<svg viewBox="0 0 40 40" width="40" height="40">')}</g><text y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="Georgia,serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2:1</text>`}</g></g>`;});
   h+='</g>';
   // tiles
-  h+=`<g filter="url(#tileSh)">${GEO.hexes.map((hx,i)=>`<g transform="translate(${hx.x*S} ${hx.y*S})"><polygon points="${hexPts(S)}" fill="url(#pt-${G.terrain[i]})"/><polygon points="${hexPts(S)}" fill="url(#tileLight)"/><polygon points="${hexPts(96)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><polygon points="${hexPts(S)}" fill="none" stroke="#efe0b8" stroke-width="5" stroke-linejoin="round"/></g>`).join('')}</g>`;
+  h+=`<g filter="url(#tileSh)">${GEO.hexes.map((hx,i)=>`<g data-key="h${i}" transform="translate(${hx.x*S} ${hx.y*S})"><polygon points="${hexPts(S)}" fill="url(#pt-${G.terrain[i]})"/><polygon points="${hexPts(S)}" fill="url(#tileLight)"/><polygon points="${hexPts(96)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><polygon points="${hexPts(S)}" fill="none" stroke="#efe0b8" stroke-width="5" stroke-linejoin="round"/></g>`).join('')}</g>`;
   // tokens
   h+='<g id="tokens">';
   GEO.hexes.forEach((hx,i)=>{const n=G.nums[i];if(!n)return;const red=n===6||n===8;const pips=PIPS[n];
@@ -968,22 +991,26 @@ function staticBoardHTML(G){
 }
 function buildBoard(){const svg=$('board');svg.innerHTML=staticBoardHTML(G);}
 const SETTLE_D='M-15 14 V-3 L0 -17 L15 -3 V14 Z',CITY_D='M-25 15 V-4 L-13 -17 L-1 -4 V-1 H25 V15 Z';
-function pieceSVG(kind,p,fresh){
-  const c=COLORS[G.players[p].color];const d=kind==='city'?CITY_D:SETTLE_D;
+function pieceSVG(kind,p,fresh,last){
+  const c=COLORS[G.players[p].color];const d=kind==='city'?CITY_D:SETTLE_D;const gc=glowCol(G.players[p].color);
   const shade=kind==='city'?'M-13 -17 L-1 -4 V15 H-13 Z M-1 -1 H25 V15 H-1 Z':'M0 -17 L15 -3 V14 H0 Z';
-  const win=kind==='city'?'<rect x="-17" y="2" width="7" height="13" fill="rgba(0,0,0,.4)"/><rect x="5" y="4" width="6" height="6" fill="rgba(255,240,180,.55)"/><rect x="15" y="4" width="6" height="6" fill="rgba(255,240,180,.55)"/>':'<rect x="-4" y="3" width="8" height="11" fill="rgba(0,0,0,.38)"/>';
-  return `<g class="pieceG ${fresh?'fresh':''}"><g filter="url(#sh)" transform="scale(${kind==='city'?1.35:1.4})"><path d="${d}" fill="url(#pg${p})" stroke="${c.d}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" fill="url(#grainP)" opacity=".35" style="mix-blend-mode:multiply"/><path d="${shade}" fill="#000" opacity=".16"/>${win}<path d="${kind==='city'?'M-24 -4 L-13 -16':'M-14 -3 L0 -16'}" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/></g></g>`;
+  const win=kind==='city'?'<rect x="5" y="3" width="6" height="6" fill="rgba(255,240,180,.55)"/><rect x="15" y="3" width="6" height="6" fill="rgba(255,240,180,.55)"/>':'';
+  const gx=kind==='city'?-13:0,dark=c.n==='White'||c.n==='Orange';
+  const glyph=`<text x="${gx}" y="11" text-anchor="middle" font-size="11" font-weight="900" fill="${dark?'#3a2a14':'#fff'}" opacity=".85">${GLYPH[p%4]}</text>`;
+  return `${last?`<circle class="lastHalo" r="${kind==='city'?36:30}" stroke="${gc}"/>`:''}${fresh?`<circle class="landRing" r="22" stroke="${gc}"/>`:''}<g class="pieceG ${fresh?'fresh':''}"><g filter="url(#glow${p})" transform="scale(${kind==='city'?1.35:1.4})"><path d="${d}" fill="url(#pg${p})" stroke="${c.d}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" fill="url(#grainP)" opacity=".35" style="mix-blend-mode:multiply"/><path d="${shade}" fill="#000" opacity=".16"/>${win}${glyph}<path d="${kind==='city'?'M-24 -4 L-13 -16':'M-14 -3 L0 -16'}" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/></g></g>`;
 }
-function roadSVG(p,fresh){const c=COLORS[G.players[p].color];
-  return `<g class="pieceG ${fresh?'fresh':''}"><g filter="url(#sh)"><rect x="-32" y="-8" width="64" height="16" rx="4" fill="url(#pg${p})" stroke="${c.d}" stroke-width="2"/><rect x="-32" y="-8" width="64" height="16" rx="4" fill="url(#grainP)" opacity=".38" style="mix-blend-mode:multiply"/><rect x="-29" y="-6" width="58" height="3" rx="1.5" fill="rgba(255,255,255,.4)"/></g></g>`;}
+function roadSVG(p,fresh,last){const c=COLORS[G.players[p].color];const gc=glowCol(G.players[p].color);const dark=c.n==='White'||c.n==='Orange';
+  return `${last?`<rect class="lastHalo" x="-40" y="-14" width="80" height="28" rx="12" stroke="${gc}"/>`:''}${fresh?`<rect class="landRing" x="-34" y="-10" width="68" height="20" rx="8" stroke="${gc}"/>`:''}<g class="pieceG ${fresh?'fresh':''}"><g filter="url(#glow${p})"><rect x="-32" y="-8" width="64" height="16" rx="4" fill="url(#pg${p})" stroke="${c.d}" stroke-width="2"/><rect x="-32" y="-8" width="64" height="16" rx="4" fill="url(#grainP)" opacity=".38" style="mix-blend-mode:multiply"/><rect x="-29" y="-6" width="58" height="3" rx="1.5" fill="rgba(255,255,255,.4)"/><text y="4" text-anchor="middle" font-size="10" font-weight="900" fill="${dark?'#3a2a14':'#fff'}" opacity=".8">${GLYPH[p%4]}</text></g></g>`;}
 function renderPieces(){
-  let r='';G.road.forEach((p,e)=>{if(p<0)return;const E=GEO.edges[e];r+=`<g transform="translate(${E.x*S} ${E.y*S}) rotate(${E.ang})">${roadSVG(p,UI.fresh.has('e'+e))}</g>`;});
+  let r='';G.road.forEach((p,e)=>{if(p<0)return;const E=GEO.edges[e];r+=`<g data-key="e${e}" transform="translate(${E.x*S} ${E.y*S}) rotate(${E.ang})">${roadSVG(p,UI.fresh.has('e'+e),UI.last[p]==='e'+e)}</g>`;});
   $('roadsL').innerHTML=r;
-  let b='';G.bld.forEach((x,v)=>{if(!x)return;const [px,py]=vXY(v);b+=`<g transform="translate(${px} ${py-4})">${pieceSVG(x.t===2?'city':'settlement',x.p,UI.fresh.has('v'+v))}</g>`;});
+  let b='';G.bld.forEach((x,v)=>{if(!x)return;const [px,py]=vXY(v);b+=`<g data-key="v${v}" transform="translate(${px} ${py-4})">${pieceSVG(x.t===2?'city':'settlement',x.p,UI.fresh.has('v'+v),UI.last[x.p]==='v'+v)}</g>`;});
   $('bldL').innerHTML=b;
   const [hx,hy]=hexXY(G.robber);
   let rob=$('robberG');if(!rob){$('robberL').innerHTML=`<g id="robberG"><g filter="url(#sh)"><ellipse cy="27" rx="19" ry="6" fill="rgba(0,0,0,.35)"/><path d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="url(#robG)" stroke="#050505" stroke-width="2"/><ellipse cx="-5" cy="-18" rx="3" ry="5.5" fill="rgba(255,255,255,.35)"/><path d="M-10 6 Q0 10 10 6" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/></g></g>`;rob=$('robberG');}
   rob.style.transform=`translate(${hx-42}px,${hy-6}px)`;
+  let gh=$('robGhost');if(!gh){$('robberL').insertAdjacentHTML('afterbegin','<g id="robGhost"></g>');gh=$('robGhost');}
+  if(UI.robPrev!=null&&UI.robPrev!==G.robber){const [ox,oy]=hexXY(UI.robPrev);gh.innerHTML=`<path transform="translate(${ox-42} ${oy-6})" d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="rgba(0,0,0,.15)" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>${UI.robTrail?`<line class="trail" x1="${ox-42}" y1="${oy-6}" x2="${hx-42}" y2="${hy-6}" stroke="#1b1b1f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12"/>`:''}`;UI.robTrail=false;}else gh.innerHTML='';
   document.querySelectorAll('.tok').forEach(t=>t.style.opacity='');const tk=$('tok'+G.robber);if(tk)tk.style.opacity='.45';
   UI.fresh.clear();
 }
@@ -1000,7 +1027,7 @@ function spotList(){
   return null;
 }
 function renderSpots(){
-  const L=spotList();const adv=UI.advice;const showRec=adv&&adv.spot&&(coachLevel()==='coach'||(coachLevel()==='hints'&&UI.hint));
+  const L=spotList();const adv=UI.advice;const showRec=adv&&adv.spot&&(coachLevel()==='coach'||UI.hint||UI.hintOnce);
   let h='';
   if(L){L.ids.forEach(id=>{const rec=showRec&&adv.spot.id===id&&(adv.spot.k===L.k||(adv.spot.k==='v'&&L.k==='c'));
     if(L.k==='v'||L.k==='c'){const [x,y]=vXY(id);h+=`<g class="spot ${rec?'rec':''}" data-k="${L.k}" data-id="${id}" transform="translate(${x} ${y})"><circle r="27" fill="transparent"/><circle class="ring" r="${L.k==='c'?25:15}"/></g>`;}
@@ -1074,7 +1101,8 @@ function bannerText(){
   else t=you?(UI.mode?`Choose where to build your ${UI.mode}`:'Trade and build, then end your turn'):`${P.name} is building…`;
   return `${avHTML(p,'sm')}<span class="txt">${esc(t)}</span>`;
 }
-function renderLog(){$('log').innerHTML=G.log.slice(-40).reverse().map(l=>`<div>${l.p!=null?`<span class="dot" style="background:${COLORS[G.players[l.p].color].c}"></span>`:''}${esc(l.msg)}</div>`).join('');}
+function renderLog(){$('log').innerHTML=G.log.slice(-40).reverse().map(l=>`<div class="lg ${l.key?'has':''}" ${l.key?`data-fk="${l.key}" role="button" title="Show on board"`:''}>${l.p!=null?avHTML(l.p,'xs'):'<span class="av xs" style="--c:#6b5a44">🎲</span>'}<span>${esc(l.msg)}${l.key?' <span class="see">👁</span>':''}</span></div>`).join('');}
+$('log').addEventListener('click',e=>{const d=e.target.closest('[data-fk]');if(!d)return;const el=$('board').querySelector(`[data-key="${d.dataset.fk}"]`);if(!el)return;el.classList.remove('flash');void el.getBBox();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2100);});
 function refresh(){
   if(!G)return;renderPieces();renderPlayers();renderHand();updateCoach();renderSpots();renderActions();renderLog();$('banner').innerHTML=bannerText();
   document.querySelectorAll('.pl').forEach(el=>el.classList.toggle('thinking',G.phase!=='over'&&isBotActing()&&actors(G).includes(+el.dataset.pl)));
@@ -1131,6 +1159,7 @@ function updateCoach(){
   const lv=coachLevel();const P=G.players[p];
   const lvl=`<div class="lv">${['off','hints','coach'].map(l=>`<button class="${lv===l?'on':''}" data-coach="${l}">${l==='off'?'Off':l==='hints'?'Hints':'Coach'}</button>`).join('')}</div>`;
   el.className=lv==='off'?'off':'';
+  if(lv==='off'&&UI.hintOnce&&showPrivate()&&actors(G).includes(p)){const adv=coachAdvice(p);UI.advice=adv;el.className='';el.innerHTML=`<div class="hd"><b>🧭 Hint</b>${lvl}</div><div class="say">${esc(adv.say)}</div>${adv.why?`<div class="why">${esc(adv.why)}</div>`:''}`;return;}
   if(lv==='off'||!showPrivate()){UI.advice=null;el.innerHTML=`<div class="hd"><b>🧭 Coach</b>${showPrivate()?lvl:''}</div>`;return;}
   const acting=actors(G).includes(p)&&G.phase!=='over';
   let body='';UI.advice=null;
@@ -1170,9 +1199,11 @@ function doAct(p,a){
   const snap=undoable?JSON.stringify(G):null;
   const adv=human?UI.advice:null;let pre={};
   if(a.t==='placeSettlement'&&adv&&adv.a&&adv.a.t==='placeSettlement'){const st=G.players[p].settlements===5?'first':'second';pre={mine:AI.vScore(G,p,a.v,st),best:AI.vScore(G,p,adv.a.v,st)};}
+  const robBefore=G.robber;
   const r=act(G,p,a);
+  if(r.ok&&G.robber!==robBefore){UI.robPrev=robBefore;UI.robTrail=true;}
   if(!r.ok){if(human){toast(r.err,'⚠️');SFX.play('bad');}else{console.warn('bot action rejected',a,r.err);const f=act(G,p,{t:'end'});if(!f.ok){const fb=AI.robber(G,p);act(G,p,fb);}step();}return false;}
-  if(human){UI.fb=null;UI.hint=false;}
+  if(human){UI.fb=null;UI.hint=false;UI.hintOnce=false;}
   if(snap)UI.undo.push(snap);
   if(!human||r.ev.some(e=>['dice','steal','buyDev','turn','monopoly','robber','gain','setupNext'].includes(e.k)))UI.undo=[];
   if(a.t==='build'||a.t==='end')UI.mode=null;
@@ -1251,7 +1282,7 @@ function animate(evs){
       if(e.blocked>=0)setTimeout(()=>toast(`The robber blocks the ${TERRAIN_NAME[G.terrain[e.blocked]]} ${G.nums[e.blocked]}`,'🦹'),delay);
       if(!e.setup&&!e.gains.length&&e.sum)setTimeout(()=>toast(`${e.sum}: nobody produces`,'🎲'),delay);
       break;}
-    case 'build':{UI.fresh.add((e.what==='road'?'e':'v')+e.at);setTimeout(()=>SFX.play('build'),80);
+    case 'build':{UI.fresh.add((e.what==='road'?'e':'v')+e.at);UI.last[e.p]=(e.what==='road'?'e':'v')+e.at;setTimeout(()=>SFX.play('build'),80);
       if(e.what!=='road'&&G.phase!=='setup'){const [x,y]=vXY(e.at);setTimeout(()=>floatText('+1',svgToScreen(x,y)),100);avReact(e.p,'cheer');}break;}
     case 'robber':SFX.play('robber');break;
     case 'steal':{const v=UI.viewer;const msg=v===e.to?`You stole ${RES_NAME[e.r]} from ${esc(G.players[e.from].name)}`:v===e.from?`${esc(G.players[e.to].name)} stole your ${RES_NAME[e.r]}`:`${esc(G.players[e.to].name)} stole from ${esc(G.players[e.from].name)}`;
@@ -1265,7 +1296,7 @@ function animate(evs){
     case 'trade':{RES.forEach(r=>{for(let k=0;k<(e.give[r]||0);k++)flyTo(ICON[r],'',plAnchor(e.p),plAnchor(e.to),k*80);for(let k=0;k<(e.get[r]||0);k++)flyTo(ICON[r],'',plAnchor(e.to),plAnchor(e.p),k*80+150);});SFX.play('card');
       toast(`${esc(G.players[e.p].name)} ⇄ ${esc(G.players[e.to].name)}: ${fmtCards(e.give)} for ${fmtCards(e.get)}`,'🤝');break;}
     case 'bank':SFX.play('coin');if(!isHuman(e.p))toast(`${esc(G.players[e.p].name)} traded ${e.n} ${RES_NAME[e.give]} → ${RES_NAME[e.get]}`,'⚓');break;
-    case 'turn':case 'setupNext':setTimeout(()=>{turnBanner(e.p);if(isHuman(e.p)){SFX.play('turn');try{navigator.vibrate&&navigator.vibrate(60);}catch(x){}}},delay+200);break;
+    case 'turn':case 'setupNext':if(!(G.phase==='setup'&&G.setup.stage==='road'))delete UI.last[e.p];setTimeout(()=>{turnBanner(e.p);if(isHuman(e.p)){SFX.play('turn');try{navigator.vibrate&&navigator.vibrate(60);}catch(x){}}},delay+200);break;
     case 'win':setTimeout(()=>{SFX.play('win');confetti();avReact(e.p,'cheer');},400);break;
     }
   }
@@ -1358,7 +1389,7 @@ function rulesHTML(){
   <h3>Rolling a 7</h3><p>Nobody collects. Anyone with more than 7 cards discards half (rounded down). The roller moves the robber to a new hex and steals 1 random card from a player there.</p>
   <h3>Development cards</h3><p>${Object.keys(DEV_NAME).map(k=>`${DEV_ICON[k]} <b>${DEV_NAME[k]}</b> (${k==='knight'?14:k==='vp'?5:2}): ${DEV_DESC[k]}`).join('<br>')}<br>Play at most one per turn, never on the turn you bought it (you may play it before rolling).</p>
   <h3>Bonus cards (2 points each)</h3><p><b>Longest Road</b>: first to a continuous road of 5+; another player must build a longer one to take it. <b>Largest Army</b>: first to play 3 knights; taken by playing more.</p>
-  <h3>Controller</h3><p>Ⓐ select · Ⓑ back/cancel · Ⓧ roll or end turn · Ⓨ trade · LB board, RB buttons · ☰ menu · ⧉ rules. The stick and D-pad move between spots and buttons.</p>
+  <h3>Controller &amp; keyboard</h3><p>D-pad (or left stick) moves the highlight · <b>A</b> select · <b>B</b> back · <b>X</b> roll / end turn · <b>Y</b> coach hint · <b>L / R</b> jump between board, hand, buttons and coach · <b>Start</b> menu · <b>Select</b> rules. Keyboard: arrows, Enter, Esc, Space, H, Q / E, M, Tab. Xbox controllers work right away; other controllers (like an iBuffalo SNES pad) ask you to press each button once, then remember it. In pass-and-play each player can claim their own controller on the setup screen.</p>
   <div class="row"><button class="btn primary" data-back onclick="closeModal()">Got it</button></div></div>`;
 }
 function openMenu(){
@@ -1369,7 +1400,8 @@ function openMenu(){
    <div class="opt"><span>Music</span><button class="btn small" id="mMus">${SET.music?'On':'Off'}</button></div>
    <div class="opt"><span>Computer speed</span><button class="btn small" id="mSpd">${SET.speed==='fast'?'Fast':'Normal'}</button></div>
    <div class="row"><button class="btn" id="mRules">How to play</button>${CFG.mode==='solo'?`<button class="btn" id="mUndo" ${UI.undo.length?'':'disabled'}>↶ Undo</button>`:''}</div>
-   <div class="row"><button class="btn dark" id="mNew">New game</button><button class="btn dark" id="mQuit">Quit to title</button></div>
+   <div class="row"><button class="btn" id="mPad">🎮 Controller setup</button></div>
+   <div class="row"><button class="btn dark" id="mNew">New game</button><button class="btn dark" id="mQuit">Quit to title</button><button class="btn dark" id="mHome">🏠 Game Table</button></div>
    <div class="row"><button class="btn primary" data-back id="mRes">Resume</button></div>`);
   $('sheet').onclick=e=>{const t=e.target.closest('button');if(!t)return;
     if(t.dataset.mc){if(p>=0)G.players[p].coach=t.dataset.mc;SET.coach=t.dataset.mc;saveSet();closeModal();refresh();openMenu();}
@@ -1380,6 +1412,8 @@ function openMenu(){
     else if(t.id==='mUndo'){closeModal();undo();}
     else if(t.id==='mNew'){closeModal();quitGame();showSetup(CFG.mode);}
     else if(t.id==='mQuit'){closeModal();quitGame();showScreen('start');}
+    else if(t.id==='mPad')openPadSetup();
+    else if(t.id==='mHome')leaveConfirm();
     else if(t.id==='mRes')closeModal();};
 }
 $('menuBtn').onclick=openMenu;$('helpBtn').onclick=()=>openModal(rulesHTML());
@@ -1398,8 +1432,8 @@ function showEnd(){
    <div class="results">${order.map((i,k)=>`<div class="r ${i===G.winner?'w':''}">${avHTML(i,i===G.winner?'win':'')}<div class="n">${k+1}. ${esc(G.players[i].name)}<small>${brk(i)||'—'}</small></div><div class="s">${vpOf(G,i,true)}</div></div>`).join('')}</div>
    <div class="sect"><h3>Key moments</h3><ul style="margin:.2em 0;padding-left:1.2em">${mom||'<li>A close, steady game.</li>'}${hot?`<li>Most rolled number: ${hot[0]} (${hot[1]} times) over ${G.turnNo} turns.</li>`:''}</ul></div>
    ${tips?`<div class="sect"><h3>Tips for next time</h3><ul style="margin:.2em 0;padding-left:1.2em">${tips}</ul></div>`:''}
-   <div class="row"><button class="btn primary" id="eAgain">Play again</button><button class="btn" id="eSetup">Change setup</button><button class="btn dark" id="eQuit">Title</button></div>`);
-  $('eAgain').onclick=()=>{closeModal();startGame();};$('eSetup').onclick=()=>{closeModal();quitGame();showSetup(CFG.mode);};$('eQuit').onclick=()=>{closeModal();quitGame();showScreen('start');};
+   <div class="row"><button class="btn primary" id="eAgain">Play again</button><button class="btn" id="eSetup">Change setup</button><button class="btn dark" id="eQuit">🏠 Game Table</button></div>`);
+  $('eAgain').onclick=()=>{closeModal();startGame();};$('eSetup').onclick=()=>{closeModal();quitGame();showSetup(CFG.mode);};$('eQuit').onclick=()=>{location.href='../';};
 }
 function tipsFor(h){const P=G.players[h];const out=[];const prod=AI.prod(G,h);const types=RES.filter(r=>prod[r]>0).length;
   if(P.stats.bank4>=4&&RES.every(r=>ratio(G,h,r)===4))out.push(`You made ${P.stats.bank4} trades at 4:1. A harbor settlement would have saved cards.`);
@@ -1411,9 +1445,11 @@ function tipsFor(h){const P=G.players[h];const out=[];const prod=AI.prod(G,h);co
   return out.slice(0,2);}
 
 /* ---------- gamepad / keyboard navigation ---------- */
-const Nav={cur:null,active:false,
-  layer(){if($('curtain').classList.contains('on'))return $('curtain');if($('modal').classList.contains('on'))return $('sheet');for(const s of ['start','setupScr','game'])if($(s).classList.contains('on'))return $(s);return document.body;},
-  items(root){root=root||this.layer();return [...root.querySelectorAll('button:not([disabled]),input,[data-nav],.spot,a.backlink')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';});},
+const modalOn=()=>$('modal').classList.contains('on');
+const Nav={cur:null,active:false,src:'touch',
+  setSrc(s){if(this.src!==s){this.src=s;updateHint();}},
+  layer(){if($('curtain').classList.contains('on'))return $('curtain');if(modalOn())return $('sheet');for(const s of ['start','setupScr','game'])if($(s).classList.contains('on'))return $(s);return document.body;},
+  items(root){root=root||this.layer();return [...root.querySelectorAll('button:not([disabled]),input,[data-nav],.spot,[data-fk]')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';});},
   focus(el){document.querySelectorAll('.gp').forEach(x=>x.classList.remove('gp'));this.cur=el;if(!el)return;if(this.active)el.classList.add('gp');
     if(el.tagName==='INPUT'){el.focus();}else if(el.focus&&!(el instanceof SVGElement)){try{el.focus({preventScroll:true});}catch(e){}}
     if(!(el instanceof SVGElement))el.scrollIntoView?.({block:'nearest',inline:'nearest'});},
@@ -1427,43 +1463,108 @@ const Nav={cur:null,active:false,
     if(best){this.focus(best);SFX.play('click');}},
   activate(){if(!this.cur)return this.focusFirst();const el=this.cur;if(el.tagName==='INPUT'){el.focus();return;}
     if(el instanceof SVGElement)el.dispatchEvent(new MouseEvent('click',{bubbles:true}));else el.click();setTimeout(()=>this.refresh(),30);},
-  back(){const b=this.layer().querySelector('[data-back]');if(b){b.click();return;}if($('modal').classList.contains('on')&&!UI.modalForced&&!UI.modalBlocks){closeModal();return;}if(UI.mode){UI.mode=null;refresh();}},
+  back(){const b=this.layer().querySelector('[data-back]');if(b){b.click();return;}if(modalOn()&&!UI.modalForced&&!UI.modalBlocks){closeModal();return;}if(UI.mode){UI.mode=null;refresh();}},
 };
+function updateHint(){const h=$('padHint');
+  if(Nav.src==='pad')h.innerHTML=`<span><b style="background:#3a9a3a">A</b>Select</span><span><b style="background:#c0392b">B</b>Back</span><span><b style="background:#2f67c4">X</b>Roll / End</span><span><b style="background:#d4a017">Y</b>Hint</span><span>L / R Panels</span><span>Start Menu</span><span>Select Rules</span>`;
+  else if(Nav.src==='key')h.innerHTML=`<span>Arrows move</span><span>Enter select</span><span>Esc back</span><span>Space roll / end</span><span>H hint</span><span>Q / E panels</span><span>M menu</span><span>Tab rules</span>`;
+  h.classList.toggle('on',Nav.src!=='touch');}
 function autoFocusSpot(){if(!Nav.active)return;setTimeout(()=>{const rec=document.querySelector('#spotsL .spot.rec')||document.querySelector('#spotsL .spot');if(rec&&Nav.layer()===$('game'))Nav.focus(rec);else Nav.refresh();},60);}
-function shortcut(k){
-  if(!G||!$('game').classList.contains('on'))return false;if($('modal').classList.contains('on')||UI.curtain)return false;const p=UI.viewer;
-  if(k==='x'&&myTurn()&&!G.pending){doAct(p,{t:G.rolled?'end':'roll'});return true;}
-  if(k==='y'&&myTurn()&&G.rolled&&!G.pending){openTrade();return true;}
-  if(k==='rb'){const b=document.querySelector('#actions button:not([disabled])');if(b){Nav.active=true;Nav.focus(b);}return true;}
-  if(k==='lb'){const s=document.querySelector('#spotsL .spot.rec')||document.querySelector('#spotsL .spot')||document.querySelector('#hand button');if(s){Nav.active=true;Nav.focus(s);}return true;}
-  return false;
+function zones(){const z=[];const q=s=>[...document.querySelectorAll(s)].filter(e=>e.getBoundingClientRect().width>0);
+  [q('#spotsL .spot'),q('#hand button'),q('#actions button:not([disabled])'),q('#coach button'),q('#log [data-fk]').slice(0,6)].forEach(l=>{if(l.length)z.push(l);});return z;}
+function cycleZone(d){if(Nav.layer()!==$('game'))return;const z=zones();if(!z.length)return;let i=z.findIndex(l=>l.includes(Nav.cur));i=i<0?(d>0?0:z.length-1):(i+d+z.length)%z.length;
+  const l=z[i];Nav.active=true;Nav.focus(l.find(e=>e.classList.contains('rec'))||l.find(e=>e.classList.contains('primary'))||l[0]);}
+function coachHint(){if(!G||!$('game').classList.contains('on')||modalOn()||UI.curtain)return;const p=UI.viewer;if(p<0||!actors(G).includes(p)){toast('Hints are for your own turn','💡');return;}
+  if(coachLevel()==='off')UI.hintOnce=true;else UI.hint=true;refresh();}
+function shortcutX(){if(!G||!$('game').classList.contains('on')||modalOn()||UI.curtain)return;const p=UI.viewer;if(myTurn()&&!G.pending){UI.mode=null;doAct(p,{t:G.rolled?'end':'roll'});}}
+function cmd(c){
+  switch(c){
+    case 'up':case 'down':case 'left':case 'right':Nav.move(c);break;
+    case 'A':Nav.active=true;SFX.init();Nav.activate();break;
+    case 'B':Nav.active=true;Nav.back();break;
+    case 'X':shortcutX();break;
+    case 'Y':coachHint();break;
+    case 'L':cycleZone(-1);break;case 'R':cycleZone(1);break;
+    case 'Start':Nav.active=true;if($('game').classList.contains('on')){if(modalOn()){if(!UI.modalForced&&!UI.modalBlocks)closeModal();}else if(!UI.curtain)openMenu();}else if(!modalOn())openPadSetup();break;
+    case 'Select':if(modalOn()&&$('sheet').querySelector('.rules'))closeModal();else if(!modalOn()&&!UI.curtain)openModal(rulesHTML());break;
+  }
 }
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'&&!['ArrowUp','ArrowDown','Escape','Enter'].includes(e.key))return;
-  const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-  if(m){e.preventDefault();if(e.target.tagName==='INPUT')e.target.blur();Nav.move(m);return;}
-  if(e.key==='Enter'||e.key===' '){if(Nav.active&&Nav.cur&&Nav.cur.tagName!=='INPUT'){e.preventDefault();Nav.activate();}return;}
-  if(e.key==='Escape'){Nav.back();return;}
-  if(e.key==='r'||e.key==='e')shortcut('x');if(e.key==='t')shortcut('y');
+  if(PadSetup.on||SeatBind.on){if(e.key==='Escape'){PadSetup.on?PadSetup.close():SeatBind.close();}return;}
+  const k=e.key,inInput=e.target.tagName==='INPUT';
+  const dir={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[k];
+  if(dir){e.preventDefault();if(inInput)e.target.blur();Nav.setSrc('key');Nav.active=true;cmd(dir);return;}
+  if(inInput){if(k==='Enter'||k==='Escape')e.target.blur();return;}
+  const c={Enter:'A',' ':'X',Escape:'B',Backspace:'B',q:'L',Q:'L',e:'R',E:'R',h:'Y',H:'Y',m:'Start',M:'Start',Tab:'Select'}[k];if(!c)return;
+  if(c==='A'&&!(Nav.active&&Nav.cur))return;
+  e.preventDefault();Nav.setSrc('key');cmd(c);
 });
-document.addEventListener('pointerdown',()=>{if(Nav.active){Nav.active=false;if(Nav.cur)Nav.cur.classList.remove('gp');}},true);
-const Pad={prev:[],rep:{},connected:false,
-  poll(){const gps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];
-    if(gps.length!==(this.connected?1:0)){this.connected=gps.length>0;$('padHint').classList.toggle('on',this.connected&&!matchMedia('(max-width:760px)').matches);}
-    const now=performance.now();
-    gps.forEach((gp,gi)=>{const prev=this.prev[gi]||[];const btn=i=>gp.buttons[i]&&gp.buttons[i].pressed;const edge=i=>btn(i)&&!prev[i];
-      const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
-      const dirs={up:btn(12)||ay<-.55,down:btn(13)||ay>.55,left:btn(14)||ax<-.55,right:btn(15)||ax>.55};
-      for(const d in dirs){const key=gi+d;if(dirs[d]){if(!this.rep[key]){this.rep[key]=now+340;Nav.move(d);}else if(now>this.rep[key]){this.rep[key]=now+130;Nav.move(d);}}else delete this.rep[key];}
-      if(edge(0)){Nav.active=true;SFX.init();Nav.activate();}
-      if(edge(1)){Nav.active=true;Nav.back();}
-      if(edge(2))shortcut('x');if(edge(3))shortcut('y');if(edge(4))shortcut('lb');if(edge(5))shortcut('rb');
-      if(edge(9)){Nav.active=true;if($('game').classList.contains('on')){if($('modal').classList.contains('on')&&!UI.modalForced&&!UI.modalBlocks)closeModal();else if(!$('modal').classList.contains('on'))openMenu();}}
-      if(edge(8)&&$('game').classList.contains('on')&&!$('modal').classList.contains('on'))openModal(rulesHTML());
-      this.prev[gi]=gp.buttons.map(b=>b.pressed);});
-    requestAnimationFrame(()=>this.poll());}};
-window.addEventListener('gamepadconnected',()=>{Nav.active=true;Nav.refresh();toast('Controller connected','🎮');});
+document.addEventListener('pointerdown',()=>{Nav.setSrc('touch');if(Nav.active){Nav.active=false;document.querySelectorAll('.gp').forEach(x=>x.classList.remove('gp'));}},true);
+
+/* controller button maps: Xbox (standard) by default, any other pad (e.g. iBuffalo SNES) is set up once and saved per controller name */
+const PADKEYS=['A','B','X','Y','L','R','Start','Select','up','down','left','right'];
+const PADLABEL={A:'A',B:'B',X:'X',Y:'Y',L:'L (left shoulder)',R:'R (right shoulder)',Start:'Start',Select:'Select',up:'D-pad Up',down:'D-pad Down',left:'D-pad Left',right:'D-pad Right'};
+const STDMAP={A:{b:0},B:{b:1},X:{b:2},Y:{b:3},L:{b:4},R:{b:5},Select:{b:8},Start:{b:9},up:{b:12},down:{b:13},left:{b:14},right:{b:15}};
+const PadMaps=store.get('isles-padmaps',{});
+const mapFor=gp=>PadMaps[gp.id]||(gp.mapping==='standard'?STDMAP:null);
+function ctl(gp,m,k){const e=m&&m[k];if(!e)return false;if(e.b!=null)return !!(gp.buttons[e.b]&&gp.buttons[e.b].pressed);
+  const v=gp.axes[e.a];if(v==null)return false;if(e.s)return e.s>0?v>.5:v<-.5;return Math.abs(v-e.v)<.2;}
+function padOwner(gi){return G&&$('game').classList.contains('on')?G.players.find(p=>p.pad===gi&&!p.isBot):null;}
+function padAllowed(gi){const o=padOwner(gi);if(!o)return true;return UI.viewer===o.id||actors(G).includes(o.id);}
+const PadSetup={on:false,gi:null,step:0,map:{},base:null,wait:false,test:false,
+  open(gi){const gps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];this.gi=gi??(gps[0]?gps[0].index:null);this.on=true;this.step=0;this.map={};this.base=null;this.wait=true;this.test=false;this.draw();},
+  gp(){const gps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];return gps.find(g=>g.index===this.gi)||gps[0]||null;},
+  close(){this.on=false;Pad.resync=true;closeModal();},
+  draw(){const gp=this.gp();
+    if(!gp){openModal(`<h2>🎮 Controller setup</h2><p>Plug in a controller and press any button on it.</p><div class="row"><button class="btn dark" id="psX" data-back>Close</button></div>`);$('psX').onclick=()=>this.close();return;}
+    if(this.test){const m=PadMaps[gp.id]||mapFor(gp);openModal(`<h2>🎮 Test your controller</h2><p style="font-size:.85rem;opacity:.75">${esc(gp.id)}</p><p>Press buttons: each one lights up. Press <b>Start</b> or tap Done when it looks right.</p>
+      <div class="row" id="psGrid">${PADKEYS.map(k=>`<span class="pk" data-pk2="${k}">${PADLABEL[k].replace(' (left shoulder)','').replace(' (right shoulder)','').replace('D-pad ','')}</span>`).join('')}</div>
+      <div class="row"><button class="btn dark" id="psRedo">Set up again</button><button class="btn primary" id="psDone">Done</button></div>`);
+      $('psRedo').onclick=()=>{this.step=0;this.map={};this.test=false;this.wait=true;this.draw();};$('psDone').onclick=()=>this.close();return;}
+    const k=PADKEYS[this.step];
+    openModal(`<h2>🎮 Controller setup</h2><p style="font-size:.85rem;opacity:.75">${esc(gp.id)}</p><p style="text-align:center;font-size:1.3rem">Press <b>${PADLABEL[k]}</b></p>
+      <div class="row">${PADKEYS.map((x,i)=>`<span class="pk ${i<this.step?'done':i===this.step?'now':''}">${PADLABEL[x].replace(' (left shoulder)','').replace(' (right shoulder)','').replace('D-pad ','')}</span>`).join('')}</div>
+      <div class="row"><button class="btn dark" id="psSkip">Skip this one</button><button class="btn dark" id="psX" data-back>Cancel</button></div>`);
+    $('psSkip').onclick=()=>this.advance(null);$('psX').onclick=()=>this.close();},
+  advance(entry){const k=PADKEYS[this.step];if(entry)this.map[k]=entry;this.step++;this.wait=true;
+    if(this.step>=PADKEYS.length){const gp=this.gp();PadMaps[gp.id]=this.map;store.set('isles-padmaps',PadMaps);this.test=true;toast('Controller saved','🎮');}
+    this.draw();},
+  tick(gps){const gp=this.gp();if(!gp)return;
+    if(this.test){const m=PadMaps[gp.id]||mapFor(gp);document.querySelectorAll('[data-pk2]').forEach(el=>el.classList.toggle('lit',ctl(gp,m,el.dataset.pk2)));
+      const st=ctl(gp,m,'Start');if(st&&!this.prevStart){this.prevStart=st;this.close();return;}this.prevStart=st;return;}
+    const pressedAny=gp.buttons.some(b=>b.pressed);
+    if(this.wait){if(!this.base)this.base={a:gp.axes.slice()};const axRest=gp.axes.every((v,i)=>Math.abs(v-this.base.a[i])<.3);if(!pressedAny&&axRest)this.wait=false;return;}
+    const bi=gp.buttons.findIndex(b=>b.pressed);if(bi>=0){this.advance({b:bi});return;}
+    for(let i=0;i<gp.axes.length;i++){const v=gp.axes[i],b0=this.base.a[i];if(Math.abs(v-b0)>.45){const hat=Math.abs(b0)>1.05;this.advance(!hat&&Math.abs(v)>.8?{a:i,s:Math.sign(v)}:{a:i,v:Math.round(v*1000)/1000});return;}}}
+};
+function openPadSetup(gi){PadSetup.open(gi);}
+const SeatBind={on:false,seat:null,
+  open(i){this.on=true;this.seat=i;this.base=null;openModal(`<h2>🎮 Assign a controller</h2><p>Press any button on <b>${esc(CFG.seats[i].name)}</b>'s controller. That controller will then only act on ${esc(CFG.seats[i].name)}'s turns.</p><div class="row"><button class="btn dark" id="sbClear">No controller</button><button class="btn dark" id="sbX" data-back>Cancel</button></div>`);
+    $('sbClear').onclick=()=>{CFG.seats[i].pad=null;this.close();};$('sbX').onclick=()=>this.close();},
+  close(){this.on=false;Pad.resync=true;closeModal();drawSetup();},
+  tick(gps){if(!this.base){this.base=gps.map(g=>g.index+':'+g.buttons.map(b=>b.pressed?1:0).join(''));return;}
+    for(const g of gps){const any=g.buttons.some(b=>b.pressed);const was=this.base.find(x=>x.startsWith(g.index+':'));if(any&&was&&!was.includes('1')){CFG.seats.forEach(s=>{if(s.pad===g.index)s.pad=null;});CFG.seats[this.seat].pad=g.index;toast(`Controller ${g.index+1} → ${esc(CFG.seats[this.seat].name)}`,'🎮');this.close();return;}
+      if(!any&&was)this.base=this.base.map(x=>x.startsWith(g.index+':')?g.index+':0':x);}}
+};
+const Pad={prev:{},rep:{},asked:{},
+  poll(){const gps=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];const now=performance.now();
+    const next=()=>setTimeout(()=>this.poll(),document.hidden?250:16);
+    if(PadSetup.on){PadSetup.tick(gps);next();return;}
+    if(SeatBind.on){SeatBind.tick(gps);next();return;}
+    gps.forEach(gp=>{const m=mapFor(gp);
+      if(!m){if(!this.asked[gp.id]&&gp.buttons.some(b=>b.pressed)){this.asked[gp.id]=1;toast('New controller: let\'s set up its buttons','🎮');openPadSetup(gp.index);}return;}
+      const gi=gp.index;if(!padAllowed(gi)){this.prev[gi]={};return;}
+      const st={};PADKEYS.forEach(k=>st[k]=ctl(gp,m,k));
+      if(m===STDMAP){const ax=gp.axes[0]||0,ay=gp.axes[1]||0;st.up=st.up||ay<-.55;st.down=st.down||ay>.55;st.left=st.left||ax<-.55;st.right=st.right||ax>.55;}
+      if(this.resync){this.prev[gi]=st;return;}
+      const pv=this.prev[gi]||{};const fire=c=>{Nav.setSrc('pad');Nav.active=true;cmd(c);};
+      ['up','down','left','right'].forEach(d=>{const key=gi+d;if(st[d]){if(!this.rep[key]){this.rep[key]=now+340;fire(d);}else if(now>this.rep[key]){this.rep[key]=now+130;fire(d);}}else delete this.rep[key];});
+      ['A','B','X','Y','L','R','Start','Select'].forEach(k=>{if(st[k]&&!pv[k])fire(k);});
+      this.prev[gi]=st;});
+    this.resync=false;next();}};
+window.addEventListener('gamepadconnected',e=>{Nav.active=true;Nav.setSrc('pad');Nav.refresh();toast(mapFor(e.gamepad)?'Controller connected':'New controller: press any button to set it up','🎮');});
 Pad.poll();
+function leaveConfirm(){openModal(`<h2>Leave this game?</h2><p>This game ends and can't be resumed.</p><div class="row"><button class="btn dark" data-back id="lvStay">Stay</button><button class="btn primary" id="lvGo">🏠 Leave to Game Table</button></div>`);$('lvStay').onclick=closeModal;$('lvGo').onclick=()=>{location.href='../';};}
 
 /* ---------- screens: start, setup ---------- */
 function showScreen(id){if(id==='game')$('startBoard').innerHTML='';else if(id==='start'&&!$('startBoard').innerHTML)drawStartBoard();['start','setupScr','game'].forEach(s=>$(s).classList.toggle('on',s===id));document.querySelectorAll('.gp').forEach(x=>x.classList.remove('gp'));Nav.cur=null;Nav.refresh();}
@@ -1479,7 +1580,7 @@ function avatarPicker(cur,cb){
   $('sheet').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.av){av=t.dataset.av;draw();Nav.focus($('sheet').querySelector(`[data-av="${av}"]`));}else if(t.dataset.co){co=+t.dataset.co;draw();Nav.focus($('sheet').querySelector(`[data-co="${co}"]`));}else if(t.id==='avOk'){closeModal();cb(av,co);}};
 }
 $('myAv').onclick=()=>avatarPicker(PROFILE,(av,co)=>{PROFILE.av=av;PROFILE.color=co;store.set('isles-profile',PROFILE);renderProfile();});
-$('mSolo').onclick=()=>showSetup('solo');$('mPass').onclick=()=>showSetup('pass');
+$('mSolo').onclick=()=>showSetup('solo');$('padSetupBtn').onclick=()=>openPadSetup();$('mPass').onclick=()=>showSetup('pass');
 ['mHost','mTV','mJoin'].forEach(id=>$(id).onclick=()=>toast('Online rooms and TV Party mode arrive in the next update. Solo and pass-and-play work now.','🌐'));
 function defaultSeats(mode,n){
   const seats=[];const used=[PROFILE.color];const nextColor=()=>{const c=[0,1,2,3].find(x=>!used.includes(x));used.push(c);return c;};
@@ -1501,12 +1602,13 @@ function drawSetup(){
    ${c.seats.slice(0,c.n).map((s,i)=>`<div class="seat"><button class="av" style="--c:${COLORS[s.color].c}" data-sav="${i}" aria-label="Avatar">${s.av}${s.type==='bot'?'<span class="bot">🤖</span>':''}</button>
      ${s.type==='human'?`<input data-sname="${i}" value="${esc(s.name)}" maxlength="14">`:`<div class="nm">${esc(s.name)}<small>${esc(s.blurb||'')}</small></div>`}
      ${i>0&&c.mode==='pass'?`<button class="chip" data-stype="${i}">${s.type==='human'?'👤 Human':'🤖 Computer'}</button>`:''}
+     ${s.type==='human'&&c.mode==='pass'?`<button class="chip" data-spad="${i}">🎮 ${s.pad!=null?'Controller '+(s.pad+1):'Any controller'}</button>`:''}
      ${s.type==='bot'?`<div class="chips">${['easy','medium','hard'].map(d=>`<button class="chip ${s.diff===d?'on':''}" data-sdiff="${i}" data-d="${d}">${d[0].toUpperCase()+d.slice(1)}</button>`).join('')}</div>`:
        `<div class="chips">${['off','hints','coach'].map(l=>`<button class="chip ${s.coach===l?'on':''}" data-scoach="${i}" data-l="${l}">${l==='off'?'No coach':l==='hints'?'Hints':'Coach'}</button>`).join('')}</div>`}</div>`).join('')}
    <div class="opt"><span>Board</span><div class="chips"><button class="chip ${c.layout==='beginner'?'on':''}" data-lay="beginner">Beginner layout</button><button class="chip ${c.layout==='random'?'on':''}" data-lay="random">Random island</button></div></div>
    <div class="opt"><span>First player</span><div class="chips"><button class="chip ${c.randomStart?'on':''}" data-rs="1">Random</button><button class="chip ${!c.randomStart?'on':''}" data-rs="0">Seat order</button></div></div>
    <div class="opt"><span>Computer speed</span><div class="chips"><button class="chip ${SET.speed==='normal'?'on':''}" data-spd="normal">Normal</button><button class="chip ${SET.speed==='fast'?'on':''}" data-spd="fast">Fast</button></div></div>
-   <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn dark" id="sBack" data-back>← Back</button><button class="btn primary" id="sGo">Start game ➜</button></div>`;
+   <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn dark" id="sBack" data-back>← Back</button><a class="btn dark" href="../" id="sHome">🏠 Game Table</a><button class="btn primary" id="sGo">Start game ➜</button></div>`;
   Nav.refresh();
 }
 $('setupPanel').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const c=CFG;let refocus=null;
@@ -1519,6 +1621,7 @@ $('setupPanel').addEventListener('click',e=>{const t=e.target.closest('button');
   else if(t.dataset.spd){SET.speed=t.dataset.spd;saveSet();refocus=`[data-spd="${t.dataset.spd}"]`;}
   else if(t.dataset.sav){const i=+t.dataset.sav,s=c.seats[i];if(s.type==='bot')return;
     avatarPicker(s,(av,co)=>{const other=c.seats.findIndex((x,j)=>j!==i&&x.color===co);if(other>=0)c.seats[other].color=s.color;s.av=av;s.color=co;if(i===0){PROFILE.av=av;PROFILE.color=co;store.set('isles-profile',PROFILE);renderProfile();}drawSetup();});return;}
+  else if(t.dataset.spad){SeatBind.open(+t.dataset.spad);return;}
   else if(t.id==='sBack'){showScreen('start');return;}
   else if(t.id==='sGo'){startGame();return;}
   drawSetup();if(refocus){const el=$('setupPanel').querySelector(refocus);if(el)Nav.focus(el);}});
@@ -1526,7 +1629,7 @@ $('setupPanel').addEventListener('input',e=>{const i=e.target.dataset.sname;if(i
 
 function startGame(){
   ART.init();
-  let seats=CFG.seats.slice(0,CFG.n).map(s=>({name:s.name,av:s.av,color:s.color,isBot:s.type==='bot',diff:s.diff,persona:s.persona||null,coach:s.type==='human'?(s.coach||'coach'):'off'}));
+  let seats=CFG.seats.slice(0,CFG.n).map(s=>({name:s.name,av:s.av,color:s.color,isBot:s.type==='bot',diff:s.diff,persona:s.persona||null,coach:s.type==='human'?(s.coach||'coach'):'off',pad:s.type==='human'&&CFG.mode==='pass'?(s.pad??null):null}));
   if(CFG.randomStart){const k=Math.floor(Math.random()*seats.length);seats=seats.slice(k).concat(seats.slice(0,k));}
   G=newGame({players:seats,layout:CFG.layout});
   Object.assign(UI,{viewer:-1,mode:null,undo:[],botOffers:{},humanOffers:{},seen:{},fb:null,hint:false,curtain:false});
