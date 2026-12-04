@@ -10,6 +10,7 @@ Browser board games. Open `index.html` to pick a game.
 | Chinese Checkers | `chinese-checkers/` |
 | Sushi Draft | `sushi-draft/` |
 | Flight from Vesuvius | `pompeii/` |
+| Island Settlers | `island-settlers/` |
 
 ## Adding a game
 1. Put the game in its own folder with an `index.html`.

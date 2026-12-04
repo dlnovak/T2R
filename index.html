@@ -204,6 +204,19 @@ const GAMES=[
      <g fill="#b8603b" stroke="#4a2a18" stroke-width="1">${[20,62,104,146,188,230,272].map((x,i)=>`<rect x="${x}" y="${154+(i%2)*6}" width="30" height="${18-(i%2)*4}"/>`).join('')}</g>
      <rect x="0" y="144" width="320" height="5" fill="#e6dccb" stroke="#5b5046" stroke-width="1"/>
      ${[[60,20,0],[250,60,2],[120,10,4],[290,30,1]].map(([x,y,d])=>`<circle class="ash" style="--dl:-${d}s" cx="${x}" cy="${y}" r="2" fill="#e8d6b4"/>`).join('')}</svg>`},
+  {path:'island-settlers/',title:'Island Settlers',blurb:'Gather, trade and build across a hexagon island. Settle, upgrade to cities and race to 10 points.',
+   tags:['3–4 players','vs. computer or same device','🎮 Controller'],
+   art:()=>{const R=19,H=R*Math.sqrt(3),cols=['#3d6b30','#9dcb5a','#e2b445','#c0643c','#8c929c','#e3c886','#3d6b30','#9dcb5a','#e2b445','#c0643c','#8c929c','#9dcb5a','#e2b445','#3d6b30','#c0643c','#8c929c','#9dcb5a','#e2b445','#3d6b30'];
+     const nums=[10,2,9,12,6,4,10,9,11,0,3,8,8,3,4,5,5,6,11];let k=0,out='';
+     for(let r=-2;r<=2;r++)for(let q=Math.max(-2,-r-2);q<=Math.min(2,-r+2);q++){const x=160+H*(q+r/2),y=95+1.5*R*r,c=cols[k],n=nums[k];k++;
+       out+=`<g transform="translate(${x} ${y})"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=(60*i-90)*Math.PI/180;return (Math.cos(a)*R).toFixed(1)+','+(Math.sin(a)*R).toFixed(1)}).join(' ')}" fill="${c}" stroke="#efe0b8" stroke-width="2"/>${n?`<circle r="6.5" fill="#f6ecd4"/><text y="3" text-anchor="middle" font-size="7.5" font-weight="800" font-family="Georgia,serif" fill="${n==6||n==8?'#b3241a':'#2a1d10'}">${n}</text>`:''}</g>`;}
+     return `<svg class="is" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#1d5f8f"/>
+     ${Array.from({length:14},(_,i)=>`<path d="M${(i*53)%320} ${(i*37)%190} q6 -5 12 0" stroke="rgba(200,235,255,.35)" stroke-width="1.5" fill="none"/>`).join('')}
+     <polygon points="${[0,1,2,3,4,5].map(i=>{const a=60*i*Math.PI/180;return (160+Math.cos(a)*112).toFixed(1)+','+(95+Math.sin(a)*112).toFixed(1)}).join(' ')}" fill="none" stroke="#5b3a22" stroke-width="10"/>
+     ${out}
+     <g transform="translate(193 77)"><path d="M-5 5 V-1 L0 -6 L5 -1 V5Z" fill="#c8382e" stroke="#6e1912"/></g><rect x="170" y="83" width="14" height="3.5" rx="1" fill="#c8382e" transform="rotate(30 177 85)"/>
+     <g transform="translate(129 115)"><path d="M-5 5 V-1 L0 -6 L5 -1 V5Z" fill="#2f67c4" stroke="#15306a"/></g>
+     <g class="isRob"><ellipse cx="160" cy="104" rx="5" ry="2" fill="rgba(0,0,0,.4)"/><path d="M156 104 C155 99 157 96 158 95 C156 93 156 89 160 88 C164 89 164 93 162 95 C163 96 165 99 164 104Z" fill="#2a2a30"/></g></svg>`}},
 ];
 
 /* ---------- greeting ---------- */
