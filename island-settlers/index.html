@@ -290,6 +290,104 @@ a.btn{text-decoration:none}
 @media (max-width:760px) and (orientation:portrait){#padHint{display:none!important}}
 @media (prefers-reduced-motion:reduce){.lastHalo{animation:none!important;opacity:.9}.landRing{display:none}}
 
+.iconbtn.tvBtn.on{background:var(--gold);color:var(--ink)}
+.btn.tvBtn.on{background:linear-gradient(#ffd977,#e6a93a);color:var(--ink)}
+/* ===== Big-screen TV mode: 1rem = 2.8% of screen height (30px at 1080p); smallest text 0.8rem (24px) ===== */
+html.tv{font-size:2.8vh}
+html.tv body{font-size:1rem}
+html.tv .btn{font-size:1rem;min-height:2.3rem;border-radius:.55rem;padding:.35em 1em}
+html.tv .btn.small{font-size:.85rem;min-height:1.9rem}
+html.tv .chip{font-size:.85rem;min-height:1.9rem;padding:.15em .75em}
+html.tv .gp{outline-width:.22rem!important;outline-offset:.18rem;box-shadow:0 0 0 .45rem rgba(242,193,78,.45),0 0 1.3rem rgba(242,193,78,.95)!important}
+html.tv .av{width:2.1rem;height:2.1rem;font-size:1.2rem}
+html.tv .av.sm{width:1.5rem;height:1.5rem;font-size:.85rem}
+html.tv .av.big{width:3.6rem;height:3.6rem;font-size:2rem}
+html.tv .av.xs{width:1.1rem;height:1.1rem;font-size:.65rem;margin-right:.3rem}
+html.tv .av .bot{width:.85rem;height:.85rem;font-size:.5rem;right:-.25rem;bottom:-.2rem}
+html.tv #game{grid-template-columns:minmax(0,1fr) 38vw;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "board side"}
+html.tv #players{display:none}
+html.tv #side{display:flex;flex-direction:column;gap:.3rem;padding:.25rem .45rem .45rem 0;overflow:hidden}
+html.tv #side .plist{display:flex!important;flex-direction:column;gap:.25rem;order:0}
+html.tv #side .plist .pl{flex:none;padding:.2rem .5rem .2rem .3rem;gap:.45rem;border-width:.13rem;border-radius:.55rem}
+html.tv #side .plist .pl .av{width:2rem;height:2rem;font-size:1.15rem}
+html.tv .pl .info{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.6rem}
+html.tv .pl .n{font-size:.95rem!important;max-width:none!important}
+html.tv .pl .stats{display:flex!important;font-size:.8rem!important;gap:.5rem}
+html.tv .pl .badge{display:inline-block!important;font-size:.7rem!important;padding:0 .3rem;border-radius:.25rem}
+html.tv .pl .vp{font-size:1.7rem!important}
+html.tv .pl .think{font-size:.7rem;top:-.3rem}
+html.tv #hand{order:1;padding:.35rem .45rem}
+html.tv #actions{order:2;gap:.25rem}
+html.tv #coach{order:3;flex:0 1 auto;min-height:2.5rem;overflow:hidden;font-size:.9rem;padding:.35rem .55rem;border-radius:.6rem}
+html.tv #logBox{order:4;flex:1 1 0;min-height:0;overflow:hidden;padding:.3rem .45rem}
+html.tv .box h3{font-size:.8rem;margin-bottom:.2rem}
+html.tv #hand h3{display:none}
+html.tv #top{padding:.25rem .5rem}
+html.tv #top .title{font-size:1.15rem;display:inline}
+html.tv #banner{font-size:1.1rem;gap:.4rem}
+html.tv .iconbtn{width:2.2rem;height:2.2rem;font-size:1.15rem;border-radius:.5rem}
+html.tv .card{width:2.5rem;height:3.3rem;border-radius:.35rem}
+html.tv .card svg{width:1.85rem;height:1.85rem}
+html.tv .card .ct{min-width:1.15rem;height:1.15rem;font-size:.8rem;border-radius:.6rem;top:-.35rem;right:-.35rem;padding:0 .2rem}
+html.tv #hand .cards,html.tv .devrow{gap:.35rem}
+html.tv .devrow{margin-top:.35rem}
+html.tv .card.dev{width:4.6rem;height:3.3rem;font-size:1.1rem;align-content:start;padding-top:.15rem}
+html.tv .card.dev .nm{font-size:.8rem;bottom:.15rem;line-height:1}
+html.tv #actions .btn{font-size:.85rem;min-height:2.6rem;padding:.15em .2em;gap:0}
+html.tv #actions .btn .cost svg{width:.75rem;height:.75rem}
+html.tv #actions .big{font-size:1.05rem}
+html.tv #coach .hd b{font-size:1rem}
+html.tv #coach .lv button{font-size:.8rem;min-height:1.6rem;padding:.1rem .5rem}
+html.tv #coach .why{display:block!important;font-size:.85rem}
+html.tv #coach .fb,html.tv #coach .warn,html.tv #coach .tip{font-size:.85rem;padding:.2rem .4rem;margin-top:.25rem;border-radius:.3rem}
+html.tv #log{font-size:.8rem;max-height:none}
+html.tv #log .lg{padding:.05rem .2rem}
+html.tv .die{width:3rem;height:3rem;padding:.35rem;border-radius:.5rem}
+html.tv .die i{width:.5rem;height:.5rem}
+html.tv #dice{left:.6rem;bottom:.6rem;gap:.4rem}
+html.tv .toast{font-size:1.1rem;padding:.4rem .9rem;border-radius:.5rem}
+html.tv #toast{top:3.5rem}
+html.tv #turnBanner .tb{font-size:2.6rem;padding:.6rem 4rem}
+html.tv .float{font-size:2.4rem}
+html.tv .fly{width:2rem;height:2rem}
+html.tv .modal{padding:.6rem}
+html.tv .sheet{max-width:62vw;padding:1rem 1.2rem;border-radius:.9rem;font-size:1rem}
+html.tv .sheet h2{font-size:1.5rem}
+html.tv .sheet .row{gap:.4rem;margin:.45rem 0}
+html.tv .sect h3{font-size:1rem}
+html.tv .stepper .card{width:2.4rem;height:3.2rem}
+html.tv .stepper .ctrl button{width:2rem;height:2rem;font-size:1.1rem;border-radius:.4rem}
+html.tv .stepper .val{font-size:1.1rem}
+html.tv .ratio{font-size:.8rem}
+html.tv .resp{font-size:1rem;padding:.35rem;border-radius:.5rem}
+html.tv .rules{font-size:.9rem}
+html.tv .costcard .mini svg{width:1.1rem;height:1.1rem}
+html.tv .results .r .s{font-size:1.8rem}
+html.tv .results .r .n small{font-size:.8rem}
+html.tv .pk{font-size:.85rem;padding:.25rem .5rem;min-width:2rem;border-radius:.4rem}
+html.tv #padHint{font-size:.8rem;padding:.2rem .8rem;gap:.7rem;bottom:.3rem}
+html.tv #padHint b{width:1.1rem;height:1.1rem;font-size:.7rem}
+html.tv .startCard{max-width:48vw;padding:1.2rem 1.4rem 1rem;border-radius:1rem}
+html.tv .startCard h1{font-size:3.2rem}
+html.tv .startCard .sub{font-size:1rem}
+html.tv .profile{gap:.6rem;margin-bottom:.7rem}
+html.tv .profile input{font-size:1rem;min-height:2.3rem;width:12rem;border-radius:.5rem;padding:0 .5rem}
+html.tv .modes{gap:.4rem}
+html.tv .modes .btn{min-height:2.5rem;font-size:1.05rem}
+html.tv .modes .btn small{font-size:.8rem}
+html.tv .panel{max-width:66vw;padding:1rem 1.2rem;border-radius:1rem}
+html.tv .panel h2{font-size:1.5rem;margin-bottom:.4rem}
+html.tv .seat{gap:.5rem;padding:.4rem;border-radius:.6rem;margin-bottom:.35rem}
+html.tv .seat input{font-size:1rem;min-height:2rem;border-radius:.4rem}
+html.tv .seat .nm small{font-size:.8rem}
+html.tv .opt{margin:.45rem 0}
+html.tv #curtain h2{font-size:2.6rem}
+html.tv #curtain p{font-size:1.1rem}
+html.tv #setupScr,html.tv #start{padding:.6rem}
+html.tv .sheet.trade{max-width:86vw;display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem;align-items:start}
+html.tv .sheet.trade>h2,html.tv .sheet.trade>.row{grid-column:1/-1}
+html.tv .sheet.trade>.sect{margin-top:.4rem}
+
 </style>
 </head>
 <body>
@@ -306,7 +404,7 @@ a.btn{text-decoration:none}
       <button class="btn soon" id="mTV"><span>📺 Host on TV (Party)</span><small>next update</small></button>
       <button class="btn soon" id="mJoin"><span>🔑 Join game</span><small>next update</small></button>
     </div>
-    <div class="row" style="justify-content:center;gap:10px;margin-top:14px;display:flex;flex-wrap:wrap"><a class="btn dark" href="../" id="homeBtn">🏠 Game Table</a><button class="btn dark" id="padSetupBtn">🎮 Controller setup</button></div>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:14px;display:flex;flex-wrap:wrap"><a class="btn dark" href="../" id="homeBtn">🏠 Game Table</a><button class="btn dark" id="padSetupBtn">🎮 Controller setup</button><button class="btn dark tvBtn" id="tvBtn2">📺 Big-screen text</button></div>
   </div>
 </section>
 
@@ -317,7 +415,7 @@ a.btn{text-decoration:none}
     <button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
     <span class="title">Island Settlers</span>
     <div id="banner"></div>
-    <button class="iconbtn" id="sfxBtn" aria-label="Sound">🔊</button>
+    <button class="iconbtn tvBtn" id="tvBtn" aria-label="Big-screen text" title="Big-screen text for TVs">📺</button><button class="iconbtn" id="sfxBtn" aria-label="Sound">🔊</button>
     <button class="iconbtn" id="helpBtn" aria-label="How to play">?</button>
   </header>
   <div id="players"></div>
@@ -891,12 +989,21 @@ const COLORS=[{n:'Red',c:'#c8382e',d:'#6e1912',l:'#f07a6c'},{n:'Blue',c:'#2f67c4
 const AVATARS=['🧑‍🌾','👩‍🌾','🧔','👷','🧙','🤠','👸','🧝','🦊','🐻','🐸','🐼','🦁','🐯','🦄','🐙'];
 const BOTS=[{name:'Brick Baron',av:'🦫',persona:'builder',blurb:'loves roads'},{name:'Wooly Wendy',av:'🐑',persona:'trader',blurb:'happy to trade'},{name:'Captain Ore',av:'🦜',persona:'aggressive',blurb:'robber-happy'},{name:'Grainne',av:'🐮',persona:'careful',blurb:'plays it safe'},{name:'Old Owl',av:'🦉',persona:'collector',blurb:'hoards cards'}];
 const S=100;
+const ROBX=()=>isTV()?54:42;
 const GLYPH=['●','▲','■','◆'];
 const glowCol=ci=>COLORS[ci].n==='White'?'#ffffff':COLORS[ci].l;
 let G=null,CFG=null;
 const UI={last:{},robPrev:null,robTrail:false,hintOnce:false,viewer:-1,mode:null,undo:[],fresh:new Set(),botOffers:{},td:null,hint:false,fb:null,seen:{},advice:null,curtain:false,botT:null};
-const SET=Object.assign({sfx:true,music:false,speed:'normal',coach:'coach',layout:'beginner'},store.get('isles-settings',{}));
+const SET=Object.assign({sfx:true,music:false,speed:'normal',coach:'coach',layout:'beginner',tv:'auto'},store.get('isles-settings',{}));
 const saveSet=()=>store.set('isles-settings',SET);
+/* big-screen (TV) mode: sized so every label reads on a 65" TV from about 12 feet */
+const TV_UA=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|AFT[A-Z]|CrKey|BRAVIA|Xbox|GoogleTV|Android TV|HbbTV|NetCast|Roku|PlayStation|AppleTV/i.test(navigator.userAgent);
+const isTV=()=>document.documentElement.classList.contains('tv');
+function tvOn(){return SET.tv==='on'||(SET.tv!=='off'&&(TV_UA||!!UI.padTV));}
+function applyTV(){const on=tvOn();if(on===isTV()&&applyTV.done)return;applyTV.done=true;document.documentElement.classList.toggle('tv',on);
+  document.querySelectorAll('.tvBtn').forEach(b=>b.classList.toggle('on',on));
+  if(G&&$('game').classList.contains('on')){buildBoard();refresh();}else if($('start').classList.contains('on'))drawStartBoard();}
+function toggleTV(){SET.tv=tvOn()?'off':'on';saveSet();applyTV();toast(tvOn()?'Big-screen text on':'Big-screen text off','📺');}
 let PROFILE=Object.assign({name:'You',av:'🧑‍🌾',color:0},store.get('isles-profile',{}));
 
 /* ---------- sound (generated in browser) ---------- */
@@ -964,6 +1071,7 @@ function defsHTML(players){
   ${pg}</defs>`;
 }
 function staticBoardHTML(G){
+  const TV=isTV(),TK=TV?1.32:1;
   let h=defsHTML(G.players);
   h+=`<polygon points="${framePts(575)}" fill="url(#woodP)" stroke="#2a170a" stroke-width="4"/><polygon points="${framePts(575)}" fill="none" stroke="rgba(255,220,160,.25)" stroke-width="2" transform="scale(.985)"/>
   <polygon points="${framePts(548)}" fill="url(#oceanP)" stroke="#3b2312" stroke-width="5"/><polygon points="${framePts(548)}" fill="url(#seaGlow)"/>`;
@@ -972,18 +1080,18 @@ function staticBoardHTML(G){
   // harbors (piers under tiles)
   h+='<g id="harbors">';
   GEO.harborEdges.forEach((e,i)=>{const E=GEO.edges[e],hx=GEO.hexes[E.hexes[0]];const mx=E.x*S,my=E.y*S;let nx=mx-hx.x*S,ny=my-hx.y*S;const L=Math.hypot(nx,ny);nx/=L;ny/=L;
-    const bx=mx+nx*66,by=my+ny*66;const t=G.ports[i];const [ax,ay]=vXY(E.a),[cx,cy]=vXY(E.b);
+    const bx=mx+nx*(TV?71:66),by=my+ny*(TV?71:66);const t=G.ports[i];const [ax,ay]=vXY(E.a),[cx,cy]=vXY(E.b);
     h+=`<g><path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="#3b2312" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="url(#woodL)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <g transform="translate(${bx} ${by})" filter="url(#sh)"><circle r="29" fill="${RES_COLOR[t]}" stroke="#fff8e6" stroke-width="4"/>
-      ${t==='any'?`<text y="9" text-anchor="middle" font-size="25" font-weight="800" font-family="Georgia,serif" fill="#3a2a14">3:1</text>`:`<g transform="translate(-17 -21) scale(.85)">${ICON[t].replace('<svg viewBox="0 0 40 40">','<svg viewBox="0 0 40 40" width="40" height="40">')}</g><text y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="Georgia,serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2:1</text>`}</g></g>`;});
+      <g transform="translate(${bx} ${by}) scale(${TV?1.3:1})" filter="url(#sh)"><circle r="29" fill="${RES_COLOR[t]}" stroke="#fff8e6" stroke-width="4"/>
+      ${t==='any'?`<text y="9" text-anchor="middle" font-size="25" font-weight="800" font-family="Georgia,serif" fill="#3a2a14">3:1</text>`:`<g transform="translate(-17 -21) scale(.85)">${ICON[t].replace('<svg viewBox="0 0 40 40">','<svg viewBox="0 0 40 40" width="40" height="40">')}</g><text y="${TV?27:25}" text-anchor="middle" font-size="${TV?17:13}" font-weight="800" font-family="Georgia,serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2:1</text>`}</g></g>`;});
   h+='</g>';
   // tiles
   h+=`<g filter="url(#tileSh)">${GEO.hexes.map((hx,i)=>`<g data-key="h${i}" transform="translate(${hx.x*S} ${hx.y*S})"><polygon points="${hexPts(S)}" fill="url(#pt-${G.terrain[i]})"/><polygon points="${hexPts(S)}" fill="url(#tileLight)"/><polygon points="${hexPts(96)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><polygon points="${hexPts(S)}" fill="none" stroke="#efe0b8" stroke-width="5" stroke-linejoin="round"/></g>`).join('')}</g>`;
   // tokens
   h+='<g id="tokens">';
   GEO.hexes.forEach((hx,i)=>{const n=G.nums[i];if(!n)return;const red=n===6||n===8;const pips=PIPS[n];
-    h+=`<g transform="translate(${hx.x*S} ${hx.y*S})"><g class="tok" id="tok${i}" filter="url(#sh)"><circle class="face" r="31" fill="url(#tokG)" stroke="#9c8152" stroke-width="2"/><circle r="26" fill="none" stroke="rgba(120,90,40,.25)" stroke-width="1.5"/>
+    h+=`<g transform="translate(${hx.x*S} ${hx.y*S}) scale(${TK})"><g class="tok" id="tok${i}" filter="url(#sh)"><circle class="face" r="31" fill="url(#tokG)" stroke="#9c8152" stroke-width="2"/><circle r="26" fill="none" stroke="rgba(120,90,40,.25)" stroke-width="1.5"/>
       <text y="7" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="${red?30:27}" fill="${red?'#b3241a':'#2a1d10'}">${n}</text>
       ${Array.from({length:pips},(_,k)=>`<circle cx="${(k-(pips-1)/2)*6}" cy="18" r="2.2" fill="${red?'#b3241a':'#2a1d10'}"/>`).join('')}</g></g>`;});
   h+='</g><g id="roadsL"></g><g id="bldL"></g><g id="robberL"></g><g id="spotsL"></g><g id="coachL"></g>';
@@ -1008,9 +1116,9 @@ function renderPieces(){
   $('bldL').innerHTML=b;
   const [hx,hy]=hexXY(G.robber);
   let rob=$('robberG');if(!rob){$('robberL').innerHTML=`<g id="robberG"><g filter="url(#sh)"><ellipse cy="27" rx="19" ry="6" fill="rgba(0,0,0,.35)"/><path d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="url(#robG)" stroke="#050505" stroke-width="2"/><ellipse cx="-5" cy="-18" rx="3" ry="5.5" fill="rgba(255,255,255,.35)"/><path d="M-10 6 Q0 10 10 6" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/></g></g>`;rob=$('robberG');}
-  rob.style.transform=`translate(${hx-42}px,${hy-6}px)`;
+  rob.style.transform=`translate(${hx-ROBX()}px,${hy-6}px)`;
   let gh=$('robGhost');if(!gh){$('robberL').insertAdjacentHTML('afterbegin','<g id="robGhost"></g>');gh=$('robGhost');}
-  if(UI.robPrev!=null&&UI.robPrev!==G.robber){const [ox,oy]=hexXY(UI.robPrev);gh.innerHTML=`<path transform="translate(${ox-42} ${oy-6})" d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="rgba(0,0,0,.15)" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>${UI.robTrail?`<line class="trail" x1="${ox-42}" y1="${oy-6}" x2="${hx-42}" y2="${hy-6}" stroke="#1b1b1f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12"/>`:''}`;UI.robTrail=false;}else gh.innerHTML='';
+  if(UI.robPrev!=null&&UI.robPrev!==G.robber){const [ox,oy]=hexXY(UI.robPrev);gh.innerHTML=`<path transform="translate(${ox-ROBX()} ${oy-6})" d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="rgba(0,0,0,.15)" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>${UI.robTrail?`<line class="trail" x1="${ox-ROBX()}" y1="${oy-6}" x2="${hx-ROBX()}" y2="${hy-6}" stroke="#1b1b1f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12"/>`:''}`;UI.robTrail=false;}else gh.innerHTML='';
   document.querySelectorAll('.tok').forEach(t=>t.style.opacity='');const tk=$('tok'+G.robber);if(tk)tk.style.opacity='.45';
   UI.fresh.clear();
 }
@@ -1309,7 +1417,7 @@ function confetti(){const c=$('confetti');const x=c.getContext('2d');c.width=inn
 
 /* ---------- modals ---------- */
 function openModal(html){$('sheet').innerHTML=html;$('modal').classList.add('on');Nav.refresh();setTimeout(()=>Nav.focusFirst($('sheet')),30);}
-function closeModal(){$('modal').classList.remove('on');$('sheet').innerHTML='';Nav.refresh();}
+function closeModal(){$('modal').classList.remove('on');$('sheet').innerHTML='';$('sheet').classList.remove('trade');Nav.refresh();}
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')&&!UI.modalBlocks&&!UI.modalForced)closeModal();});
 function stepperHTML(id,r,val,max){return `<div class="stepper">${cardHTML(r,null)}<div class="val">${val}</div><div class="ctrl"><button data-st="${id}" data-r="${r}" data-d="-1" ${val<=0?'disabled':''}>−</button><button data-st="${id}" data-r="${r}" data-d="1" ${val>=max?'disabled':''}>+</button></div></div>`;}
 function openDiscard(p){
@@ -1366,12 +1474,13 @@ function drawTrade(){
   const gn=handCount(td.give),wn=handCount(td.get);
   let resp='';
   if(td.resp)resp=td.resp.map(r=>{const Q=G.players[r.id];return `<div class="resp">${avHTML(r.id,'sm')}<span class="who">${esc(Q.name)}</span>${r.bot?(r.ok?`<span>✅ Accepts</span><button class="btn small primary" data-tw="${r.id}">Trade</button>`:'<span>❌ No thanks</span>'):(r.can?`<button class="btn small primary" data-tw="${r.id}">${esc(Q.name)} accepts</button>`:'<span>Can\'t afford it</span>')}</div>`;}).join('');
+  $('sheet').classList.add('trade');
   $('sheet').innerHTML=`<h2>⇄ Trade</h2>
    <div class="row">${RES.map(r=>cardHTML(r,P.hand[r])).join('')}</div>
-   <div class="sect"><h3>⚓ Bank &amp; harbors: give</h3><div class="row pick">${RES.map(r=>`<div><button class="card ${td.bg===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bg="${r}" ${P.hand[r]>=rt(r)?'':'disabled'}>${ICON[r]}</button><div class="ratio">${rt(r)}:1</div></div>`).join('')}</div>
+   <div class="sect tBank"><h3>⚓ Bank &amp; harbors: give</h3><div class="row pick">${RES.map(r=>`<div><button class="card ${td.bg===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bg="${r}" ${P.hand[r]>=rt(r)?'':'disabled'}>${ICON[r]}</button><div class="ratio">${rt(r)}:1</div></div>`).join('')}</div>
    <h3>…to receive 1</h3><div class="row pick">${RES.map(r=>`<button class="card ${td.bget===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bget="${r}" ${G.bank[r]>0&&r!==td.bg?'':'disabled'}>${ICON[r]}</button>`).join('')}</div>
    <div class="row"><button class="btn primary" id="bankGo" ${okBank?'':'disabled'}>${okBank?`Trade ${rt(td.bg)} ${RES_NAME[td.bg]} → 1 ${RES_NAME[td.bget]}`:'Pick what to give and get'}</button></div></div>
-   <div class="sect"><h3>🤝 Players: you give</h3><div class="row">${RES.map(r=>stepperHTML('g',r,td.give[r],P.hand[r])).join('')}</div>
+   <div class="sect tPlay"><h3>🤝 Players: you give</h3><div class="row">${RES.map(r=>stepperHTML('g',r,td.give[r],P.hand[r])).join('')}</div>
    <h3>…you want</h3><div class="row">${RES.map(r=>stepperHTML('w',r,td.get[r],5)).join('')}</div>
    <div class="row"><button class="btn primary" id="askGo" ${gn&&wn?'':'disabled'}>Ask players</button></div>${resp}</div>
    <div class="row"><button class="btn dark" id="trClose" data-back>Done</button></div>`;
@@ -1398,6 +1507,7 @@ function openMenu(){
    <div class="opt"><span>Coach (${p>=0?esc(G.players[p].name):'you'})</span><div class="chips">${['off','hints','coach'].map(l=>`<button class="chip ${lv===l?'on':''}" style="color:${lv===l?'':'var(--ink)'}" data-mc="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div></div>
    <div class="opt"><span>Sound effects</span><button class="btn small" id="mSfx">${SET.sfx?'On':'Off'}</button></div>
    <div class="opt"><span>Music</span><button class="btn small" id="mMus">${SET.music?'On':'Off'}</button></div>
+   <div class="opt"><span>Big-screen text (TV)</span><button class="btn small" id="mTv">${tvOn()?'On':'Off'}</button></div>
    <div class="opt"><span>Computer speed</span><button class="btn small" id="mSpd">${SET.speed==='fast'?'Fast':'Normal'}</button></div>
    <div class="row"><button class="btn" id="mRules">How to play</button>${CFG.mode==='solo'?`<button class="btn" id="mUndo" ${UI.undo.length?'':'disabled'}>↶ Undo</button>`:''}</div>
    <div class="row"><button class="btn" id="mPad">🎮 Controller setup</button></div>
@@ -1412,6 +1522,7 @@ function openMenu(){
     else if(t.id==='mUndo'){closeModal();undo();}
     else if(t.id==='mNew'){closeModal();quitGame();showSetup(CFG.mode);}
     else if(t.id==='mQuit'){closeModal();quitGame();showScreen('start');}
+    else if(t.id==='mTv'){toggleTV();closeModal();openMenu();}
     else if(t.id==='mPad')openPadSetup();
     else if(t.id==='mHome')leaveConfirm();
     else if(t.id==='mRes')closeModal();};
@@ -1562,7 +1673,7 @@ const Pad={prev:{},rep:{},asked:{},
       ['A','B','X','Y','L','R','Start','Select'].forEach(k=>{if(st[k]&&!pv[k])fire(k);});
       this.prev[gi]=st;});
     this.resync=false;next();}};
-window.addEventListener('gamepadconnected',e=>{Nav.active=true;Nav.setSrc('pad');Nav.refresh();toast(mapFor(e.gamepad)?'Controller connected':'New controller: press any button to set it up','🎮');});
+window.addEventListener('gamepadconnected',e=>{if(SET.tv==='auto'&&!UI.padTV&&innerWidth>=1200&&!matchMedia('(pointer:coarse)').matches){UI.padTV=true;applyTV();setTimeout(()=>toast('Big-screen text on for couch play (📺 to change)','📺'),400);}Nav.active=true;Nav.setSrc('pad');Nav.refresh();toast(mapFor(e.gamepad)?'Controller connected':'New controller: press any button to set it up','🎮');});
 Pad.poll();
 function leaveConfirm(){openModal(`<h2>Leave this game?</h2><p>This game ends and can't be resumed.</p><div class="row"><button class="btn dark" data-back id="lvStay">Stay</button><button class="btn primary" id="lvGo">🏠 Leave to Game Table</button></div>`);$('lvStay').onclick=closeModal;$('lvGo').onclick=()=>{location.href='../';};}
 
@@ -1580,6 +1691,7 @@ function avatarPicker(cur,cb){
   $('sheet').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.av){av=t.dataset.av;draw();Nav.focus($('sheet').querySelector(`[data-av="${av}"]`));}else if(t.dataset.co){co=+t.dataset.co;draw();Nav.focus($('sheet').querySelector(`[data-co="${co}"]`));}else if(t.id==='avOk'){closeModal();cb(av,co);}};
 }
 $('myAv').onclick=()=>avatarPicker(PROFILE,(av,co)=>{PROFILE.av=av;PROFILE.color=co;store.set('isles-profile',PROFILE);renderProfile();});
+document.querySelectorAll('.tvBtn').forEach(b=>b.onclick=toggleTV);
 $('mSolo').onclick=()=>showSetup('solo');$('padSetupBtn').onclick=()=>openPadSetup();$('mPass').onclick=()=>showSetup('pass');
 ['mHost','mTV','mJoin'].forEach(id=>$(id).onclick=()=>toast('Online rooms and TV Party mode arrive in the next update. Solo and pass-and-play work now.','🌐'));
 function defaultSeats(mode,n){
@@ -1642,7 +1754,7 @@ function quitGame(){clearTimeout(UI.botT);G=null;UI.viewer=-1;$('curtain').class
 window.addEventListener('resize',()=>{if(G)renderSpots();});
 
 /* ---------- boot ---------- */
-ART.init();renderProfile();drawStartBoard();
+ART.init();renderProfile();applyTV();drawStartBoard();
 document.body.style.backgroundImage=`linear-gradient(rgba(42,26,14,.55),rgba(20,12,6,.75)),url(${ART.wood})`;
 window.__isles={get G(){return G;},set G(v){G=v;},UI,CFG:()=>CFG,step,doAct,AI,act,refresh,simulate};
 
