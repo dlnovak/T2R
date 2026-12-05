@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a1a0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Island Settlers">
+<meta name="format-detection" content="telephone=no">
 <title>Island Settlers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
@@ -388,6 +393,49 @@ html.tv .sheet.trade{max-width:86vw;display:grid;grid-template-columns:1fr 1fr;c
 html.tv .sheet.trade>h2,html.tv .sheet.trade>.row{grid-column:1/-1}
 html.tv .sheet.trade>.sect{margin-top:.4rem}
 
+/* ===== iPad / touch ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
+body{overscroll-behavior:none}
+#start,#setupScr,#game,.modal,#curtain{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+svg{-webkit-touch-callout:none}
+.spot.sel .ring{fill:rgba(242,193,78,.75)!important;stroke:#fff!important;stroke-width:5!important;stroke-dasharray:none!important;animation:none!important;transform:scale(1.25)}
+#pill{position:fixed;left:0;top:0;z-index:25;display:none;white-space:nowrap;box-shadow:0 2px 0 #9a6516,0 8px 22px rgba(0,0,0,.55);animation:pillin .18s ease}
+#pill.on{display:inline-flex}
+@keyframes pillin{from{opacity:0}}
+@media (hover:none){
+  .btn:hover:not(:disabled){filter:none;transform:none}
+  .iconbtn:hover{background:rgba(255,255,255,.08)}
+  .spot:hover:not(.rec):not(.sel):not(.gp) .ring{fill:rgba(255,255,255,.25);stroke:#fff;stroke-dasharray:6 4}
+  #log .lg.has:hover{background:none}
+}
+@media (pointer:coarse){
+  .chip{min-height:44px;padding:.3em .9em}
+  #coach .lv button{min-height:40px;padding:4px 12px;font-size:.8rem}
+  .stepper .ctrl button{width:44px;height:44px}
+  .btn.small{min-height:44px}
+  #log .lg{min-height:30px}
+}
+/* iPad landscape: players move beside the board so the island gets the full height */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (min-height:600px){
+  html:not(.tv) #game{grid-template-columns:minmax(0,1fr) minmax(320px,30vw);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "board side"}
+  html:not(.tv) #players{display:none}
+  html:not(.tv) #side{padding-top:6px}
+  html:not(.tv) #side .plist{display:flex!important;flex-direction:column;gap:5px}
+  html:not(.tv) #side .plist .pl{padding:4px 10px 4px 5px;gap:8px}
+  html:not(.tv) #side .plist .pl .info{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+  html:not(.tv) #side .plist .pl .av{width:34px;height:34px;font-size:19px}
+  html:not(.tv) #side .plist .pl .n{font-size:.9rem}
+  html:not(.tv) #side .plist .pl .stats{font-size:.75rem;gap:6px}
+  html:not(.tv) #side .plist .pl .vp{font-size:1.35rem}
+  html:not(.tv) #logBox{flex:1 1 0;min-height:0;overflow:hidden}
+  html:not(.tv) #log{max-height:none}
+}
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (min-height:600px) and (max-height:800px){
+  html:not(.tv) #coach .why{font-size:.82rem}
+  html:not(.tv) #side .plist .pl .badge{font-size:.6rem}
+}
+
 </style>
 </head>
 <body>
@@ -434,6 +482,7 @@ html.tv .sheet.trade>.sect{margin-top:.4rem}
 <div id="toast"></div>
 <div id="turnBanner"></div>
 <div id="fx"></div>
+<button id="pill" class="btn primary" type="button"></button>
 <canvas id="confetti"></canvas>
 <div id="padHint"></div>
 <script>
@@ -993,7 +1042,7 @@ const ROBX=()=>isTV()?54:42;
 const GLYPH=['●','▲','■','◆'];
 const glowCol=ci=>COLORS[ci].n==='White'?'#ffffff':COLORS[ci].l;
 let G=null,CFG=null;
-const UI={last:{},robPrev:null,robTrail:false,hintOnce:false,viewer:-1,mode:null,undo:[],fresh:new Set(),botOffers:{},td:null,hint:false,fb:null,seen:{},advice:null,curtain:false,botT:null};
+const UI={sel:null,ptr:'mouse',last:{},robPrev:null,robTrail:false,hintOnce:false,viewer:-1,mode:null,undo:[],fresh:new Set(),botOffers:{},td:null,hint:false,fb:null,seen:{},advice:null,curtain:false,botT:null};
 const SET=Object.assign({sfx:true,music:false,speed:'normal',coach:'coach',layout:'beginner',tv:'auto'},store.get('isles-settings',{}));
 const saveSet=()=>store.set('isles-settings',SET);
 /* big-screen (TV) mode: sized so every label reads on a 65" TV from about 12 feet */
@@ -1084,7 +1133,7 @@ function staticBoardHTML(G){
     h+=`<g><path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="#3b2312" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="url(#woodL)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       <g transform="translate(${bx} ${by}) scale(${TV?1.3:1})" filter="url(#sh)"><circle r="29" fill="${RES_COLOR[t]}" stroke="#fff8e6" stroke-width="4"/>
-      ${t==='any'?`<text y="9" text-anchor="middle" font-size="25" font-weight="800" font-family="Georgia,serif" fill="#3a2a14">3:1</text>`:`<g transform="translate(-17 -21) scale(.85)">${ICON[t].replace('<svg viewBox="0 0 40 40">','<svg viewBox="0 0 40 40" width="40" height="40">')}</g><text y="${TV?27:25}" text-anchor="middle" font-size="${TV?17:13}" font-weight="800" font-family="Georgia,serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2:1</text>`}</g></g>`;});
+      ${t==='any'?`<text y="9" text-anchor="middle" font-size="25" font-weight="800" font-family="Georgia,serif" fill="#3a2a14">3:1</text>`:`<g transform="translate(-17 -21) scale(.85)">${ICON[t].replace('<svg viewBox="0 0 40 40">','<svg viewBox="0 0 40 40" width="40" height="40">')}</g><text y="${TV?27:26}" text-anchor="middle" font-size="${TV?17:15}" font-weight="800" font-family="Georgia,serif" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">2:1</text>`}</g></g>`;});
   h+='</g>';
   // tiles
   h+=`<g filter="url(#tileSh)">${GEO.hexes.map((hx,i)=>`<g data-key="h${i}" transform="translate(${hx.x*S} ${hx.y*S})"><polygon points="${hexPts(S)}" fill="url(#pt-${G.terrain[i]})"/><polygon points="${hexPts(S)}" fill="url(#tileLight)"/><polygon points="${hexPts(96)}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><polygon points="${hexPts(S)}" fill="none" stroke="#efe0b8" stroke-width="5" stroke-linejoin="round"/></g>`).join('')}</g>`;
@@ -1116,7 +1165,7 @@ function renderPieces(){
   $('bldL').innerHTML=b;
   const [hx,hy]=hexXY(G.robber);
   let rob=$('robberG');if(!rob){$('robberL').innerHTML=`<g id="robberG"><g filter="url(#sh)"><ellipse cy="27" rx="19" ry="6" fill="rgba(0,0,0,.35)"/><path d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="url(#robG)" stroke="#050505" stroke-width="2"/><ellipse cx="-5" cy="-18" rx="3" ry="5.5" fill="rgba(255,255,255,.35)"/><path d="M-10 6 Q0 10 10 6" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/></g></g>`;rob=$('robberG');}
-  rob.style.transform=`translate(${hx-ROBX()}px,${hy-6}px)`;
+  rob.setAttribute('transform',`translate(${hx-ROBX()} ${hy-6})`);rob.style.transform=`translate(${hx-ROBX()}px,${hy-6}px)`;
   let gh=$('robGhost');if(!gh){$('robberL').insertAdjacentHTML('afterbegin','<g id="robGhost"></g>');gh=$('robGhost');}
   if(UI.robPrev!=null&&UI.robPrev!==G.robber){const [ox,oy]=hexXY(UI.robPrev);gh.innerHTML=`<path transform="translate(${ox-ROBX()} ${oy-6})" d="M-15 25 C-17 9 -11 0 -8 -5 C-14 -10 -14 -25 0 -27 C14 -25 14 -10 8 -5 C11 0 17 9 15 25 Z" fill="rgba(0,0,0,.15)" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>${UI.robTrail?`<line class="trail" x1="${ox-ROBX()}" y1="${oy-6}" x2="${hx-ROBX()}" y2="${hy-6}" stroke="#1b1b1f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12"/>`:''}`;UI.robTrail=false;}else gh.innerHTML='';
   document.querySelectorAll('.tok').forEach(t=>t.style.opacity='');const tk=$('tok'+G.robber);if(tk)tk.style.opacity='.45';
@@ -1137,16 +1186,30 @@ function spotList(){
 function renderSpots(){
   const L=spotList();const adv=UI.advice;const showRec=adv&&adv.spot&&(coachLevel()==='coach'||UI.hint||UI.hintOnce);
   let h='';
-  if(L){L.ids.forEach(id=>{const rec=showRec&&adv.spot.id===id&&(adv.spot.k===L.k||(adv.spot.k==='v'&&L.k==='c'));
-    if(L.k==='v'||L.k==='c'){const [x,y]=vXY(id);h+=`<g class="spot ${rec?'rec':''}" data-k="${L.k}" data-id="${id}" transform="translate(${x} ${y})"><circle r="27" fill="transparent"/><circle class="ring" r="${L.k==='c'?25:15}"/></g>`;}
-    else if(L.k==='e'){const E=GEO.edges[id];h+=`<g class="spot ${rec?'rec':''}" data-k="e" data-id="${id}" transform="translate(${E.x*S} ${E.y*S}) rotate(${E.ang})"><rect x="-34" y="-17" width="68" height="34" fill="transparent"/><rect class="ring" x="-26" y="-8" width="52" height="16" rx="6"/></g>`;}
-    else if(L.k==='h'){const [x,y]=hexXY(id);h+=`<g class="spot ${rec?'rec':''}" data-k="h" data-id="${id}" transform="translate(${x} ${y})"><circle r="60" fill="transparent"/><circle class="ring" r="44"/></g>`;}
+  if(L){L.ids.forEach(id=>{const rec=showRec&&adv.spot.id===id&&(adv.spot.k===L.k||(adv.spot.k==='v'&&L.k==='c'));const sel=UI.sel&&UI.sel.k===L.k&&UI.sel.id===id;
+    if(L.k==='v'||L.k==='c'){const [x,y]=vXY(id);h+=`<g class="spot ${rec?'rec':''} ${sel?'sel':''}" data-k="${L.k}" data-id="${id}" transform="translate(${x} ${y})"><circle r="27" fill="transparent"/><circle class="ring" r="${L.k==='c'?25:15}"/></g>`;}
+    else if(L.k==='e'){const E=GEO.edges[id];h+=`<g class="spot ${rec?'rec':''} ${sel?'sel':''}" data-k="e" data-id="${id}" transform="translate(${E.x*S} ${E.y*S}) rotate(${E.ang})"><rect x="-34" y="-17" width="68" height="34" fill="transparent"/><rect class="ring" x="-26" y="-8" width="52" height="16" rx="6"/></g>`;}
+    else if(L.k==='h'){const [x,y]=hexXY(id);h+=`<g class="spot ${rec?'rec':''} ${sel?'sel':''}" data-k="h" data-id="${id}" transform="translate(${x} ${y})"><circle r="60" fill="transparent"/><circle class="ring" r="44"/></g>`;}
   });}
-  $('spotsL').innerHTML=h;
+  $('spotsL').innerHTML=h;placePill();
   let c='';if(showRec&&!L&&adv.spot){/* nothing to point at */}
   $('coachL').innerHTML=c;
 }
-$('board').addEventListener('click',e=>{const s=e.target.closest('.spot');if(!s)return;onSpot(s.dataset.k,+s.dataset.id);});
+function nearestSpot(x,y,maxD){let best=null,bd=maxD;document.querySelectorAll('#spotsL .spot').forEach(sp=>{const r=(sp.querySelector('.ring')||sp).getBoundingClientRect();const d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(d<bd){bd=d;best=sp;}});return best;}
+const touchy=()=>UI.ptr==='touch'||UI.ptr==='pen';
+$('board').addEventListener('click',e=>{const L=spotList();if(!L){clearSel();return;}let sp=e.target.closest('.spot');
+  if(touchy()&&e.clientX){const n=nearestSpot(e.clientX,e.clientY,L.k==='h'?70:48);if(n)sp=n;}
+  if(!sp){clearSel();return;}const k=sp.dataset.k,id=+sp.dataset.id;
+  if(touchy()){if(UI.sel&&UI.sel.k===k&&UI.sel.id===id){clearSel();onSpot(k,id);}else{UI.sel={k,id};SFX.play('click');renderSpots();$('banner').innerHTML=bannerText();}return;}
+  onSpot(k,id);});
+function clearSel(){if(!UI.sel)return;UI.sel=null;renderSpots();if(G)$('banner').innerHTML=bannerText();}
+function placePill(){const pill=$('pill');const L=spotList();
+  if(!UI.sel||!L||!L.ids.includes(UI.sel.id)||L.k!==UI.sel.k){UI.sel=null;pill.classList.remove('on');return;}
+  const el=document.querySelector(`#spotsL .spot[data-k="${UI.sel.k}"][data-id="${UI.sel.id}"] .ring`);if(!el){pill.classList.remove('on');return;}
+  const r=el.getBoundingClientRect();const lab={setupS:'Place settlement',setupR:'Place road',road:'Build road',freeRoad:'Place free road',settlement:'Build settlement',city:'Build city',robber:'Move robber here'}[L.act]||'Confirm';
+  pill.textContent='✓ '+lab;pill.classList.add('on');const pw=pill.offsetWidth,ph=pill.offsetHeight;
+  let x=r.left+r.width/2-pw/2,y=r.top-ph-14;if(y<8)y=r.bottom+14;x=Math.max(8,Math.min(innerWidth-pw-8,x));pill.style.transform=`translate(${x}px,${y}px)`;}
+$('pill').addEventListener('click',()=>{if(!UI.sel)return;const {k,id}=UI.sel;UI.sel=null;$('pill').classList.remove('on');onSpot(k,id);});
 function onSpot(k,id){
   const L=spotList();if(!L)return;const p=UI.viewer;SFX.play('click');
   switch(L.act){
@@ -1196,7 +1259,7 @@ function renderActions(){
 $('actions').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;SFX.play('click');const a=b.dataset.act,p=UI.viewer;
   if(a==='roll')doAct(p,{t:'roll'});else if(a==='end'){UI.mode=null;doAct(p,{t:'end'});}
   else if(a==='dev')doAct(p,{t:'buyDev'});else if(a==='trade')openTrade();else if(a==='undo')undo();
-  else{UI.mode=UI.mode===a?null:a;refresh();if(UI.mode)autoFocusSpot();}});
+  else{UI.mode=UI.mode===a?null:a;UI.sel=null;refresh();if(UI.mode)autoFocusSpot();}});
 function bannerText(){
   if(G.phase==='over')return `${avHTML(G.winner,'sm')}<span class="txt">${esc(G.players[G.winner].name)} wins!</span>`;
   const a=actors(G);const p=a[0];const P=G.players[p];const you=p===UI.viewer&&isHuman(p);
@@ -1207,6 +1270,7 @@ function bannerText(){
   else if(G.pending?.type==='roadBuilding')t=`${you?'Place':P.name+' places'} ${G.pending.left} free road${G.pending.left>1?'s':''}`;
   else if(!G.rolled)t=you?'Your turn: roll the dice':`${P.name}'s turn`;
   else t=you?(UI.mode?`Choose where to build your ${UI.mode}`:'Trade and build, then end your turn'):`${P.name} is building…`;
+  if(UI.sel&&you)t='Tap again (or ✓) to confirm';
   return `${avHTML(p,'sm')}<span class="txt">${esc(t)}</span>`;
 }
 function renderLog(){$('log').innerHTML=G.log.slice(-40).reverse().map(l=>`<div class="lg ${l.key?'has':''}" ${l.key?`data-fk="${l.key}" role="button" title="Show on board"`:''}>${l.p!=null?avHTML(l.p,'xs'):'<span class="av xs" style="--c:#6b5a44">🎲</span>'}<span>${esc(l.msg)}${l.key?' <span class="see">👁</span>':''}</span></div>`).join('');}
@@ -1312,6 +1376,7 @@ function doAct(p,a){
   if(r.ok&&G.robber!==robBefore){UI.robPrev=robBefore;UI.robTrail=true;}
   if(!r.ok){if(human){toast(r.err,'⚠️');SFX.play('bad');}else{console.warn('bot action rejected',a,r.err);const f=act(G,p,{t:'end'});if(!f.ok){const fb=AI.robber(G,p);act(G,p,fb);}step();}return false;}
   if(human){UI.fb=null;UI.hint=false;UI.hintOnce=false;}
+  UI.sel=null;
   if(snap)UI.undo.push(snap);
   if(!human||r.ev.some(e=>['dice','steal','buyDev','turn','monopoly','robber','gain','setupNext'].includes(e.k)))UI.undo=[];
   if(a.t==='build'||a.t==='end')UI.mode=null;
@@ -1573,7 +1638,7 @@ const Nav={cur:null,active:false,src:'touch',
       const along=vx*dx+vy*dy;if(along<=4)continue;const perp=Math.abs(vx*dy-vy*dx);if(perp>along*2.2)continue;const s=along+perp*2.4;if(s<bs){bs=s;best=el;}}
     if(best){this.focus(best);SFX.play('click');}},
   activate(){if(!this.cur)return this.focusFirst();const el=this.cur;if(el.tagName==='INPUT'){el.focus();return;}
-    if(el instanceof SVGElement)el.dispatchEvent(new MouseEvent('click',{bubbles:true}));else el.click();setTimeout(()=>this.refresh(),30);},
+    UI.ptr='pad';if(el instanceof SVGElement)el.dispatchEvent(new MouseEvent('click',{bubbles:true}));else el.click();setTimeout(()=>this.refresh(),30);},
   back(){const b=this.layer().querySelector('[data-back]');if(b){b.click();return;}if(modalOn()&&!UI.modalForced&&!UI.modalBlocks){closeModal();return;}if(UI.mode){UI.mode=null;refresh();}},
 };
 function updateHint(){const h=$('padHint');
@@ -1747,11 +1812,25 @@ function startGame(){
   Object.assign(UI,{viewer:-1,mode:null,undo:[],botOffers:{},humanOffers:{},seen:{},fb:null,hint:false,curtain:false});
   const hs=humans();if(hs.length===1)UI.viewer=hs[0];
   showScreen('game');buildBoard();$('dice').innerHTML='';$('sfxBtn').textContent=SET.sfx?'🔊':'🔇';
-  log(G,`New game: ${G.players.map(p=>p.name).join(', ')}. ${G.players[0].name} places first.`);
-  refresh();setTimeout(()=>{turnBanner(G.setup.order[0]);step();},400);
+  log(G,`New game: ${G.players.map(p=>p.name).join(', ')}. First to place: ${G.players[0].name}.`);
+  keepAwake();refresh();setTimeout(()=>{turnBanner(G.setup.order[0]);step();},400);
 }
 function quitGame(){clearTimeout(UI.botT);G=null;UI.viewer=-1;$('curtain').classList.remove('on');UI.curtain=false;}
 window.addEventListener('resize',()=>{if(G)renderSpots();});
+window.addEventListener('orientationchange',()=>setTimeout(()=>{if(G){renderSpots();Nav.refresh();}},300));
+
+/* ---------- iPad / iOS Safari ---------- */
+document.addEventListener('pointerdown',e=>{UI.ptr=e.pointerType||'mouse';},true);
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{SFX.init();if(SFX.ctx&&SFX.ctx.state!=='running')SFX.ctx.resume().catch(()=>{});},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(SFX.ctx&&SFX.ctx.state!=='running')SFX.ctx.resume().catch(()=>{});if(G)keepAwake();}});
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault();});
+let wakeLock=null;async function keepAwake(){try{if('wakeLock' in navigator&&!document.hidden&&(!wakeLock||wakeLock.released))wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}
+(function touchIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#2b7fb3');g.addColorStop(1,'#174f7a');x.fillStyle=g;x.fillRect(0,0,180,180);
+  const cols=['#3d6b30','#9dcb5a','#e2b445','#c0643c','#8c929c','#e3c886','#3d6b30'];const hx=(cx,cy,r,f)=>{x.beginPath();for(let k=0;k<6;k++){const a=(60*k-90)*Math.PI/180;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}x.closePath();x.fillStyle=f;x.fill();x.lineWidth=4;x.strokeStyle='#efe0b8';x.stroke();};
+  const R=30,H=R*Math.sqrt(3);[[0,0],[1,0],[-1,0],[.5,-1],[-.5,-1],[.5,1],[-.5,1]].forEach(([q,r],i)=>hx(90+q*H,90+r*R*1.5,R,cols[i]));
+  x.fillStyle='#f6ecd4';x.beginPath();x.arc(90,90,12,0,7);x.fill();x.fillStyle='#b3241a';x.font='bold 15px Georgia';x.textAlign='center';x.fillText('8',90,95);
+  const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l);}catch(e){}})();
 
 /* ---------- boot ---------- */
 ART.init();renderProfile();applyTV();drawStartBoard();
