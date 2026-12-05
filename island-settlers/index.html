@@ -172,7 +172,7 @@ button:disabled{cursor:default}
 .fly.cardback{width:26px;height:36px;border-radius:5px;background:linear-gradient(135deg,#7b4a2a,#3a2212);box-shadow:0 0 0 2px #f2c14e inset}
 .float{position:absolute;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px;color:var(--gold);text-shadow:0 2px 0 #6b4210,0 0 10px rgba(0,0,0,.6);animation:floatup 1.4s ease forwards}
 @keyframes floatup{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{transform:translate(-50%,-70px);opacity:0}}
-#toast{position:fixed;left:50%;top:calc(70px + var(--safeT));transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+#toast{position:fixed;left:50%;top:calc(112px + var(--safeT));transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
 .toast{background:linear-gradient(#3b2716,#24170c);border:1px solid var(--gold2);color:var(--parch);padding:9px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:toast 3s ease forwards;display:flex;align-items:center;gap:8px}
 @keyframes toast{0%{opacity:0;transform:translateY(-12px)}10%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
 #turnBanner{position:fixed;left:0;right:0;top:40%;z-index:35;display:flex;justify-content:center;pointer-events:none}
@@ -326,7 +326,7 @@ html.tv #actions{order:2;gap:.25rem}
 html.tv #coach{order:3;flex:0 1 auto;min-height:2.5rem;overflow:hidden;font-size:.9rem;padding:.35rem .55rem;border-radius:.6rem}
 html.tv #logBox{order:4;flex:1 1 0;min-height:0;overflow:hidden;padding:.3rem .45rem}
 html.tv .box h3{font-size:.8rem;margin-bottom:.2rem}
-html.tv #hand h3{display:none}
+html.tv #hand h3{font-size:.8rem}
 html.tv #top{padding:.25rem .5rem}
 html.tv #top .title{font-size:1.15rem;display:inline}
 html.tv #banner{font-size:1.1rem;gap:.4rem}
@@ -486,6 +486,70 @@ html.tv .sheet.trade>.thand,html.tv .sheet.trade>.tsugg{grid-column:1/-1}
 html.tv .brow .card{width:2.4rem}
 html.tv .tlabel small{font-size:.85rem}
 
+/* legend strip above the board */
+#legend{position:absolute;top:4px;left:6px;right:6px;height:34px;z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;overflow-x:auto;scrollbar-width:none;font-size:.78rem;white-space:nowrap}
+#legend::-webkit-scrollbar{display:none}
+#board{top:40px!important}
+.lgc{display:inline-flex;align-items:center;gap:3px;padding:3px 8px 3px 4px;border-radius:999px;background:rgba(24,15,8,.75);border:1px solid rgba(255,255,255,.1);flex:none}
+.lgc .mini svg{width:16px;height:16px}
+.lg-a{opacity:.55}
+.lgbtn{flex:none;padding:4px 10px;min-height:30px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:.78rem}
+.sw{display:inline-block;width:24px;height:20px;flex:none;background-size:cover;background-position:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.dim{opacity:.6;font-weight:600}
+.nd{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f6ecd4;color:#b3241a;font-weight:800;font-family:Fraunces,Georgia,serif;flex:none}
+.pt{display:inline-block;padding:0 5px;border-radius:6px;background:#efe0b8;color:#3a2a14;font-weight:800;font-family:Georgia,serif;font-size:.85em}
+@media (max-width:700px){#legend{justify-content:flex-start;gap:4px}.lgc b{display:none}.lgc{padding:3px 6px 3px 3px}}
+@media (pointer:coarse){.lgbtn{min-height:44px}#legend{height:46px}#board{top:52px!important}}
+#hand h3.hh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* player aid */
+.aid h3{margin:.9em 0 .35em}
+.aid-c{display:grid;grid-template-columns:150px 1fr;grid-template-rows:auto auto;column-gap:10px;padding:8px;border-radius:12px;background:rgba(0,0,0,.05);margin:6px 0;align-items:center}
+.aid-n{display:flex;flex-direction:column;grid-row:1/3}
+.aid-n .vp{font-size:.8rem;font-weight:800;color:#8a5a12}
+.aid-i{display:flex;gap:4px;flex-wrap:wrap}
+.aid-card{display:inline-grid;place-items:center;width:34px;height:46px;border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%),var(--c);box-shadow:0 0 0 2px #fff8e8 inset,0 2px 5px rgba(0,0,0,.3)}
+.aid-card svg{width:26px;height:26px}
+.aid-x{font-size:.82rem;opacity:.8}
+.aid-b{display:flex;flex-direction:column;gap:4px;font-size:.9rem;margin-top:6px}
+.aid-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:6px 0}
+.aid-t>div{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;background:rgba(0,0,0,.05)}
+.aid-t .sw{width:34px;height:29px}
+.aid-nums{display:flex;flex-wrap:wrap;gap:6px}
+.nd2{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#e2cfa2);box-shadow:0 2px 4px rgba(0,0,0,.25);font-weight:800;font-family:Fraunces,Georgia,serif;line-height:1}
+.nd2 i{font-style:normal;font-size:.55rem;letter-spacing:-1px}
+.nd2.red{color:#b3241a}
+.aid-p{font-size:.9rem;line-height:1.45}
+.aidbtn{font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;background:rgba(255,255,255,.14);color:var(--parch);border-radius:8px;padding:3px 8px;min-height:28px;margin-top:-4px}
+@media (pointer:coarse){.aidbtn{min-height:44px;padding:4px 12px}}
+/* action buttons: legible costs */
+#actions .btn .cost svg{width:17px;height:17px}
+#actions .btn.off{opacity:.55;filter:saturate(.5)}
+#actions .avp{font-size:.66rem;font-weight:800;opacity:.75}
+/* roll-off */
+.ro{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.ro-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.05)}
+.ro-row .who{flex:1;font-weight:700}
+.ro-row.win{background:linear-gradient(90deg,rgba(242,193,78,.6),rgba(242,193,78,.15))}
+.ro-d{display:flex;gap:6px}.ro-d .die{width:34px;height:34px;padding:5px}.ro-d .die i{width:6px;height:6px}
+.ro-row b{font-family:Fraunces,Georgia,serif;font-size:1.3rem;min-width:1.6em;text-align:right}
+.ro-tie{font-weight:800;margin:.4em 0 0}.ro-res{text-align:center;font-size:1.05rem}
+.setnote{font-size:.85rem;opacity:.8;margin:4px 0 8px;line-height:1.35}
+/* TV sizes for new bits */
+html.tv #legend{font-size:.8rem;height:1.9rem;top:.2rem}
+html.tv #board{top:2.3rem!important}
+html.tv .lgc .mini svg{width:.8rem;height:.8rem}
+html.tv .lgbtn{font-size:.8rem;min-height:1.6rem}
+html.tv .sw{width:1.3rem;height:1.1rem}
+html.tv .nd{width:1.1rem;height:1.1rem}
+html.tv .aidbtn{font-size:.8rem}
+html.tv #actions .btn .cost svg{width:.8rem;height:.8rem}
+html.tv #actions .avp{font-size:.8rem}
+html.tv .aid-c{grid-template-columns:7rem 1fr}
+html.tv .aid-card{width:1.6rem;height:2.2rem}.html.tv .aid-card svg{width:1.2rem;height:1.2rem}
+html.tv .aid-x,html.tv .aid-p,html.tv .lg-n{font-size:.85rem}
+html.tv .ro-d .die{width:1.6rem;height:1.6rem}
+html.tv #toast{top:6rem}
+
 </style>
 </head>
 <body>
@@ -517,7 +581,7 @@ html.tv .tlabel small{font-size:.85rem}
     <button class="btn dark small" id="helpBtn" aria-label="How to play">📖 Rules</button>
   </header>
   <div id="players"></div>
-  <div id="boardWrap"><svg id="board" viewBox="-580 -520 1160 1040" preserveAspectRatio="xMidYMid meet"></svg><div id="dice"></div></div>
+  <div id="boardWrap"><div id="legend"></div><svg id="board" viewBox="-580 -520 1160 1040" preserveAspectRatio="xMidYMid meet"></svg><div id="dice"></div></div>
   <aside id="side">
     <div class="plist" id="plist"></div>
     <div id="coach"></div>
@@ -538,12 +602,12 @@ html.tv .tlabel small{font-size:.85rem}
 <script>
 /* ===================== ENGINE (pure, no DOM) ===================== */
 const RES=['brick','lumber','wool','grain','ore'];
-const RES_NAME={brick:'Brick',lumber:'Lumber',wool:'Wool',grain:'Grain',ore:'Ore'};
+const RES_NAME={brick:'Brick',lumber:'Wood',wool:'Wool',grain:'Wheat',ore:'Ore'};
 const TERRAIN_RES={hills:'brick',forest:'lumber',pasture:'wool',fields:'grain',mountains:'ore',desert:null};
 const TERRAIN_NAME={hills:'Hills',forest:'Forest',pasture:'Pasture',fields:'Fields',mountains:'Mountains',desert:'Desert'};
 const COST={road:{brick:1,lumber:1},settlement:{brick:1,lumber:1,wool:1,grain:1},city:{ore:3,grain:2},dev:{ore:1,wool:1,grain:1}};
 const PIPS={2:1,3:2,4:3,5:4,6:5,8:5,9:4,10:3,11:2,12:1};
-const DEV_NAME={knight:'Knight',vp:'Victory Point',road:'Road Building',plenty:'Year of Plenty',monopoly:'Monopoly'};
+const DEV_NAME={knight:'Knight',vp:'Victory Point',road:'Road Building',plenty:'Invention',monopoly:'Monopoly'};
 const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 const SQ3=Math.sqrt(3);
 
@@ -576,30 +640,34 @@ function emptyHand(){return {brick:0,lumber:0,wool:0,grain:0,ore:0};}
 function handCount(h){return RES.reduce((s,r)=>s+(h[r]||0),0);}
 function hasRes(h,c){return RES.every(r=>(h[r]||0)>=(c[r]||0));}
 
-const BEGINNER_TERRAIN=['mountains','pasture','forest','fields','hills','pasture','hills','fields','forest','desert','forest','mountains','forest','mountains','fields','pasture','hills','fields','pasture'];
-const BEGINNER_NUMS=[10,2,9,12,6,4,10,9,11,null,3,8,8,3,4,5,5,6,11];
-const BEGINNER_PORTS=['any','wool','any','any','brick','lumber','any','grain','ore'];
-const SPIRAL_NUMS=[5,2,6,3,8,10,9,12,11,4,8,10,9,4,5,6,3,11];
-
-function spiralOrder(rot,ccw){
-  const out=[],c=[0,0];const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
-  for(const rad of [2,1]){
-    const d=i=>DIRS[((ccw? i : 6-i)+rot+600)%6];
-    let h=[d(4)[0]*rad,d(4)[1]*rad];
-    for(let i=0;i<6;i++)for(let j=0;j<rad;j++){out.push(GEO.idx[h[0]+','+h[1]]);h=add(h,d(i));}
-  }
-  out.push(GEO.idx['0,0']);return out;
+/* Fixed setup and variable setup from the 6th-edition rulebook (pp. 4-5, 11-12) */
+const FIXED_TERRAIN=['desert','fields','pasture','hills','pasture','forest','mountains','forest','fields','hills','forest','pasture','fields','hills','mountains','forest','mountains','fields','pasture'];
+const FIXED_NUMS=[null,8,11,6,3,4,9,10,5,12,11,5,2,9,4,8,6,3,10];
+// six sea-frame pieces, each covering 5 coastal edges clockwise around a corner; port = [offset, type]
+const FRAME_POS=[[11,12,27,28,45],[46,47,59,60,69],[70,71,67,68,63],[64,65,51,52,33],[34,35,19,20,4],[5,0,10,6,15]];
+const FRAME_PIECES=[[[2,'any']],[[0,'any'],[3,'brick']],[[2,'lumber']],[[0,'any'],[3,'grain']],[[2,'ore']],[[0,'any'],[3,'wool']]];
+// starting pieces for the fixed setup, by color (hexes around the corner / hexes either side of the road)
+const FIXED_START={Red:{s1:[12,13,16],r1:[12,16],s2:[1,2,5],r2:[1,5]},Blue:{s1:[10,11,15],r1:[10,15],s2:[13,14,17],r2:[13,17]},
+  White:{s1:[14,15,18],r1:[14,18],s2:[8,9,13],r2:[8,13]},Orange:{s1:[5,6,10],r1:[5,6],s2:[3,4,8],r2:[3,8]}};
+const SPIRAL_NUMS=[5,2,6,3,8,10,9,12,11,4,8,10,9,4,5,6,3,11]; // discs A..R
+function vertexOfHexes(hs){return GEO.verts.findIndex(v=>hs.every(h=>v.hexes.includes(h))&&v.hexes.length===hs.length);}
+function edgeOfHexes(h1,h2){return GEO.edges.findIndex(e=>e.hexes.includes(h1)&&e.hexes.includes(h2));}
+// counterclockwise (as seen on screen) from a chosen corner, outer ring then inner ring then center
+function spiralOrder(corner){
+  const ang=hi=>{const h=GEO.hexes[hi];let a=Math.atan2(-h.y,h.x)*180/Math.PI;return (a+360)%360;};
+  const ring=k=>GEO.hexes.map((h,i)=>i).filter(i=>{const h=GEO.hexes[i];return Math.max(Math.abs(h.q),Math.abs(h.r),Math.abs(-h.q-h.r))===k;});
+  const start=60*corner;const order=[];
+  for(const k of [2,1]){const rg=ring(k).sort((a,b)=>((ang(a)-start+360+0.5)%360)-((ang(b)-start+360+0.5)%360));order.push(...rg);}
+  order.push(GEO.idx['0,0']);return order;
 }
 function makeBoard(layout,rng=Math.random){
-  if(layout==='beginner')return {terrain:BEGINNER_TERRAIN.slice(),nums:BEGINNER_NUMS.slice(),ports:BEGINNER_PORTS.slice()};
-  for(let tries=0;tries<200;tries++){
-    const terrain=shuffle(['forest','forest','forest','forest','pasture','pasture','pasture','pasture','fields','fields','fields','fields','hills','hills','hills','mountains','mountains','mountains','desert'],rng);
-    const nums=Array(19).fill(null);const order=spiralOrder(Math.floor(rng()*6),rng()<.5);let k=0;
-    order.forEach(hi=>{if(terrain[hi]!=='desert')nums[hi]=SPIRAL_NUMS[k++];});
-    let bad=false;GEO.hexes.forEach((h,i)=>{if(nums[i]===6||nums[i]===8)h.nb.forEach(n=>{if(nums[n]===6||nums[n]===8)bad=true;});});
-    if(bad)continue;
-    return {terrain,nums,ports:shuffle(BEGINNER_PORTS.slice(),rng)};
-  }
+  const pieces=layout==='beginner'?FRAME_PIECES.slice():shuffle(FRAME_PIECES.slice(),rng);
+  const harbors=[];FRAME_POS.forEach((pos,i)=>pieces[i].forEach(([off,t])=>harbors.push({e:pos[off],t})));
+  if(layout==='beginner')return {terrain:FIXED_TERRAIN.slice(),nums:FIXED_NUMS.slice(),harbors};
+  const terrain=shuffle(['forest','forest','forest','forest','pasture','pasture','pasture','pasture','fields','fields','fields','fields','hills','hills','hills','mountains','mountains','mountains','desert'],rng);
+  const nums=Array(19).fill(null);let k=0;
+  spiralOrder(Math.floor(rng()*6)).forEach(hi=>{if(terrain[hi]!=='desert')nums[hi]=SPIRAL_NUMS[k++];});
+  return {terrain,nums,harbors};
 }
 
 function newGame(opts){
@@ -608,7 +676,7 @@ function newGame(opts){
   const G={
     players:opts.players.map((p,i)=>Object.assign({},p,{id:i,hand:emptyHand(),dev:[],knights:0,roads:15,settlements:5,cities:4,
       stats:{rolledGain:0,bankTrades:0,bank4:0,trades:0,stolen:0,robbed:0,discarded:0,built:{road:0,settlement:0,city:0,dev:0}}})),
-    terrain:b.terrain,nums:b.nums,ports:b.ports,
+    terrain:b.terrain,nums:b.nums,harbors:b.harbors,layout:opts.layout||'beginner',
     robber:b.terrain.indexOf('desert'),
     bld:Array(GEO.verts.length).fill(null), // {p,t:1|2}
     road:Array(GEO.edges.length).fill(-1),
@@ -619,7 +687,13 @@ function newGame(opts){
     longest:-1,largest:-1,winner:-1,log:[],moments:[],rollHist:Array(13).fill(0),
   };
   G.vport=Array(GEO.verts.length).fill(null);
-  GEO.harborEdges.forEach((e,i)=>{G.vport[GEO.edges[e].a]=G.ports[i];G.vport[GEO.edges[e].b]=G.ports[i];});
+  G.harbors.forEach(h=>{G.vport[GEO.edges[h.e].a]=h.t;G.vport[GEO.edges[h.e].b]=h.t;});
+  if(G.layout==='beginner'){ // pieces pre-placed; second settlement pays starting resources
+    G.players.forEach((P,p)=>{const st=FIXED_START[P.colorName]||FIXED_START[['Red','Blue','White','Orange'][p]];
+      [['s1','r1'],['s2','r2']].forEach(([sk,rk],i)=>{const v=vertexOfHexes(st[sk]);const e=edgeOfHexes(st[rk][0],st[rk][1]);G.bld[v]={p,t:1};P.settlements--;G.road[e]=p;P.roads--;
+        if(i===1)GEO.verts[v].hexes.forEach(hi=>{const r=TERRAIN_RES[G.terrain[hi]];if(r){P.hand[r]++;G.bank[r]--;}});});});
+    G.phase='main';G.cur=0;G.turnNo=1;G.fixedStart=true;
+  }
   return G;
 }
 
@@ -672,8 +746,8 @@ function updateLongest(G,ev){
   else if(max>=5&&cands.length===1)G.longest=cands[0];
   else G.longest=-1;
   if(G.longest!==old){ev.push({k:'longest',p:G.longest,from:old,len:max});
-    if(G.longest>=0){log(G,`${nameOf(G,G.longest)} takes Longest Road (${max}).`,G.longest);G.moments.push({turn:G.turnNo,p:G.longest,text:`took Longest Road with ${max} segments`});}
-    else log(G,'Longest Road is set aside.');}
+    if(G.longest>=0){log(G,`${nameOf(G,G.longest)} takes Longest Route (${max}).`,G.longest);G.moments.push({turn:G.turnNo,p:G.longest,text:`took Longest Route with ${max} segments`});}
+    else log(G,'Longest Route is set aside.');}
   return lens;
 }
 function updateLargest(G,p,ev){
@@ -1078,7 +1152,7 @@ const ICON={
 };
 const RES_COLOR={brick:'#c4532f',lumber:'#2f6b2f',wool:'#8cc152',grain:'#e8b93c',ore:'#7d8794',any:'#e9dcb5'};
 const DEV_ICON={knight:'🛡️',vp:'🏛️',road:'🛤️',plenty:'🌟',monopoly:'💰'};
-const DEV_DESC={knight:'Move the robber and steal 1 card. Counts toward Largest Army.',vp:'1 victory point, kept hidden until it wins you the game.',road:'Place 2 roads for free.',plenty:'Take any 2 resources from the bank.',monopoly:'Name a resource: every opponent gives you all of theirs.'};
+const DEV_DESC={knight:'Move the robber to a new hex and steal 1 random resource card from a player with a building there. Counts toward Largest Army.',vp:'1 VP. Keep it hidden; reveal any number of them to win, even on the turn you buy them.',road:'Build 2 roads at no cost.',plenty:'Take any 2 resource cards from the supply (they may be the same).',monopoly:'Announce one resource. Every other player gives you all their cards of that type.'};
 
 /* ===================== UI ===================== */
 const $=id=>document.getElementById(id);
@@ -1178,8 +1252,8 @@ function staticBoardHTML(G){
   h+=`<g opacity=".55">${GEO.hexes.map(hx=>`<polygon transform="translate(${hx.x*S} ${hx.y*S})" points="${hexPts(118)}" fill="#bfe8ff" opacity=".18"/>`).join('')}</g>`;
   // harbors (piers under tiles)
   h+='<g id="harbors">';
-  GEO.harborEdges.forEach((e,i)=>{const E=GEO.edges[e],hx=GEO.hexes[E.hexes[0]];const mx=E.x*S,my=E.y*S;let nx=mx-hx.x*S,ny=my-hx.y*S;const L=Math.hypot(nx,ny);nx/=L;ny/=L;
-    const bx=mx+nx*(TV?71:66),by=my+ny*(TV?71:66);const t=G.ports[i];const [ax,ay]=vXY(E.a),[cx,cy]=vXY(E.b);
+  G.harbors.forEach(({e,t})=>{const E=GEO.edges[e],hx=GEO.hexes[E.hexes[0]];const mx=E.x*S,my=E.y*S;let nx=mx-hx.x*S,ny=my-hx.y*S;const L=Math.hypot(nx,ny);nx/=L;ny/=L;
+    const bx=mx+nx*(TV?71:66),by=my+ny*(TV?71:66);const [ax,ay]=vXY(E.a),[cx,cy]=vXY(E.b);
     h+=`<g><path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="#3b2312" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M${ax+(bx-ax)*.2} ${ay+(by-ay)*.2} L${bx} ${by} L${cx+(bx-cx)*.2} ${cy+(by-cy)*.2}" fill="none" stroke="url(#woodL)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       <g transform="translate(${bx} ${by}) scale(${TV?1.3:1})" filter="url(#sh)"><circle r="29" fill="${RES_COLOR[t]}" stroke="#fff8e6" stroke-width="4"/>
@@ -1277,7 +1351,7 @@ function plHTML(i){
   const P=G.players[i];const pub=vpOf(G,i,false),hid=vpOf(G,i,true)-pub;const self=i===UI.viewer&&showPrivate();
   return `<div class="pl ${actors(G).includes(i)&&G.phase!=='over'?'turn':''}" data-pl="${i}">${avHTML(i)}<div class="info"><div class="n">${esc(P.name)}</div>
     <div class="stats"><span title="Resource cards">🂠 ${handCount(P.hand)}</span><span title="Development cards">✦ ${P.dev.length}</span><span title="Knights played">🛡️${P.knights}</span><span title="Longest road">🛤️${roadLen(G,i)}</span></div>
-    <div>${G.longest===i?'<span class="badge">Longest Road</span> ':''}${G.largest===i?'<span class="badge">Largest Army</span>':''}</div></div>
+    <div>${G.longest===i?'<span class="badge">Longest Route</span> ':''}${G.largest===i?'<span class="badge">Largest Army</span>':''}</div></div>
     <div class="vp">${pub}${self&&hid?`<small>+${hid}</small>`:''}</div><span class="think">thinking…</span></div>`;
 }
 function renderPlayers(){const h=G.players.map((_,i)=>plHTML(i)).join('');$('players').innerHTML=h;$('plist').innerHTML=h;}
@@ -1287,26 +1361,35 @@ function renderHand(){
   if(!showPrivate()){$('hand').innerHTML=`<div class="handhidden">🔒 Hands are hidden until it's a player's turn.</div>`;return;}
   const P=G.players[p];const can=playableDev(G,p);
   const groups={};P.dev.forEach(d=>{const k=d.c+(d.t>=G.turnNo?'_new':'');groups[k]=(groups[k]||0)+1;});
-  $('hand').innerHTML=`<h3>${multiHuman()?esc(P.name)+'\'s':'Your'} hand</h3><div class="cards">${RES.map(r=>cardHTML(r,P.hand[r])).join('')}</div>
+  $('hand').innerHTML=`<h3 class="hh"><span>${multiHuman()?esc(P.name)+'\'s':'Your'} hand</span><button class="aidbtn" data-aid>📋 Costs</button></h3><div class="cards">${RES.map(r=>cardHTML(r,P.hand[r])).join('')}</div>
    ${P.dev.length?`<div class="devrow">${Object.entries(groups).map(([k,n])=>{const c=k.split('_')[0],nw=k.endsWith('_new');const ok=!nw&&can.includes(c);
      return `<button class="card dev ${ok?'can':''} ${nw?'new':''}" data-dev="${c}" data-new="${nw?1:0}" title="${DEV_NAME[c]}: ${DEV_DESC[c]}">${DEV_ICON[c]}<span class="nm">${DEV_NAME[c]}${nw?' (new)':''}</span>${n>1?`<span class="ct">${n}</span>`:''}</button>`;}).join('')}</div>`:''}`;
 }
-$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-dev]');if(b)playDevUI(b.dataset.dev,b.dataset.new==='1');});
+$('hand').addEventListener('click',e=>{if(e.target.closest('[data-aid]')){openAid();return;}const b=e.target.closest('[data-dev]');if(b)playDevUI(b.dataset.dev,b.dataset.new==='1');});
 function myTurn(){const p=UI.viewer;return p>=0&&G.phase==='main'&&G.cur===p&&!UI.curtain&&actors(G).includes(p);}
+function missingFor(p,k){const P=G.players[p];return RES.filter(r=>(COST[k][r]||0)>P.hand[r]).map(r=>`${COST[k][r]-P.hand[r]} ${RES_NAME[r]}`).join(' + ');}
 function renderActions(){
   const p=UI.viewer;const el=$('actions');
   if(p<0||!G){el.innerHTML='';return;}
   const P=G.players[p];const mt=myTurn()&&!G.pending;const r=G.rolled;
-  const can={road:mt&&r&&hasRes(P.hand,COST.road)&&legalRoads(G,p).length>0,settlement:mt&&r&&hasRes(P.hand,COST.settlement)&&legalSettlements(G,p,false).length>0,
-    city:mt&&r&&hasRes(P.hand,COST.city)&&legalCities(G,p).length>0,dev:mt&&r&&hasRes(P.hand,COST.dev)&&G.devDeck.length>0};
-  const b=(id,label,cost,ok,cls='')=>`<button class="btn ${UI.mode===id?'on':''} ${cls}" data-act="${id}" ${ok||UI.mode===id?'':'disabled'}>${UI.mode===id?'✖ Cancel':label}${cost?costHTML(cost):''}</button>`;
+  const why={};
+  const chk=(k,legal,noSpot,noPiece)=>{if(!mt){return false;}if(!r){why[k]='Roll the dice first';return false;}
+    if(!hasRes(P.hand,COST[k])){why[k]=`Needs ${missingFor(p,k)} more`;return false;}
+    if(noPiece){why[k]=noPiece;return false;}if(!legal){why[k]=noSpot;return false;}return true;};
+  const can={road:chk('road',legalRoads(G,p).length>0,'No open spot for a road',P.roads<=0&&'All 15 roads are built'),
+    settlement:chk('settlement',legalSettlements(G,p,false).length>0,'No legal spot: extend a road 2 edges from other buildings',P.settlements<=0&&'All 5 settlements on the board: upgrade one to a city first'),
+    city:chk('city',legalCities(G,p).length>0,'Build a settlement first: cities replace settlements',P.cities<=0&&'All 4 cities are built'),
+    dev:chk('dev',G.devDeck.length>0,'The development deck is empty',false)};
+  UI.why=why;
+  const vp={road:'0 VP',settlement:'+1 VP',city:'+1 VP',dev:'? VP'};
+  const b=(id,label,cost,ok)=>{const on=UI.mode===id;const off=!ok&&!on&&why[id];return `<button class="btn ${on?'on':''} ${off?'off':''}" data-act="${id}" ${ok||on||off?'':'disabled'} title="${esc(why[id]||'')}">${on?'✖ Cancel':`<span class="al">${label}</span>`}${cost&&!on?costHTML(cost):''}${!on?`<span class="avp">${vp[id]}</span>`:''}</button>`;};
   const solo=CFG.mode==='solo';
   el.innerHTML=b('road','Road',COST.road,can.road)+b('settlement','Settlement',COST.settlement,can.settlement)+b('city','City',COST.city,can.city)+b('dev','Dev card',COST.dev,can.dev)+
     `<button class="btn dark ${solo?'':'wide'}" data-act="trade" ${mt&&r?'':'disabled'}>⇄ Trade</button>`+
     (solo?`<button class="btn dark" data-act="undo" ${UI.undo.length&&actors(G).includes(p)&&!UI.curtain?'':'disabled'}>↶ Undo</button>`:'')+
     (G.phase==='main'&&G.cur===p&&!r&&!G.pending?`<button class="btn primary wide big" data-act="roll" ${mt?'':'disabled'}>🎲 Roll</button>`:`<button class="btn primary wide big" data-act="end" ${mt&&r?'':'disabled'}>End turn ➜</button>`);
 }
-$('actions').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;SFX.play('click');const a=b.dataset.act,p=UI.viewer;
+$('actions').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.classList.contains('off')){toast(esc((UI.why||{})[b.dataset.act]||'Not available'),'ℹ️');SFX.play('bad');return;}SFX.play('click');const a=b.dataset.act,p=UI.viewer;
   if(a==='roll')doAct(p,{t:'roll'});else if(a==='end'){UI.mode=null;doAct(p,{t:'end'});}
   else if(a==='dev')doAct(p,{t:'buyDev'});else if(a==='trade')openTrade();else if(a==='undo')undo();
   else{UI.mode=UI.mode===a?null:a;UI.sel=null;refresh();if(UI.mode)autoFocusSpot();}});
@@ -1361,7 +1444,7 @@ function coachAdvice(p){
 function threats(p){
   const out=[];
   G.players.forEach((Q,i)=>{if(i===p)return;const v=vpOf(G,i,false);if(v>=8)out.push(`${Q.name} has ${v} visible points. Avoid trading with them and aim the robber their way.`);});
-  G.players.forEach((Q,i)=>{if(i===p||G.longest===i)return;const l=roadLen(G,i);const hold=G.longest>=0?roadLen(G,G.longest):4;if(l>=4&&l>=hold)out.push(`${Q.name}'s road is ${l} long: Longest Road is within reach for them.`);});
+  G.players.forEach((Q,i)=>{if(i===p||G.longest===i)return;const l=roadLen(G,i);const hold=G.longest>=0?roadLen(G,G.longest):4;if(l>=4&&l>=hold)out.push(`${Q.name}'s road is ${l} long: Longest Route is within reach for them.`);});
   if(GEO.hexes[G.robber].verts.some(v=>G.bld[v]&&G.bld[v].p===p)&&G.nums[G.robber])out.push(`The robber is blocking your ${TERRAIN_NAME[G.terrain[G.robber]]} ${G.nums[G.robber]}.`);
   return out[0];
 }
@@ -1515,7 +1598,7 @@ function animate(evs){
     case 'playDev':toast(`${esc(G.players[e.p].name)} played ${DEV_NAME[e.c]}`,DEV_ICON[e.c]);SFX.play('card');break;
     case 'monopoly':toast(`Monopoly: ${esc(G.players[e.p].name)} took ${e.n} ${RES_NAME[e.r]}`,'💰');SFX.play('coin');break;
     case 'gain':e.cards.forEach((r,i)=>flyTo(ICON[r],'',[innerWidth/2,innerHeight/2],plAnchor(e.p),i*120));break;
-    case 'longest':case 'largest':if(e.p>=0){toast(`${esc(G.players[e.p].name)} takes ${e.k==='longest'?'Longest Road':'Largest Army'} (+2)`,'🏆');SFX.play('trophy');avReact(e.p,'cheer');}break;
+    case 'longest':case 'largest':if(e.p>=0){toast(`${esc(G.players[e.p].name)} takes ${e.k==='longest'?'Longest Route':'Largest Army'} (+2)`,'🏆');SFX.play('trophy');avReact(e.p,'cheer');}break;
     case 'trade':{RES.forEach(r=>{for(let k=0;k<(e.give[r]||0);k++)flyTo(ICON[r],'',plAnchor(e.p),plAnchor(e.to),k*80);for(let k=0;k<(e.get[r]||0);k++)flyTo(ICON[r],'',plAnchor(e.to),plAnchor(e.p),k*80+150);});SFX.play('card');
       toast(`${esc(G.players[e.p].name)} ⇄ ${esc(G.players[e.to].name)}: ${fmtCards(e.give)} for ${fmtCards(e.get)}`,'🤝');break;}
     case 'bank':SFX.play('coin');if(!isHuman(e.p))toast(`${esc(G.players[e.p].name)} traded ${e.n} ${RES_NAME[e.give]} → ${RES_NAME[e.get]}`,'⚓');break;
@@ -1577,8 +1660,12 @@ function openTrade(){
     else if(t.dataset.bget){td.bget=td.bget===t.dataset.bget?null:t.dataset.bget;focusSel=`[data-bget="${t.dataset.bget}"]`;}
     else if(t.id==='bankGo'){doAct(p,{t:'bank',give:td.bg,get:td.bget});td.bg=null;td.bget=null;focusSel='#bankGo';if(!G.rolled||G.cur!==p){closeModal();return;}}
     else if(t.dataset.st){const side=t.dataset.st==='g'?td.give:td.get;side[t.dataset.r]+=+t.dataset.d;if(t.dataset.st==='g'&&side[t.dataset.r]>0)td.get[t.dataset.r]=0;if(t.dataset.st==='w'&&side[t.dataset.r]>0)td.give[t.dataset.r]=0;td.resp=null;focusSel=`[data-st="${t.dataset.st}"][data-r="${t.dataset.r}"][data-d="${t.dataset.d}"]`;}
-    else if(t.id==='askGo'){td.resp=G.players.filter(q=>q.id!==p).map(q=>({id:q.id,bot:q.isBot,can:hasRes(q.hand,td.get),ok:q.isBot&&hasRes(q.hand,td.get)&&AI.evalTrade(G,q.id,td.give,td.get,p)}));UI.humanOffers=UI.humanOffers||{};UI.humanOffers[G.turnNo]=(UI.humanOffers[G.turnNo]||0)+1;focusSel='[data-tw]';}
+    else if(t.id==='askGo'){td.resp=G.players.filter(q=>q.id!==p).map(q=>{const can=hasRes(q.hand,td.get);const ok=q.isBot&&can&&AI.evalTrade(G,q.id,td.give,td.get,p);let counter=null;
+      if(q.isBot&&can&&!ok&&q.diff!=='easy'){const n=handCount(td.give);const opts=RES.filter(x=>!td.get[x]&&G.players[p].hand[x]>=n).sort((a,b)=>AI.usefulness(G,q.id,b)-AI.usefulness(G,q.id,a));
+        for(const x of opts){const g=emptyHand();g[x]=n;if(RES.some(r=>g[r]&&td.give[r]))continue;if(AI.evalTrade(G,q.id,g,td.get,p)){counter=g;break;}}}
+      return {id:q.id,bot:q.isBot,can,ok,counter};});UI.humanOffers=UI.humanOffers||{};UI.humanOffers[G.turnNo]=(UI.humanOffers[G.turnNo]||0)+1;focusSel='[data-tw]';}
     else if(t.dataset.tw){const to=+t.dataset.tw;closeModal();doAct(p,{t:'trade',to,give:td.give,get:td.get});return;}
+    else if(t.dataset.tc){const to=+t.dataset.tc;const rr=td.resp.find(x=>x.id===to);closeModal();doAct(p,{t:'trade',to,give:rr.counter,get:td.get});return;}
     else if(t.id==='trClose'){closeModal();return;}
     drawTrade();if(focusSel){const el=$('sheet').querySelector(focusSel);if(el&&!el.disabled)Nav.focus(el);else Nav.focusFirst($('sheet'));}};
 }
@@ -1594,7 +1681,7 @@ function drawTrade(){
   const adv=UI.advice&&UI.advice.a;const sugg=G.players[p].coach!=='off'&&adv&&(adv.t==='offer'||adv.t==='bank')?adv:null;
   let resp='';
   if(td.resp)resp=`<div class="resps">${td.resp.map(r=>{const Q=G.players[r.id];return `<div class="resp">${avHTML(r.id,'sm')}<span class="who">${esc(Q.name)}</span>${
-    !r.can?'<span class="no">Doesn\'t have that</span>':r.bot?(r.ok?`<span class="yes">✅ Accepts</span><button class="btn small primary" data-tw="${r.id}">Trade</button>`:'<span class="no">❌ No thanks</span>'):`<button class="btn small primary" data-tw="${r.id}">${esc(Q.name)} accepts</button>`}</div>`;}).join('')}</div>`;
+    !r.can?'<span class="no">Doesn\'t have that</span>':r.bot?(r.ok?`<span class="yes">✅ Accepts</span><button class="btn small primary" data-tw="${r.id}">Trade</button>`:r.counter?`<span class="yes">↩ Counter: wants ${esc(fmtCards(r.counter))} instead</span><button class="btn small primary" data-tc="${r.id}">Accept</button>`:'<span class="no">❌ No thanks</span>'):`<button class="btn small primary" data-tw="${r.id}">${esc(Q.name)} accepts</button>`}</div>`;}).join('')}</div>`;
   const summary=gn&&wn?`You offer <b>${esc(fmtCards(td.give))}</b> for <b>${esc(fmtCards(td.get))}</b>`:gn?'Now pick what you want':wn?'Now pick what you give':'Use + to choose cards on each side';
   $('sheet').classList.add('trade');
   $('sheet').innerHTML=`<h2>⇄ Trade</h2>
@@ -1614,35 +1701,41 @@ function drawTrade(){
   Nav.refresh();
 }
 function rulesHTML(){
-  const toc=[['goal','Goal'],['setup','Setup'],['turn','Your turn'],['build','Building'],['trade','Trading'],['seven','Rolling 7 & the robber'],['dev','Development cards'],['bonus','Longest Road & Largest Army'],['win','Winning'],['pad','Controls']];
+  const toc=[['goal','Goal'],['parts','Components'],['setup','Setup'],['turn','Turn overview'],['prod','Production'],['seven','Rolling a 7'],['trade','Trading'],['build','Building'],['dev','Development cards'],['bonus','Longest Route & Largest Army'],['win','Winning'],['pad','Controls']];
   return `<div class="rules"><h2>📖 How to play</h2>
   <div class="toc">${toc.map(([id,t])=>`<button class="chip" data-jump="${id}">${t}</button>`).join('')}</div>
-  <h3 id="r-goal">Goal</h3><p>Settle the island. Collect resources, trade, and build roads, settlements and cities. The first player to reach <b>10 victory points on their own turn</b> wins.</p>
-  <div class="costcard"><span class="mini">${costHTML(COST.road)}</span><span><b>Road</b> (brick + lumber): links your buildings; counts toward Longest Road. 15 per player.</span>
-   <span class="mini">${costHTML(COST.settlement)}</span><span><b>Settlement</b> (brick + lumber + wool + grain): <b>1 point</b>. Collects from the hexes it touches. 5 per player.</span>
-   <span class="mini">${costHTML(COST.city)}</span><span><b>City</b> (3 ore + 2 grain): upgrades one of your settlements. <b>2 points</b>, collects double. 4 per player.</span>
-   <span class="mini">${costHTML(COST.dev)}</span><span><b>Development card</b> (ore + wool + grain): a knight, a point, or a one-time power.</span></div>
-  <p><b>What each land gives:</b> Hills → brick · Forest → lumber · Pasture → wool · Fields → grain · Mountains → ore · Desert → nothing.</p>
-  <h3 id="r-setup">Setup</h3><p>In turn order, each player places 1 settlement and 1 road touching it. Then, in <b>reverse</b> order, each places a second settlement and road. Your second settlement immediately pays 1 resource from each land it touches.</p>
-  <p><b>Distance rule</b> (always): a settlement can't be on a corner next to any other settlement or city. There must be at least one empty corner between them.</p>
-  <p>The number on each land is how often it pays: <b>6 and 8</b> (red) roll most often, 2 and 12 least. The dots under the number show the odds.</p>
-  <h3 id="r-turn">Your turn</h3><p><b>1. Roll the dice.</b> Every land showing that number pays every settlement (1 card) and city (2 cards) on its corners, for all players. The land with the robber pays nothing.<br>
-  <b>2. Trade and build</b>, in any order and as much as you can afford.<br><b>3. End your turn.</b></p>
-  <p>If the bank runs out of a resource and can't pay everyone, nobody gets it that roll (unless only one player is owed it; they get what's left).</p>
-  <h3 id="r-build">Building</h3><p><b>Roads</b> go on edges and must connect to your road, settlement or city. You can't build through another player's settlement.<br>
-  <b>Settlements</b> after setup must touch one of your roads and follow the distance rule.<br>
-  <b>Cities</b> replace one of your settlements (the settlement goes back to your supply).</p>
-  <h3 id="r-trade">Trading</h3><p>Only on your turn, after rolling.<br><b>With players:</b> offer any cards for any cards. Others can accept or refuse. You can't give cards away for nothing, or trade the same resource both ways.<br>
-  <b>With the bank:</b> 4 of one resource for 1 of any other. A settlement or city on a <b>harbor</b> improves this: a <b>3:1</b> harbor lets you trade 3 of any one resource; a <b>2:1</b> harbor trades 2 of the resource pictured.</p>
-  <h3 id="r-seven">Rolling a 7 &amp; the robber</h3><p>Nobody collects. Everyone holding <b>more than 7 cards</b> discards half (rounded down). Then the roller <b>must move the robber</b> to a different land and steals 1 random card from one player with a building on it. The robber blocks that land until it moves again.</p>
-  <h3 id="r-dev">Development cards</h3><p>${Object.keys(DEV_NAME).map(k=>`${DEV_ICON[k]} <b>${DEV_NAME[k]}</b> (${k==='knight'?14:k==='vp'?5:2} in the deck): ${DEV_DESC[k]}`).join('<br>')}</p>
-  <p>Play at most <b>one</b> per turn, at any time on your turn (even before rolling), but never on the turn you bought it. Point cards stay hidden and count automatically.</p>
-  <h3 id="r-bonus">Longest Road &amp; Largest Army (2 points each)</h3><p><b>Longest Road:</b> the first player with an unbroken road of <b>5 or more</b> pieces takes it (branches don't add up). Someone else must build a <i>longer</i> one to take it away. Another player's settlement on your road can break it.<br>
-  <b>Largest Army:</b> the first player to play <b>3 knights</b> takes it; someone must play more knights to take it away.</p>
-  <h3 id="r-win">Winning</h3><p>Points: settlement 1, city 2, Longest Road 2, Largest Army 2, each point card 1. Reach <b>10 on your own turn</b> and you win immediately.</p>
-  <h3 id="r-pad">Controls</h3><p><b>Touch:</b> tap a glowing spot to select it, then tap again (or ✓) to place. Use Trade to swap cards, End turn when done.<br>
+  <p class="aid-p">Need costs at a glance? <button class="btn small" onclick="openAid()">📋 Player aid</button></p>
+  <h3 id="r-goal">Goal</h3><p>The first player to reach <b>10 victory points (VPs) on their turn</b> wins. Earn VPs by building. Collect and trade for the resources you need to build.</p>
+  <h3 id="r-parts">Components</h3><p>19 land hexes (3 hills, 4 forests, 4 pastures, 4 fields, 3 mountains, 1 desert) · 18 number discs · 6 sea frame pieces with 9 harbors · 95 resource cards (19 each of brick, wood, wool, wheat, ore) · 25 development cards (14 Knight, 5 Victory Point, 2 Road Building, 2 Invention, 2 Monopoly) · Longest Route and Largest Army tiles · per player: 5 settlements, 4 cities, 15 roads · 1 robber · 2 dice.</p>
+  <div class="aid-t">${TERRAIN_ORDER.map(t=>`<div>${tileSwatch(t)}<span>${TERRAIN_NAME[t]}</span><span class="lg-a">→</span>${TERRAIN_RES[t]?`<span class="mini">${ICON[TERRAIN_RES[t]]}</span><b>${RES_NAME[TERRAIN_RES[t]]}</b>`:'<b class="dim">nothing</b>'}</div>`).join('')}</div>
+  <h3 id="r-setup">Setup</h3>
+  <p><b>Fixed setup</b> (recommended for a first game): the board from the rulebook, with each player's 2 starting settlements and roads already placed. Each player takes 1 resource for each land next to their <b>second</b> settlement. With 3 players, white isn't used.</p>
+  <p><b>Variable setup:</b> the sea frame pieces (and their harbors) are shuffled, lands are placed randomly, and the number discs are laid out in A-to-R order <b>counterclockwise</b> from any corner, skipping the desert. The robber starts on the desert.</p>
+  <p><b>First player:</b> everyone rolls the dice; the highest roll goes first. Play then goes around the table in order.</p>
+  <p><b>Starting pieces (variable setup):</b> Round 1: in order, each player places 1 settlement on an empty corner and 1 road on an edge next to it. Round 2: starting with the <b>last</b> player and going in reverse order, each places a second settlement and a road next to it. Each player then takes 1 resource for each land next to their second settlement.</p>
+  <p><b>Distance rule</b> (always): a settlement must be at least two edges away from every other settlement or city.</p>
+  <h3 id="r-turn">Turn overview</h3><p>Each turn has two phases:<br><b>1. Production phase:</b> you may play a development card, then roll both dice, then everyone collects resources (or you resolve a 7).<br><b>2. Action phase:</b> in any order and as often as you can afford: trade, build, and play a development card if you didn't play one before rolling. Then end your turn.</p>
+  <h3 id="r-prod">Production</h3><p>Every land whose number matches the dice roll produces. Each settlement next to it collects <b>1</b> card of that resource; each city collects <b>2</b>. This happens for all players, not just the roller. A land with the <b>robber</b> produces nothing.</p>
+  <p>If the supply doesn't have enough of a resource for everyone, <b>no one</b> receives that resource, unless only one player is owed it; they get whatever is left.</p>
+  <h3 id="r-seven">Rolling a 7</h3><p>No land produces. Instead:<br>1. <b>Discard:</b> every player with <b>more than 7</b> resource cards returns half of them, rounded down (9 cards → discard 4). Development cards don't count.<br>2. <b>Activate the robber:</b> you must move the robber to a <b>new</b> land, then steal 1 random resource card from a player with a building on that land (you choose if there are several).</p>
+  <h3 id="r-trade">Trading</h3><p>During your Action phase you may trade freely; other players may only trade with you, not with each other.<br>
+  <b>With players:</b> say what you want and what you'll give. Others may accept, make a counteroffer, or propose their own deal. You may not give cards away, or trade a resource for the same resource.<br>
+  <b>With the supply (4:1):</b> 4 of one resource for 1 of a different resource.<br>
+  <b>Harbors:</b> with a building on a <b>3:1</b> harbor, trade 3 of the same resource for 1 different one. With a building on a <b>2:1</b> harbor, trade 2 of the resource shown for 1 different one.</p>
+  <h3 id="r-build">Building</h3>
+  <div class="costcard"><span class="mini">${costHTML(COST.road)}</span><span><b>Road</b> (1 brick + 1 wood), 0 VP: on an empty edge connected to your road or building. You can't build past an opponent's building.</span>
+   <span class="mini">${costHTML(COST.settlement)}</span><span><b>Settlement</b> (1 brick + 1 wood + 1 wool + 1 wheat), 1 VP: on an empty corner touching your road, obeying the distance rule. You have 5; to build more, upgrade one to a city.</span>
+   <span class="mini">${costHTML(COST.city)}</span><span><b>City</b> (2 wheat + 3 ore), 2 VPs: replaces one of your settlements (it returns to your supply). You have 4.</span>
+   <span class="mini">${costHTML(COST.dev)}</span><span><b>Development card</b> (1 wool + 1 wheat + 1 ore): draw the top card. When the deck runs out, no more can be built.</span></div>
+  <h3 id="r-dev">Development cards</h3><p>Keep them hidden until used. You may play <b>1 per turn</b>, before rolling or during your Action phase, but <b>not on the turn you bought it</b>. They can't be traded, aren't stolen by the robber, and don't count toward your hand on a 7.</p>
+  <p>${Object.keys(DEV_NAME).map(k=>`${DEV_ICON[k]} <b>${DEV_NAME[k]}</b> (${k==='knight'?14:k==='vp'?5:2}): ${DEV_DESC[k]}`).join('<br>')}</p>
+  <h3 id="r-bonus">Longest Route &amp; Largest Army (2 VPs each)</h3><p><b>Longest Route:</b> the first player with <b>5 continuous roads</b> gets the tile. If another player builds a <b>longer</b> continuous route, they take it immediately. Another player's settlement can break your route; if the holder then no longer has the longest route of 5+, the tile goes back to the supply until a single player has the longest route of at least 5.<br>
+  <b>Largest Army:</b> the first player to play <b>3 Knight</b> cards gets the tile. If another player plays more Knights, they take it immediately.</p>
+  <h3 id="r-win">Winning</h3><p>Settlement 1 VP · City 2 VPs · Longest Route 2 VPs · Largest Army 2 VPs · each Victory Point card 1 VP. If you have <b>10 or more VPs at any point during your turn</b>, the game ends and you win. Hidden Victory Point cards are revealed to show the total.</p>
+  <h3 id="r-pad">Controls</h3><p><b>Touch:</b> tap a glowing spot to select it, then tap again (or ✓) to place. Tap a greyed-out build button to see what you're missing.<br>
   <b>Controller:</b> D-pad/stick moves · A select · B back · X roll/end turn · Y coach hint · L/R switch panels · Start menu · Select rules.<br>
   <b>Keyboard:</b> arrows, Enter, Esc, Space (roll/end), H (hint), Q/E, M (menu), Tab (rules).</p>
+  <p class="aid-p" style="opacity:.7">Rules follow the 6th-edition rulebook (2025).</p>
   <div class="row"><button class="btn primary" data-back onclick="closeModal()">Got it</button></div></div>`;
 }
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const el=document.getElementById('r-'+j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -1680,7 +1773,7 @@ function showEnd(){
   if(!G||G.phase!=='over'||$('modal').classList.contains('on'))return;
   const order=G.players.map((P,i)=>i).sort((a,b)=>vpOf(G,b,true)-vpOf(G,a,true));
   const brk=i=>{let s=0,c=0;G.bld.forEach(b=>{if(b&&b.p===i){b.t===1?s++:c++;}});const vp=G.players[i].dev.filter(d=>d.c==='vp').length;
-    return [s&&`${s} settlement${s>1?'s':''}`,c&&`${c} cit${c>1?'ies':'y'}`,G.longest===i&&'Longest Road',G.largest===i&&'Largest Army',vp&&`${vp} point card${vp>1?'s':''}`].filter(Boolean).join(' · ');};
+    return [s&&`${s} settlement${s>1?'s':''}`,c&&`${c} cit${c>1?'ies':'y'}`,G.longest===i&&'Longest Route',G.largest===i&&'Largest Army',vp&&`${vp} point card${vp>1?'s':''}`].filter(Boolean).join(' · ');};
   const mom=G.moments.slice(-5).map(m=>`<li>Turn ${m.turn}: ${esc(G.players[m.p].name)} ${esc(m.text)}</li>`).join('');
   const hot=G.rollHist.map((n,i)=>[i,n]).filter(x=>x[0]>=2).sort((a,b)=>b[1]-a[1])[0];
   const tips=humans().map(h=>`<li><b>${esc(G.players[h].name)}:</b> ${esc(tipsFor(h).join(' '))}</li>`).join('');
@@ -1862,8 +1955,9 @@ function drawSetup(){
      ${s.type==='human'&&c.mode==='pass'?`<button class="chip" data-spad="${i}">🎮 ${s.pad!=null?'Controller '+(s.pad+1):'Any controller'}</button>`:''}
      ${s.type==='bot'?`<div class="chips">${['easy','medium','hard'].map(d=>`<button class="chip ${s.diff===d?'on':''}" data-sdiff="${i}" data-d="${d}">${d[0].toUpperCase()+d.slice(1)}</button>`).join('')}</div>`:
        `<div class="chips">${['off','hints','coach'].map(l=>`<button class="chip ${s.coach===l?'on':''}" data-scoach="${i}" data-l="${l}">${l==='off'?'No coach':l==='hints'?'Hints':'Coach'}</button>`).join('')}</div>`}</div>`).join('')}
-   <div class="opt"><span>Board</span><div class="chips"><button class="chip ${c.layout==='beginner'?'on':''}" data-lay="beginner">Beginner layout</button><button class="chip ${c.layout==='random'?'on':''}" data-lay="random">Random island</button></div></div>
-   <div class="opt"><span>First player</span><div class="chips"><button class="chip ${c.randomStart?'on':''}" data-rs="1">Random</button><button class="chip ${!c.randomStart?'on':''}" data-rs="0">Seat order</button></div></div>
+   <div class="opt"><span>Board</span><div class="chips"><button class="chip ${c.layout==='beginner'?'on':''}" data-lay="beginner">Fixed setup (first game)</button><button class="chip ${c.layout==='random'?'on':''}" data-lay="random">Variable setup</button></div></div>
+   <p class="setnote">${c.layout==='beginner'?'Fixed setup: the rulebook\'s starting board with everyone\'s first 2 settlements and roads already placed. Recommended for a first game.':'Variable setup: random lands, shuffled harbor pieces, and number discs laid A to R counterclockwise from a random corner. Players place their own starting pieces.'}${c.layout==='beginner'&&c.n===3?' White isn\'t used with 3 players.':''}</p>
+   <div class="opt"><span>First player</span><div class="chips"><button class="chip ${c.randomStart?'on':''}" data-rs="1">🎲 Dice roll-off</button><button class="chip ${!c.randomStart?'on':''}" data-rs="0">Seat order</button></div></div>
    <div class="opt"><span>Computer speed</span><div class="chips"><button class="chip ${SET.speed==='normal'?'on':''}" data-spd="normal">Normal</button><button class="chip ${SET.speed==='fast'?'on':''}" data-spd="fast">Fast</button></div></div>
    <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn dark" id="sBack" data-back>← Back</button><a class="btn dark" href="../" id="sHome">🏠 Game Table</a><button class="btn primary" id="sGo">Start game ➜</button></div>`;
   Nav.refresh();
@@ -1884,20 +1978,67 @@ $('setupPanel').addEventListener('click',e=>{const t=e.target.closest('button');
   drawSetup();if(refocus){const el=$('setupPanel').querySelector(refocus);if(el)Nav.focus(el);}});
 $('setupPanel').addEventListener('input',e=>{const i=e.target.dataset.sname;if(i==null)return;CFG.seats[+i].name=e.target.value.slice(0,14)||('Player '+(+i+1));if(+i===0){PROFILE.name=CFG.seats[0].name;store.set('isles-profile',PROFILE);}});
 
+function rollOff(n){const rounds=[];let alive=[...Array(n).keys()];
+  while(true){const r={};alive.forEach(i=>{r[i]=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];});rounds.push(r);
+    const best=Math.max(...alive.map(i=>r[i][0]+r[i][1]));alive=alive.filter(i=>r[i][0]+r[i][1]===best);if(alive.length===1)return {rounds,winner:alive[0]};}}
 function startGame(){
   ART.init();
   let seats=CFG.seats.slice(0,CFG.n).map(s=>({name:s.name,av:s.av,color:s.color,isBot:s.type==='bot',diff:s.diff,persona:s.persona||null,coach:s.type==='human'?(s.coach||'coach'):'off',pad:s.type==='human'&&CFG.mode==='pass'?(s.pad??null):null}));
-  if(CFG.randomStart){const k=Math.floor(Math.random()*seats.length);seats=seats.slice(k).concat(seats.slice(0,k));}
-  G=newGame({players:seats,layout:CFG.layout});
-  Object.assign(UI,{viewer:-1,mode:null,undo:[],botOffers:{},humanOffers:{},seen:{},fb:null,hint:false,curtain:false});
-  const hs=humans();if(hs.length===1)UI.viewer=hs[0];
-  showScreen('game');buildBoard();$('dice').innerHTML='';$('sfxBtn').textContent=SET.sfx?'🔊':'🔇';
-  log(G,`New game: ${G.players.map(p=>p.name).join(', ')}. First to place: ${G.players[0].name}.`);
-  keepAwake();refresh();setTimeout(()=>{turnBanner(G.setup.order[0]);step();},400);
+  if(CFG.layout==='beginner'&&seats.length===3){const w=seats.findIndex(x=>COLORS[x.color].n==='White');if(w>=0){const free=[0,1,3].find(c=>!seats.some(x=>x.color===c));seats[w].color=free;toast('White isn\'t used in a 3-player game, so '+esc(seats[w].name)+' plays '+COLORS[free].n,'🎨');}}
+  seats.forEach(x=>x.colorName=COLORS[x.color].n);
+  const begin=seatsInOrder=>{
+    G=newGame({players:seatsInOrder,layout:CFG.layout});
+    Object.assign(UI,{viewer:-1,mode:null,undo:[],botOffers:{},humanOffers:{},seen:{},fb:null,hint:false,curtain:false,last:{},sel:null,robPrev:null});
+    const hs=humans();if(hs.length===1)UI.viewer=hs[0];
+    showScreen('game');buildBoard();$('dice').innerHTML='';$('sfxBtn').textContent=SET.sfx?'🔊':'🔇';renderLegend();
+    log(G,`New game: ${G.players.map(p=>p.name).join(', ')}. First player: ${G.players[0].name}.`);
+    if(G.fixedStart)log(G,'Fixed setup: starting settlements and roads are placed; each player collected resources from their second settlement.');
+    keepAwake();refresh();
+    setTimeout(()=>{turnBanner(G.fixedStart?G.cur:G.setup.order[0]);if(G.fixedStart){G.players.forEach((P,p)=>{const st=G.bld.map((b,v)=>b&&b.p===p?v:-1).filter(v=>v>=0);RES.forEach(r=>{for(let k=0;k<P.hand[r];k++)flyTo(ICON[r],'',[innerWidth/2,innerHeight/2],plAnchor(p),p*200+k*90);});});SFX.play('card');}step();},400);
+  };
+  if(!CFG.randomStart){begin(seats);return;}
+  const ro=rollOff(seats.length);const k=ro.winner;
+  const ordered=seats.slice(k).concat(seats.slice(0,k));
+  const row=(i,r)=>`<div class="ro-row ${i===k&&r===ro.rounds.length-1?'win':''}">${avHTML(Object.assign({id:''},seats[i]),'sm')}<span class="who">${esc(seats[i].name)}</span>${ro.rounds[r][i]?`<span class="ro-d">${dieHTML(ro.rounds[r][i][0])}${dieHTML(ro.rounds[r][i][1],true)}</span><b>${ro.rounds[r][i][0]+ro.rounds[r][i][1]}</b>`:'<span class="ro-out">—</span>'}</div>`;
+  openModal(`<h2>🎲 Who goes first?</h2><p>Everyone rolls; the highest roll goes first${ro.rounds.length>1?' (ties roll again)':''}.</p>
+    ${ro.rounds.map((rd,r)=>`${r?`<p class="ro-tie">Tie! Roll again:</p>`:''}<div class="ro">${Object.keys(rd).map(i=>row(+i,r)).join('')}</div>`).join('')}
+    <p class="ro-res"><b>${esc(seats[k].name)}</b> goes first, then play continues in seat order.</p>
+    <div class="row"><button class="btn primary" id="roGo">Let's play ➜</button></div>`);
+  SFX.init();SFX.play('dice');
+  $('roGo').onclick=()=>{closeModal();begin(ordered);};
 }
 function quitGame(){clearTimeout(UI.botT);G=null;UI.viewer=-1;$('curtain').classList.remove('on');UI.curtain=false;}
 window.addEventListener('resize',()=>{if(G)renderSpots();});
 window.addEventListener('orientationchange',()=>setTimeout(()=>{if(G){renderSpots();Nav.refresh();}},300));
+
+/* ---------- legends & player aid ---------- */
+const TERRAIN_ORDER=['forest','hills','pasture','fields','mountains','desert'];
+function tileSwatch(t){return `<span class="sw" style="background-image:url(${ART.tiles[t]})"></span>`;}
+function renderLegend(){
+  $('legend').innerHTML=TERRAIN_ORDER.map(t=>`<span class="lgc" title="${TERRAIN_NAME[t]} produces ${TERRAIN_RES[t]?RES_NAME[TERRAIN_RES[t]]:'nothing'}">${tileSwatch(t)}<span class="lg-a">→</span>${TERRAIN_RES[t]?`<span class="mini">${ICON[TERRAIN_RES[t]]}</span><b>${RES_NAME[TERRAIN_RES[t]]}</b>`:'<b class="dim">none</b>'}</span>`).join('')+`<button class="lgbtn" id="lgAid">📋 Costs &amp; legend</button>`;
+}
+$('legend').addEventListener('click',e=>{if(e.target.closest('#lgAid'))openAid();});
+function costRow(k,label,vp,note){return `<div class="aid-c"><div class="aid-n"><b>${label}</b><span class="vp">${vp}</span></div><div class="aid-i">${RES.filter(r=>COST[k][r]).map(r=>Array(COST[k][r]).fill(`<span class="aid-card" style="--c:${RES_COLOR[r]}">${ICON[r]}</span>`).join('')).join('')}</div><div class="aid-x">${RES.filter(r=>COST[k][r]).map(r=>`${COST[k][r]} ${RES_NAME[r]}`).join(' + ')}${note?` · ${note}`:''}</div></div>`;}
+function aidHTML(){
+  return `<div class="aid"><h2>📋 Player aid</h2>
+  <h3>Building costs</h3>
+  ${costRow('road','Road','0 VP','connects your buildings; 15 each')}
+  ${costRow('settlement','Settlement','1 VP','needs your road & the distance rule; 5 each')}
+  ${costRow('city','City','2 VP','replaces your settlement; pays double; 4 each')}
+  ${costRow('dev','Development card','? VP','draw the top card')}
+  <div class="aid-b"><span>🛤️ <b>Longest Route</b>: 5+ continuous roads = 2 VP</span><span>🛡️ <b>Largest Army</b>: 3+ knights played = 2 VP</span></div>
+  <h3>What each land produces</h3>
+  <div class="aid-t">${TERRAIN_ORDER.map(t=>`<div>${tileSwatch(t)}<span>${TERRAIN_NAME[t]==='Forest'?'Forests':TERRAIN_NAME[t]}</span><span class="lg-a">→</span>${TERRAIN_RES[t]?`<span class="mini">${ICON[TERRAIN_RES[t]]}</span><b>${RES_NAME[TERRAIN_RES[t]]}</b>`:'<b class="dim">nothing</b>'}</div>`).join('')}</div>
+  <h3>Number discs</h3><div class="aid-nums">${[2,3,4,5,6,8,9,10,11,12].map(n=>`<span class="nd2 ${n===6||n===8?'red':''}">${n}<i>${'•'.repeat(PIPS[n])}</i></span>`).join('')}</div>
+  <p class="aid-p">Dots show how often a number is rolled (out of 36). A settlement collects 1 card and a city 2 cards whenever a land next to it rolls, unless the robber is on that land.</p>
+  <h3>Harbors &amp; trading</h3>
+  <p class="aid-p"><span class="pt">4:1</span> bank, any time on your turn · <span class="pt">3:1</span> with a building on a 3:1 harbor · <span class="pt">2:1</span> with a building on a harbor showing that resource. Players may only trade with whoever's turn it is.</p>
+  <h3>Turn overview</h3>
+  <p class="aid-p"><b>Production phase:</b> play a development card (optional) → roll dice → collect resources, or resolve a 7 (anyone over 7 cards discards half, then move the robber and steal 1).<br><b>Action phase</b>, in any order: trade · build roads, settlements, cities, development cards · play a development card (if you didn't before rolling).</p>
+  <h3>Development cards</h3><p class="aid-p">Only 1 per turn, never on the turn you bought it, before rolling or during your Action phase. Exception: Victory Point cards count right away and can win the game the turn you buy them.</p>
+  <div class="row"><button class="btn primary" data-back onclick="closeModal()">Close</button><button class="btn" onclick="openModal(rulesHTML())">📖 Full rules</button></div></div>`;
+}
+function openAid(){openModal(aidHTML());}
 
 /* ---------- iPad / iOS Safari ---------- */
 document.addEventListener('pointerdown',e=>{UI.ptr=e.pointerType||'mouse';},true);
