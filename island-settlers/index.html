@@ -436,6 +436,56 @@ svg{-webkit-touch-callout:none}
   html:not(.tv) #side .plist .pl .badge{font-size:.6rem}
 }
 
+/* trade sheet */
+.sheet.trade{max-width:560px}
+.thand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(0,0,0,.06);border-radius:12px;padding:10px 8px 8px}
+.thand .cards{display:flex;gap:8px}
+.tlabel{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin:8px 0 4px}
+.tlabel small{text-transform:none;letter-spacing:0;font-weight:600;opacity:.8}
+.trow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tstep{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px}
+.tstep.on{background:rgba(242,193,78,.35)}
+.tstep .card{width:46px;height:62px}.tstep .card svg{width:32px;height:32px}
+.tctl{display:flex;align-items:center;gap:4px}
+.tctl button{width:36px;height:36px;border-radius:10px;background:#3b2716;color:#fff;font-weight:800;font-size:1.1rem}
+.tctl button:disabled{opacity:.25}
+.tval{min-width:1.2em;text-align:center;font-size:1.15rem}
+.tcap{font-size:.72rem;font-weight:700;opacity:.7}
+.tsum{text-align:center;margin:8px 0 2px;font-size:.95rem}
+.tsugg{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(40,90,170,.12);font-size:.9rem}
+.tsugg span{flex:1}
+.resp .yes{font-weight:700}.resp .no{opacity:.7}
+.bcell{display:flex;flex-direction:column;align-items:center}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.toc .chip{background:rgba(0,0,0,.08);color:var(--ink);border-color:rgba(0,0,0,.12)}
+.rules h3{scroll-margin-top:10px}
+#helpBtn{min-height:44px;white-space:nowrap}
+@media (pointer:coarse){.tctl button{width:44px;height:44px}}
+@media (min-width:900px) and (min-height:600px){
+  html:not(.tv) .sheet.trade{max-width:960px;display:grid;grid-template-columns:1.25fr 1fr;column-gap:24px;align-items:start}
+  html:not(.tv) .sheet.trade>h2,html:not(.tv) .sheet.trade>.thand,html:not(.tv) .sheet.trade>.tsugg,html:not(.tv) .sheet.trade>.tdone{grid-column:1/-1}
+}
+@media (max-width:480px){#helpBtn{padding:.3em .5em}}
+html.tv .tstep .card{width:2.4rem;height:3.2rem}
+html.tv .tctl button{width:2rem;height:2rem;font-size:1.1rem;border-radius:.4rem}
+html.tv .tval{font-size:1.1rem}
+html.tv .tlabel,html.tv .tcap,html.tv .tsum,html.tv .tsugg{font-size:.85rem}
+html.tv .sheet.trade>.thand,html.tv .sheet.trade>.tsugg{grid-column:1/-1}
+
+.brow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;justify-items:center;margin:4px 0 8px}
+.brow .card{width:min(52px,100%);height:auto;aspect-ratio:52/72}
+.brow .card svg{width:70%;height:auto}
+@media (max-width:480px){
+  .trow{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .tstep .card{width:44px;height:58px}
+  .tctl{gap:2px}.tctl button{width:36px;height:42px}
+  .trow{gap:2px}.sheet{padding:14px}
+  .thand .cards{gap:5px}.thand .card{width:42px;height:58px}.thand .card svg{width:28px;height:28px}
+  .tsugg{flex-wrap:wrap}
+}
+html.tv .brow .card{width:2.4rem}
+html.tv .tlabel small{font-size:.85rem}
+
 </style>
 </head>
 <body>
@@ -452,7 +502,7 @@ svg{-webkit-touch-callout:none}
       <button class="btn soon" id="mTV"><span>📺 Host on TV (Party)</span><small>next update</small></button>
       <button class="btn soon" id="mJoin"><span>🔑 Join game</span><small>next update</small></button>
     </div>
-    <div class="row" style="justify-content:center;gap:10px;margin-top:14px;display:flex;flex-wrap:wrap"><a class="btn dark" href="../" id="homeBtn">🏠 Game Table</a><button class="btn dark" id="padSetupBtn">🎮 Controller setup</button><button class="btn dark tvBtn" id="tvBtn2">📺 Big-screen text</button></div>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:14px;display:flex;flex-wrap:wrap"><a class="btn dark" href="../" id="homeBtn">🏠 Game Table</a><button class="btn dark" id="rulesStart">📖 How to play</button><button class="btn dark" id="padSetupBtn">🎮 Controller setup</button><button class="btn dark tvBtn" id="tvBtn2">📺 Big-screen text</button></div>
   </div>
 </section>
 
@@ -464,7 +514,7 @@ svg{-webkit-touch-callout:none}
     <span class="title">Island Settlers</span>
     <div id="banner"></div>
     <button class="iconbtn tvBtn" id="tvBtn" aria-label="Big-screen text" title="Big-screen text for TVs">📺</button><button class="iconbtn" id="sfxBtn" aria-label="Sound">🔊</button>
-    <button class="iconbtn" id="helpBtn" aria-label="How to play">?</button>
+    <button class="btn dark small" id="helpBtn" aria-label="How to play">📖 Rules</button>
   </header>
   <div id="players"></div>
   <div id="boardWrap"><svg id="board" viewBox="-580 -520 1160 1040" preserveAspectRatio="xMidYMid meet"></svg><div id="dice"></div></div>
@@ -1481,8 +1531,8 @@ function confetti(){const c=$('confetti');const x=c.getContext('2d');c.width=inn
     if(t-t0<4500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})(t0);}
 
 /* ---------- modals ---------- */
-function openModal(html){$('sheet').innerHTML=html;$('modal').classList.add('on');Nav.refresh();setTimeout(()=>Nav.focusFirst($('sheet')),30);}
-function closeModal(){$('modal').classList.remove('on');$('sheet').innerHTML='';$('sheet').classList.remove('trade');Nav.refresh();}
+function openModal(html){$('sheet').innerHTML=html;$('sheet').scrollTop=0;$('modal').classList.add('on');Nav.refresh();setTimeout(()=>Nav.focusFirst($('sheet')),30);}
+function closeModal(){$('modal').classList.remove('on');$('sheet').innerHTML='';$('sheet').scrollTop=0;$('sheet').classList.remove('trade');Nav.refresh();}
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')&&!UI.modalBlocks&&!UI.modalForced)closeModal();});
 function stepperHTML(id,r,val,max){return `<div class="stepper">${cardHTML(r,null)}<div class="val">${val}</div><div class="ctrl"><button data-st="${id}" data-r="${r}" data-d="-1" ${val<=0?'disabled':''}>−</button><button data-st="${id}" data-r="${r}" data-d="1" ${val>=max?'disabled':''}>+</button></div></div>`;}
 function openDiscard(p){
@@ -1521,51 +1571,81 @@ function playDevUI(c,isNew){
 function openTrade(){
   const p=UI.viewer;if(!myTurn()||!G.rolled||G.pending)return;
   UI.td={bg:null,bget:null,give:emptyHand(),get:emptyHand(),resp:null};
-  openModal('');drawTrade();
+  openModal('');drawTrade();$('sheet').scrollTop=0;
   $('sheet').onclick=e=>{const td=UI.td,P=G.players[p];const t=e.target.closest('button');if(!t)return;let focusSel=null;
     if(t.dataset.bg){td.bg=td.bg===t.dataset.bg?null:t.dataset.bg;focusSel=`[data-bg="${t.dataset.bg}"]`;}
     else if(t.dataset.bget){td.bget=td.bget===t.dataset.bget?null:t.dataset.bget;focusSel=`[data-bget="${t.dataset.bget}"]`;}
     else if(t.id==='bankGo'){doAct(p,{t:'bank',give:td.bg,get:td.bget});td.bg=null;td.bget=null;focusSel='#bankGo';if(!G.rolled||G.cur!==p){closeModal();return;}}
     else if(t.dataset.st){const side=t.dataset.st==='g'?td.give:td.get;side[t.dataset.r]+=+t.dataset.d;if(t.dataset.st==='g'&&side[t.dataset.r]>0)td.get[t.dataset.r]=0;if(t.dataset.st==='w'&&side[t.dataset.r]>0)td.give[t.dataset.r]=0;td.resp=null;focusSel=`[data-st="${t.dataset.st}"][data-r="${t.dataset.r}"][data-d="${t.dataset.d}"]`;}
-    else if(t.id==='askGo'){td.resp=G.players.filter(q=>q.id!==p).map(q=>({id:q.id,bot:q.isBot,ok:q.isBot?AI.evalTrade(G,q.id,td.give,td.get,p):hasRes(q.hand,td.get),can:hasRes(q.hand,td.get)}));UI.humanOffers=UI.humanOffers||{};UI.humanOffers[G.turnNo]=(UI.humanOffers[G.turnNo]||0)+1;focusSel='[data-tw]';}
+    else if(t.id==='askGo'){td.resp=G.players.filter(q=>q.id!==p).map(q=>({id:q.id,bot:q.isBot,can:hasRes(q.hand,td.get),ok:q.isBot&&hasRes(q.hand,td.get)&&AI.evalTrade(G,q.id,td.give,td.get,p)}));UI.humanOffers=UI.humanOffers||{};UI.humanOffers[G.turnNo]=(UI.humanOffers[G.turnNo]||0)+1;focusSel='[data-tw]';}
     else if(t.dataset.tw){const to=+t.dataset.tw;closeModal();doAct(p,{t:'trade',to,give:td.give,get:td.get});return;}
     else if(t.id==='trClose'){closeModal();return;}
     drawTrade();if(focusSel){const el=$('sheet').querySelector(focusSel);if(el&&!el.disabled)Nav.focus(el);else Nav.focusFirst($('sheet'));}};
 }
+function tradeStep(side,r,val,max,have){
+  return `<div class="tstep ${val?'on':''}"><div class="card" style="--c:${RES_COLOR[r]}">${ICON[r]}${have!=null?`<span class="ct">${have}</span>`:''}</div>
+   <div class="tctl"><button data-st="${side}" data-r="${r}" data-d="-1" ${val<=0?'disabled':''} aria-label="less ${RES_NAME[r]}">−</button><b class="tval">${val}</b><button data-st="${side}" data-r="${r}" data-d="1" ${val>=max?'disabled':''} aria-label="more ${RES_NAME[r]}">+</button></div>
+   <div class="tcap">${RES_NAME[r]}</div></div>`;}
 function drawTrade(){
   const p=UI.viewer,P=G.players[p],td=UI.td;
   const rt=r=>ratio(G,p,r);
   const okBank=td.bg&&td.bget&&td.bg!==td.bget&&P.hand[td.bg]>=rt(td.bg)&&G.bank[td.bget]>0;
   const gn=handCount(td.give),wn=handCount(td.get);
+  const adv=UI.advice&&UI.advice.a;const sugg=G.players[p].coach!=='off'&&adv&&(adv.t==='offer'||adv.t==='bank')?adv:null;
   let resp='';
-  if(td.resp)resp=td.resp.map(r=>{const Q=G.players[r.id];return `<div class="resp">${avHTML(r.id,'sm')}<span class="who">${esc(Q.name)}</span>${r.bot?(r.ok?`<span>✅ Accepts</span><button class="btn small primary" data-tw="${r.id}">Trade</button>`:'<span>❌ No thanks</span>'):(r.can?`<button class="btn small primary" data-tw="${r.id}">${esc(Q.name)} accepts</button>`:'<span>Can\'t afford it</span>')}</div>`;}).join('');
+  if(td.resp)resp=`<div class="resps">${td.resp.map(r=>{const Q=G.players[r.id];return `<div class="resp">${avHTML(r.id,'sm')}<span class="who">${esc(Q.name)}</span>${
+    !r.can?'<span class="no">Doesn\'t have that</span>':r.bot?(r.ok?`<span class="yes">✅ Accepts</span><button class="btn small primary" data-tw="${r.id}">Trade</button>`:'<span class="no">❌ No thanks</span>'):`<button class="btn small primary" data-tw="${r.id}">${esc(Q.name)} accepts</button>`}</div>`;}).join('')}</div>`;
+  const summary=gn&&wn?`You offer <b>${esc(fmtCards(td.give))}</b> for <b>${esc(fmtCards(td.get))}</b>`:gn?'Now pick what you want':wn?'Now pick what you give':'Use + to choose cards on each side';
   $('sheet').classList.add('trade');
   $('sheet').innerHTML=`<h2>⇄ Trade</h2>
-   <div class="row">${RES.map(r=>cardHTML(r,P.hand[r])).join('')}</div>
-   <div class="sect tBank"><h3>⚓ Bank &amp; harbors: give</h3><div class="row pick">${RES.map(r=>`<div><button class="card ${td.bg===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bg="${r}" ${P.hand[r]>=rt(r)?'':'disabled'}>${ICON[r]}</button><div class="ratio">${rt(r)}:1</div></div>`).join('')}</div>
-   <h3>…to receive 1</h3><div class="row pick">${RES.map(r=>`<button class="card ${td.bget===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bget="${r}" ${G.bank[r]>0&&r!==td.bg?'':'disabled'}>${ICON[r]}</button>`).join('')}</div>
-   <div class="row"><button class="btn primary" id="bankGo" ${okBank?'':'disabled'}>${okBank?`Trade ${rt(td.bg)} ${RES_NAME[td.bg]} → 1 ${RES_NAME[td.bget]}`:'Pick what to give and get'}</button></div></div>
-   <div class="sect tPlay"><h3>🤝 Players: you give</h3><div class="row">${RES.map(r=>stepperHTML('g',r,td.give[r],P.hand[r])).join('')}</div>
-   <h3>…you want</h3><div class="row">${RES.map(r=>stepperHTML('w',r,td.get[r],5)).join('')}</div>
-   <div class="row"><button class="btn primary" id="askGo" ${gn&&wn?'':'disabled'}>Ask players</button></div>${resp}</div>
-   <div class="row"><button class="btn dark" id="trClose" data-back>Done</button></div>`;
+   <div class="thand"><span class="tlabel">Your hand</span><div class="cards">${RES.map(r=>cardHTML(r,P.hand[r])).join('')}</div></div>
+   ${sugg?`<div class="tsugg">🧭 <span>Coach: ${sugg.t==='offer'?`offer ${esc(fmtCards(sugg.give))} for ${esc(fmtCards(sugg.get))}`:`trade ${rt(sugg.give)} ${RES_NAME[sugg.give]} → 1 ${RES_NAME[sugg.get]} with the bank`}</span><button class="btn small" id="tFill">Fill it in</button></div>`:''}
+   <div class="sect tPlay"><h3>🤝 Trade with players</h3>
+    <div class="tlabel">You give <small>(badge = how many you have)</small></div><div class="trow">${RES.map(r=>tradeStep('g',r,td.give[r],P.hand[r],P.hand[r])).join('')}</div>
+    <div class="tlabel">You want</div><div class="trow">${RES.map(r=>tradeStep('w',r,td.get[r],9,null)).join('')}</div>
+    <div class="tsum">${summary}</div>
+    <div class="row"><button class="btn primary" id="askGo" ${gn&&wn?'':'disabled'}>Ask players</button></div>${resp}</div>
+   <div class="sect tBank"><h3>⚓ Trade with the bank</h3>
+    <div class="tlabel">Give (rate shown under each)</div><div class="brow pick">${RES.map(r=>`<div class="bcell"><button class="card ${td.bg===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bg="${r}" ${P.hand[r]>=rt(r)?'':'disabled'}>${ICON[r]}<span class="ct">${P.hand[r]}</span></button><div class="ratio">${rt(r)}:1</div></div>`).join('')}</div>
+    <div class="tlabel">Get 1</div><div class="brow pick">${RES.map(r=>`<button class="card ${td.bget===r?'sel':''}" style="--c:${RES_COLOR[r]}" data-bget="${r}" ${G.bank[r]>0&&r!==td.bg?'':'disabled'}>${ICON[r]}</button>`).join('')}</div>
+    <div class="row"><button class="btn primary" id="bankGo" ${okBank?'':'disabled'}>${okBank?`Trade ${rt(td.bg)} ${RES_NAME[td.bg]} → 1 ${RES_NAME[td.bget]}`:RES.some(r=>P.hand[r]>=rt(r))?'Pick a card to give and one to get':'Not enough of one kind yet'}</button></div></div>
+   <div class="row tdone"><button class="btn dark" id="trClose" data-back>Done</button></div>`;
+  const f=$('tFill');if(f)f.onclick=e=>{e.stopPropagation();if(sugg.t==='offer'){td.give=Object.assign(emptyHand(),sugg.give);td.get=Object.assign(emptyHand(),sugg.get);td.resp=null;}else{td.bg=sugg.give;td.bget=sugg.get;}drawTrade();};
   Nav.refresh();
 }
 function rulesHTML(){
-  return `<div class="rules"><h2>How to play</h2>
-  <p>Collect resources, build settlements, cities and roads, and be the first to <b>10 victory points</b> on your own turn.</p>
-  <div class="costcard"><span class="mini">${costHTML(COST.road)}</span><span><b>Road</b>: connects your buildings, counts toward Longest Road</span>
-   <span class="mini">${costHTML(COST.settlement)}</span><span><b>Settlement</b>: 1 point, collects from up to 3 hexes</span>
-   <span class="mini">${costHTML(COST.city)}</span><span><b>City</b>: upgrade a settlement: 2 points, collects double</span>
-   <span class="mini">${costHTML(COST.dev)}</span><span><b>Development card</b>: knight, point, or a special power</span></div>
-  <h3>Setup</h3><p>Each player places a settlement and a road, then again in reverse order. Your second settlement pays its starting resources. Settlements must be at least two corners apart.</p>
-  <h3>Your turn</h3><p>1. <b>Roll</b>: every hex with that number pays each settlement (1) and city (2) on its corners. The robber's hex pays nothing.<br>2. <b>Trade</b> with other players, or with the bank at 4:1 (3:1 or 2:1 on a harbor).<br>3. <b>Build</b> and buy cards in any order, then end your turn.</p>
-  <h3>Rolling a 7</h3><p>Nobody collects. Anyone with more than 7 cards discards half (rounded down). The roller moves the robber to a new hex and steals 1 random card from a player there.</p>
-  <h3>Development cards</h3><p>${Object.keys(DEV_NAME).map(k=>`${DEV_ICON[k]} <b>${DEV_NAME[k]}</b> (${k==='knight'?14:k==='vp'?5:2}): ${DEV_DESC[k]}`).join('<br>')}<br>Play at most one per turn, never on the turn you bought it (you may play it before rolling).</p>
-  <h3>Bonus cards (2 points each)</h3><p><b>Longest Road</b>: first to a continuous road of 5+; another player must build a longer one to take it. <b>Largest Army</b>: first to play 3 knights; taken by playing more.</p>
-  <h3>Controller &amp; keyboard</h3><p>D-pad (or left stick) moves the highlight · <b>A</b> select · <b>B</b> back · <b>X</b> roll / end turn · <b>Y</b> coach hint · <b>L / R</b> jump between board, hand, buttons and coach · <b>Start</b> menu · <b>Select</b> rules. Keyboard: arrows, Enter, Esc, Space, H, Q / E, M, Tab. Xbox controllers work right away; other controllers (like an iBuffalo SNES pad) ask you to press each button once, then remember it. In pass-and-play each player can claim their own controller on the setup screen.</p>
+  const toc=[['goal','Goal'],['setup','Setup'],['turn','Your turn'],['build','Building'],['trade','Trading'],['seven','Rolling 7 & the robber'],['dev','Development cards'],['bonus','Longest Road & Largest Army'],['win','Winning'],['pad','Controls']];
+  return `<div class="rules"><h2>📖 How to play</h2>
+  <div class="toc">${toc.map(([id,t])=>`<button class="chip" data-jump="${id}">${t}</button>`).join('')}</div>
+  <h3 id="r-goal">Goal</h3><p>Settle the island. Collect resources, trade, and build roads, settlements and cities. The first player to reach <b>10 victory points on their own turn</b> wins.</p>
+  <div class="costcard"><span class="mini">${costHTML(COST.road)}</span><span><b>Road</b> (brick + lumber): links your buildings; counts toward Longest Road. 15 per player.</span>
+   <span class="mini">${costHTML(COST.settlement)}</span><span><b>Settlement</b> (brick + lumber + wool + grain): <b>1 point</b>. Collects from the hexes it touches. 5 per player.</span>
+   <span class="mini">${costHTML(COST.city)}</span><span><b>City</b> (3 ore + 2 grain): upgrades one of your settlements. <b>2 points</b>, collects double. 4 per player.</span>
+   <span class="mini">${costHTML(COST.dev)}</span><span><b>Development card</b> (ore + wool + grain): a knight, a point, or a one-time power.</span></div>
+  <p><b>What each land gives:</b> Hills → brick · Forest → lumber · Pasture → wool · Fields → grain · Mountains → ore · Desert → nothing.</p>
+  <h3 id="r-setup">Setup</h3><p>In turn order, each player places 1 settlement and 1 road touching it. Then, in <b>reverse</b> order, each places a second settlement and road. Your second settlement immediately pays 1 resource from each land it touches.</p>
+  <p><b>Distance rule</b> (always): a settlement can't be on a corner next to any other settlement or city. There must be at least one empty corner between them.</p>
+  <p>The number on each land is how often it pays: <b>6 and 8</b> (red) roll most often, 2 and 12 least. The dots under the number show the odds.</p>
+  <h3 id="r-turn">Your turn</h3><p><b>1. Roll the dice.</b> Every land showing that number pays every settlement (1 card) and city (2 cards) on its corners, for all players. The land with the robber pays nothing.<br>
+  <b>2. Trade and build</b>, in any order and as much as you can afford.<br><b>3. End your turn.</b></p>
+  <p>If the bank runs out of a resource and can't pay everyone, nobody gets it that roll (unless only one player is owed it; they get what's left).</p>
+  <h3 id="r-build">Building</h3><p><b>Roads</b> go on edges and must connect to your road, settlement or city. You can't build through another player's settlement.<br>
+  <b>Settlements</b> after setup must touch one of your roads and follow the distance rule.<br>
+  <b>Cities</b> replace one of your settlements (the settlement goes back to your supply).</p>
+  <h3 id="r-trade">Trading</h3><p>Only on your turn, after rolling.<br><b>With players:</b> offer any cards for any cards. Others can accept or refuse. You can't give cards away for nothing, or trade the same resource both ways.<br>
+  <b>With the bank:</b> 4 of one resource for 1 of any other. A settlement or city on a <b>harbor</b> improves this: a <b>3:1</b> harbor lets you trade 3 of any one resource; a <b>2:1</b> harbor trades 2 of the resource pictured.</p>
+  <h3 id="r-seven">Rolling a 7 &amp; the robber</h3><p>Nobody collects. Everyone holding <b>more than 7 cards</b> discards half (rounded down). Then the roller <b>must move the robber</b> to a different land and steals 1 random card from one player with a building on it. The robber blocks that land until it moves again.</p>
+  <h3 id="r-dev">Development cards</h3><p>${Object.keys(DEV_NAME).map(k=>`${DEV_ICON[k]} <b>${DEV_NAME[k]}</b> (${k==='knight'?14:k==='vp'?5:2} in the deck): ${DEV_DESC[k]}`).join('<br>')}</p>
+  <p>Play at most <b>one</b> per turn, at any time on your turn (even before rolling), but never on the turn you bought it. Point cards stay hidden and count automatically.</p>
+  <h3 id="r-bonus">Longest Road &amp; Largest Army (2 points each)</h3><p><b>Longest Road:</b> the first player with an unbroken road of <b>5 or more</b> pieces takes it (branches don't add up). Someone else must build a <i>longer</i> one to take it away. Another player's settlement on your road can break it.<br>
+  <b>Largest Army:</b> the first player to play <b>3 knights</b> takes it; someone must play more knights to take it away.</p>
+  <h3 id="r-win">Winning</h3><p>Points: settlement 1, city 2, Longest Road 2, Largest Army 2, each point card 1. Reach <b>10 on your own turn</b> and you win immediately.</p>
+  <h3 id="r-pad">Controls</h3><p><b>Touch:</b> tap a glowing spot to select it, then tap again (or ✓) to place. Use Trade to swap cards, End turn when done.<br>
+  <b>Controller:</b> D-pad/stick moves · A select · B back · X roll/end turn · Y coach hint · L/R switch panels · Start menu · Select rules.<br>
+  <b>Keyboard:</b> arrows, Enter, Esc, Space (roll/end), H (hint), Q/E, M (menu), Tab (rules).</p>
   <div class="row"><button class="btn primary" data-back onclick="closeModal()">Got it</button></div></div>`;
 }
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;const el=document.getElementById('r-'+j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
 function openMenu(){
   const p=UI.viewer;const lv=p>=0?G.players[p].coach:SET.coach;
   openModal(`<h2>Menu</h2>
@@ -1592,7 +1672,7 @@ function openMenu(){
     else if(t.id==='mHome')leaveConfirm();
     else if(t.id==='mRes')closeModal();};
 }
-$('menuBtn').onclick=openMenu;$('helpBtn').onclick=()=>openModal(rulesHTML());
+$('menuBtn').onclick=openMenu;$('helpBtn').onclick=()=>openModal(rulesHTML());$('rulesStart').onclick=()=>openModal(rulesHTML());
 $('sfxBtn').onclick=()=>{SFX.init();SET.sfx=!SET.sfx;saveSet();$('sfxBtn').textContent=SET.sfx?'🔊':'🔇';};
 
 /* ---------- end of game ---------- */
@@ -1627,8 +1707,8 @@ const Nav={cur:null,active:false,src:'touch',
   layer(){if($('curtain').classList.contains('on'))return $('curtain');if(modalOn())return $('sheet');for(const s of ['start','setupScr','game'])if($(s).classList.contains('on'))return $(s);return document.body;},
   items(root){root=root||this.layer();return [...root.querySelectorAll('button:not([disabled]),input,[data-nav],.spot,[data-fk]')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';});},
   focus(el){document.querySelectorAll('.gp').forEach(x=>x.classList.remove('gp'));this.cur=el;if(!el)return;if(this.active)el.classList.add('gp');
-    if(el.tagName==='INPUT'){el.focus();}else if(el.focus&&!(el instanceof SVGElement)){try{el.focus({preventScroll:true});}catch(e){}}
-    if(!(el instanceof SVGElement))el.scrollIntoView?.({block:'nearest',inline:'nearest'});},
+    if(el.tagName==='INPUT'){if(this.active)el.focus();}else if(this.active&&el.focus&&!(el instanceof SVGElement)){try{el.focus({preventScroll:true});}catch(e){}}
+    if(this.active&&!(el instanceof SVGElement))el.scrollIntoView?.({block:'nearest',inline:'nearest'});},
   focusFirst(root){const it=this.items(root);const pr=it.find(e=>e.classList.contains('primary')&&!e.disabled)||it[0];this.focus(pr||null);},
   refresh(){const it=this.items();if(this.cur&&!it.includes(this.cur)){const sel=this.cur.dataset&&this.cur.dataset.act?`[data-act="${this.cur.dataset.act}"]`:null;const same=sel&&this.layer().querySelector(sel);this.focus(same&&it.includes(same)?same:null);}
     if(this.active&&!this.cur)this.focusFirst();else if(this.active&&this.cur)this.cur.classList.add('gp');},
