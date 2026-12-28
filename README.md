@@ -11,6 +11,7 @@ Browser board games. Open `index.html` to pick a game.
 | Sushi Draft | `sushi-draft/` |
 | Flight from Vesuvius | `pompeii/` |
 | Island Settlers | `island-settlers/` |
+| Strike Twelve | `strike-twelve/` |
 
 ## Adding a game
 1. Put the game in its own folder with an `index.html`.
