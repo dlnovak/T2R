@@ -68,6 +68,7 @@ p.sub{color:var(--dim);max-width:46ch;text-align:center}
 .mechip b{font-family:var(--disp);font-weight:400;font-size:20px;display:block}.mechip span.s{color:var(--dim);font-size:13px}
 @media (min-width:860px) and (min-height:520px){.start{flex-direction:row;gap:7vw}.fan{height:210px}.fan .card{width:134px;margin:0 -20px}}
 @media (max-height:520px) and (min-width:560px){.start{flex-direction:row;gap:30px;align-items:center}.menu{gap:9px;width:330px}.menu .btn{min-height:44px;font-size:16px}h1{font-size:44px}.fan{height:112px}.fan .card{width:66px}}
+.fi{width:21px;height:21px;flex:none}@media(max-width:480px){.head h2{font-size:21px}}.tvm .fi{width:2.6vh;height:2.6vh}
 /* avatar */
 .av{--s:44px;position:relative;flex:none;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;font-size:calc(var(--s)*.58);line-height:1;background:radial-gradient(circle at 35% 28%,#fff8,transparent 45%),var(--pc);box-shadow:0 0 0 2.5px #fff3,0 0 13px var(--pc)}
 .av i{position:absolute;font-style:normal;font-size:calc(var(--s)*.3);right:-6%;bottom:-6%;width:calc(var(--s)*.42);height:calc(var(--s)*.42);display:grid;place-items:center;border-radius:50%;background:#1d0c20;color:var(--pc);border:1.5px solid var(--pc)}
@@ -2958,6 +2959,21 @@ const Snd = {
 function toast(m, c) { const t = document.createElement('div'); t.className = 'toast'; if (c) t.style.setProperty('--c', c); t.textContent = m; $('toasts').append(t); while ($('toasts').children.length > 3) $('toasts').firstChild.remove(); setTimeout(() => t.remove(), 2400); }
 const btn = (act, label, cls = '', data = '') => `<button class="btn f ${cls}" data-act="${act}" data-fk="${act}${data.replace(/[^\w-]/g, '')}" ${data}>${label}</button>`;
 const seg = (key, val, opts, act) => opts.map(([v, l]) => `<button class="pill f ${val === v ? 'on' : ''}" data-act="${act}" data-k="${key}" data-v="${v}" data-fk="${act}-${key}-${v}">${l}</button>`).join('');
+const Full = {
+  el: () => document.fullscreenElement || document.webkitFullscreenElement,
+  app: () => navigator.standalone || matchMedia('(display-mode: standalone)').matches,
+  async toggle() {
+    const d = document, r = d.documentElement, ex = d.exitFullscreen || d.webkitExitFullscreen, go = r.requestFullscreen || r.webkitRequestFullscreen;
+    if (this.el()) return ex.call(d);
+    if (!go) return modal(`${shead('Full screen')}<p>This browser doesn't let web pages go full screen by themselves. On an iPhone, do this once:</p><ol><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Open Strike Twelve from its new icon. It fills the whole screen.</li></ol><div class="row">${btn('close', 'Got it')}</div>`, 'full');
+    try { await go.call(r, { navigationUI: 'hide' }); } catch (e) { toast('Click the ⛶ button or press F to go full screen'); }
+  },
+  sync() { document.querySelectorAll('[data-act="full"]').forEach(b => { const on = !!this.el(); b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); b.title = on ? 'Exit full screen (F)' : 'Full screen (F)'; const l = b.querySelector('.fl'); if (l) l.textContent = on ? 'Exit full screen' : 'Full screen'; }); }
+};
+['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => Full.sync()));
+const FI = '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const fullIc = () => Full.app() ? '' : `<button class="ic f" data-act="full" data-fk="full" aria-label="Full screen">${FI}</button>`;
+const fullBtn = () => Full.app() ? '' : btn('full', `${FI} <span class="fl">${Full.el() ? 'Exit full screen' : 'Full screen'}</span>`, 'alt');
 const homeBtn = (cls = 'alt sm') => btn('home', '🏠 Game Table', cls);
 function modal(html, name) { S.modal = name || 'm'; $('sheet').innerHTML = html; $('modal').classList.add('on'); $('sheet').scrollTop = 0; Nav.enter(); }
 function closeModal() { S.modal = null; PAD.setup = null; $('modal').classList.remove('on'); $('sheet').innerHTML = ''; Nav.enter(); if (S.after) { const f = S.after; S.after = null; f(); } }
@@ -2979,7 +2995,7 @@ function startHTML() {
   <div class="menu"><button class="mechip f" data-act="me" data-fk="me">${avHTML(ME)}<span style="flex:1"><b>${esc(ME.name)}</b><span class="s">Tap to change your name, avatar and color</span></span>✏️</button>
   ${sv ? btn('resume', '▶ Continue game', 'hot') : ''}${btn('setup', '👤 Solo vs. computer', '', 'data-m="solo"')}${btn('setup', '🤝 Pass and play', '', 'data-m="pass"')}
   <div class="two">${btn('host', '🌐 Host online', 'alt', 'data-m="online"')}${btn('host', '📺 Host on TV', 'alt', 'data-m="tv"')}</div>${btn('join', '🔑 Join a game', 'alt')}
-  <div class="two">${btn('rules', '📖 How to play', 'alt sm')}${btn('settings', '⚙️ Settings', 'alt sm')}</div>${homeBtn()}</div></div>`;
+  <div class="two">${btn('rules', '📖 How to play', 'alt sm')}${btn('settings', '⚙️ Settings', 'alt sm')}</div>${fullBtn()}${homeBtn()}</div></div>`;
 }
 const status = s => s.kind === 'bot' ? `${{ easy: 'Easy', medium: 'Medium', hard: 'Hard' }[s.diff]} · ${esc(s.blurb || 'computer')}` : s.kind === 'open' ? 'Waiting for someone to join…' : s.away ? 'Reconnecting…' : s.host ? 'Host' : s.remote ? (s.ready ? '✅ Ready' : 'Connected') : 'On this device';
 function seatsHTML(ctl) {
@@ -2995,13 +3011,13 @@ function optsHTML() {
 }
 const addBtns = () => S.seats.length < 6 ? `<div class="row">${S.mode !== 'solo' ? btn('addSeat', S.mode === 'pass' ? '+ Player' : '+ Open seat', 'alt sm') : ''}${btn('addBot', '+ Computer', 'alt sm')}</div>` : '';
 function setupHTML() {
-  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>${S.mode === 'solo' ? 'Solo game' : 'Pass and play'}</h2>${homeBtn()}</div><div class="panel">${seatsHTML(true)}${addBtns()}</div><div class="panel">${optsHTML()}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="row">${btn('begin', 'Deal the cards')}</div></div></div>`;
+  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>${S.mode === 'solo' ? 'Solo game' : 'Pass and play'}</h2>${fullIc()}${homeBtn()}</div><div class="panel">${seatsHTML(true)}${addBtns()}</div><div class="panel">${optsHTML()}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="row">${btn('begin', 'Deal the cards')}</div></div></div>`;
 }
 const link = () => location.href.split(/[?#]/)[0] + '?room=' + S.code;
 function lobbyHTML() {
   if (S.role === 'client') return clientLobbyHTML();
   const tv = S.role === 'tv', here = location.protocol.startsWith('http');
-  return `<div class="scr"><div class="head wide">${btn('back', '←', 'alt sm')}<h2>${tv ? 'TV party' : 'Online game'}</h2>${homeBtn()}</div><div class="wide cols"><div class="panel cen" style="width:100%">
+  return `<div class="scr"><div class="head wide">${btn('back', '←', 'alt sm')}<h2>${tv ? 'TV party' : 'Online game'}</h2>${fullIc()}${homeBtn()}</div><div class="wide cols"><div class="panel cen" style="width:100%">
   ${S.code ? `<span class="note">Join at the Game Table with this code</span><div class="code">${S.code}</div>${here ? `<div class="qr">${qr(link())}</div>${btn('share', '🔗 Share link', 'alt sm')}` : ''}` : `<div class="note">${S.netErr ? '' : 'Opening a room…'}</div>`}${S.netErr ? `<div class="err">${esc(S.netErr)}</div>${btn('retryHost', 'Try again', 'sm')}` : ''}
   <span class="note">${tv ? 'Everyone, you included, plays from a phone. This screen shows the table.' : 'Keep this tab open: this device runs the game.'}</span></div>
   <div class="panel" style="width:100%">${seatsHTML(true)}${addBtns()}${optsHTML()}<div class="row">${btn('begin', 'Deal the cards', '', canBegin() ? '' : 'disabled')}</div>${canBegin() ? '' : '<p class="note">Needs at least 2 players and one person. Fill open seats with computers, or wait for friends.</p>'}</div></div></div>`;
@@ -3010,13 +3026,13 @@ const canBegin = () => { const s = S.seats.filter(x => x.kind !== 'open'); retur
 function clientLobbyHTML() {
   const L = S.lobby; if (!L) return `<div class="scr start"><div class="cen"><h2>Joining ${esc(S.code)}…</h2><p class="err">${esc(S.netErr || '')}</p>${btn('back', 'Cancel', 'alt')}${homeBtn()}</div></div>`;
   const me = L.seats[L.you] || {};
-  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>Room ${esc(S.code)}</h2>${homeBtn()}</div><div class="panel">${seatsHTML(false)}</div><div class="panel"><button class="mechip f" data-act="me" data-fk="me">${avHTML(ME)}<span style="flex:1"><b>${esc(ME.name)}</b><span class="s">Tap to change</span></span>✏️</button>
+  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>Room ${esc(S.code)}</h2>${fullIc()}${homeBtn()}</div><div class="panel">${seatsHTML(false)}</div><div class="panel"><button class="mechip f" data-act="me" data-fk="me">${avHTML(ME)}<span style="flex:1"><b>${esc(ME.name)}</b><span class="s">Tap to change</span></span>✏️</button>
   <div class="opt"><b>Coach (only you see it)</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="row">${btn('ready', me.ready ? 'Not ready' : "I'm ready", me.ready ? 'alt' : '')}${L.leader ? btn('remoteBegin', 'Deal the cards', 'hot', L.can ? '' : 'disabled') : ''}</div><p class="note" style="margin-top:10px">${L.leader ? 'You can start the game from here when everyone is in.' : 'The host starts the game.'}</p></div></div>`;
 }
 const LET = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 function joinHTML() {
   const c = S.typed || '';
-  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>Join a game</h2>${homeBtn()}</div><div class="panel"><p class="note cen">Enter the 4-letter room code from the host's screen.</p><div class="slots" style="margin-top:10px">${[0, 1, 2, 3].map(i => `<span>${c[i] || ''}</span>`).join('')}</div>
+  return `<div class="scr"><div class="head">${btn('back', '←', 'alt sm')}<h2>Join a game</h2>${fullIc()}${homeBtn()}</div><div class="panel"><p class="note cen">Enter the 4-letter room code from the host's screen.</p><div class="slots" style="margin-top:10px">${[0, 1, 2, 3].map(i => `<span>${c[i] || ''}</span>`).join('')}</div>
   <div class="keys">${[...LET].map(l => `<button class="f" data-act="key" data-l="${l}" data-fk="key${l}">${l}</button>`).join('')}</div><div class="row">${btn('key', '⌫ Delete', 'alt', 'data-l="-"')}${btn('doJoin', 'Join', '', c.length === 4 ? '' : 'disabled')}</div>${S.err ? `<p class="err">${esc(S.err)}</p>` : ''}</div></div>`;
 }
 function qr(t) { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
@@ -3093,7 +3109,7 @@ function renderGame() {
   const m = layoutMode(), tv = m === 'tvm', ctrl = isCtrl(); document.documentElement.classList.toggle('tv', tv); document.documentElement.classList.remove('start-on'); S.lay = m; fit(m);
   const me = V.me, order = []; for (let k = me >= 0 && !tv ? 1 : 0; k < V.n; k++) order.push(((me >= 0 && !tv ? me : 0) + k) % V.n);
   const live = me >= 0 && !S.curtain, code = S.code ? ` · ${esc(S.code)}` : '';
-  const top = `<div class="top"><span class="ttl">Strike Twelve<small class="note">${code}${V.opts.match === '500' && me >= 0 && !tv ? ` · ${V.players[me].score} pts` : ''}</small></span>${ctrl && !tv ? `<button class="ic f" data-act="expand" data-fk="expand" aria-label="Show everyone">👥</button>` : ''}<button class="ic f" data-act="mute" data-fk="mute" aria-label="Sound">${SET.sfx ? '🔊' : '🔇'}</button><button class="ic f" data-act="menu" data-fk="menu">☰</button></div>`;
+  const top = `<div class="top"><span class="ttl">Strike Twelve<small class="note">${code}${V.opts.match === '500' && me >= 0 && !tv ? ` · ${V.players[me].score} pts` : ''}</small></span>${ctrl && !tv ? `<button class="ic f" data-act="expand" data-fk="expand" aria-label="Show everyone">👥</button>` : ''}<button class="ic f" data-act="mute" data-fk="mute" aria-label="Sound">${SET.sfx ? '🔊' : '🔇'}</button>${fullIc()}<button class="ic f" data-act="menu" data-fk="menu">☰</button></div>`;
   let h;
   if (tv) {
     const P = V.players[V.cur], half = Math.ceil(V.n / 2);
@@ -3329,6 +3345,7 @@ const newBot = () => { const u = S.seats.map(s => s.name), b = BOTS.find(x => !u
 const addSeat = s => { if (S.seats.length < 6) { S.seats.push(s); if (s.kind !== 'open') uniq(S.seats.length - 1); } };
 const changed = () => { lobbyCast(); render(); };
 const ACT = {
+  full() { Full.toggle(); },
   setup(d) { S.mode = d.m; S.role = 'local'; G = null; S.seats = [{ ...ME, kind: 'human' }]; if (d.m === 'pass') addSeat({ name: 'Player 2', av: '🐭', color: 1, kind: 'human' }); else { addSeat(newBot()); addSeat(newBot()); } show('setup'); },
   host(d) { S.mode = d.m; S.role = d.m === 'tv' ? 'tv' : 'host'; G = null; S.seats = d.m === 'tv' ? [{ kind: 'open' }, { kind: 'open' }] : [{ ...ME, kind: 'human', host: true }, { kind: 'open' }]; show('lobby'); Net.host(); render(); },
   retryHost() { S.netErr = ''; Net.host(); render(); }, join() { S.typed = ''; show('join'); },
@@ -3348,7 +3365,7 @@ const ACT = {
   pickAv(d) { grab(); S.tmp.av = d.v; editor(S.tmp, 1); }, pickCol(d) { grab(); S.tmp.color = +d.v; editor(S.tmp, 1); }, rndName() { S.tmp.name = NAMES[Math.floor(Math.random() * NAMES.length)]; editor(S.tmp, 1); },
   saveMe() { grab(); const t = S.tmp; if (S.edit == null) { Object.assign(ME, t); store.set('me', ME); if (S.role === 'client') Net.send({ t: 'me', ...ME }); else if (S.seats[0] && S.screen !== 'start' && S.role !== 'tv') Object.assign(S.seats[0], t); } else { Object.assign(S.seats[S.edit], t); S.seats.forEach((s, k) => { if (k !== S.edit && s.kind !== 'open') uniq(k); }); } closeModal(); render(); },
   close() { closeModal(); }, rules() { modal(rulesHTML(), 'rules'); },
-  menu() { modal(`${shead('Menu')}<div class="mlist">${btn('close', '▶ Back to the game')}${btn('rules', '📖 How to play', 'alt')}${btn('settings', '⚙️ Settings', 'alt')}${btn('pads', '🎮 Controllers', 'alt')}${S.role === 'local' ? btn('quit', '↩ Start screen', 'alt') : ''}${homeBtn('alt')}</div>${S.code ? `<p class="note cen">Room code <b style="color:var(--brass);font-size:22px">${esc(S.code)}</b></p>` : ''}`, 'menu'); },
+  menu() { modal(`${shead('Menu')}<div class="mlist">${btn('close', '▶ Back to the game')}${btn('rules', '📖 How to play', 'alt')}${fullBtn()}${btn('settings', '⚙️ Settings', 'alt')}${btn('pads', '🎮 Controllers', 'alt')}${S.role === 'local' ? btn('quit', '↩ Start screen', 'alt') : ''}${homeBtn('alt')}</div>${S.code ? `<p class="note cen">Room code <b style="color:var(--brass);font-size:22px">${esc(S.code)}</b></p>` : ''}`, 'menu'); },
   settings() {
     const y = $('sheet').scrollTop; modal(`${shead('Settings')}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="opt"><b>Sound effects</b>${seg('sfx', SET.sfx, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Music</b>${seg('music', SET.music, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Speed</b>${seg('speed', SET.speed, [['normal', 'Normal'], ['fast', 'Fast']], 'set')}</div><div class="opt"><b>Animation</b>${seg('motion', SET.motion, [['auto', 'Auto'], ['on', 'Full'], ['off', 'Reduced']], 'set')}</div><div class="opt"><b>Screen view</b>${seg('view', SET.view, [['auto', 'Auto'], ['table', 'Table'], ['phone', 'Hand only'], ['board', 'Board']], 'set')}</div><div class="row">${btn('pads', '🎮 Controllers', 'alt')}${btn('close', 'Done')}</div>`, 'settings'); $('sheet').scrollTop = y;
   },
@@ -3370,7 +3387,7 @@ function editor(p, keep) { if (!keep) S.tmp = { name: p.name, av: p.av, color: p
 function rulesHTML() {
   return `${shead('How to play')}<h3>Goal</h3><p>Be first to play every card in your <b>stockpile</b>. Your hand and discard piles only help you get there.</p><h3>Your turn</h3><ol><li>Draw until you hold 5 cards (this happens for you).</li><li>Play as many cards as you like onto the four <b>building piles</b>. Each one starts at 1 and counts up to 12.</li><li>You may play the top card of your stockpile, any card in your hand, or the top card of any of your four discard piles.</li><li>Used all 5 hand cards? Draw 5 more and keep going.</li><li>End your turn by discarding one hand card onto one of your discard piles. You can stop whenever you like, even if you could still play.</li></ol>
   <h3>Good to know</h3><ul><li><b>Wilds</b> (★) can be any number.</li><li>A pile that reaches 12 is set aside, and a new one can start there. Set-aside piles are reshuffled when the draw pile runs out.</li><li>Discards can go in any order, but only the top card of each pile can be played.</li><li>The deck has 162 cards: twelve of each number and 18 wilds.</li><li>Stockpiles have 30 cards with 2 to 4 players, 20 with 5 or 6, and 10 in a short game.</li></ul><h3>Scoring</h3><p>The winner scores 25, plus 5 for every card left in the other stockpiles. In a match, first to 500 wins.</p><h3>Partners (4 or 6 players)</h3><p>You sit opposite your partner. On your turn you can also play from your partner's stockpile and discard piles. Your team wins when both stockpiles are empty.</p><h3>House rule</h3><p>If there is nothing left to draw and everyone is stuck, all discard piles are shuffled into a new draw pile.</p>
-  <h3>Controls</h3><p>Tap a card, then tap a glowing pile. Tap the same card twice to play it straight away, or drag it. Controller: D-pad moves, A picks, B cancels, X plays the card at once, Y asks for a hint, L and R switch areas, Start opens the menu, Select opens these rules. Keyboard: arrows, Enter, Esc, Space, H, Q and E, M, Tab.</p><div class="row">${btn('close', 'Got it')}</div>`;
+  <h3>Controls</h3><p>Tap a card, then tap a glowing pile. Tap the same card twice to play it straight away, or drag it. Controller: D-pad moves, A picks, B cancels, X plays the card at once, Y asks for a hint, L and R switch areas, Start opens the menu, Select opens these rules. Keyboard: arrows, Enter, Esc, Space, H, Q and E, M, Tab, and F for full screen.</p><div class="row">${btn('close', 'Got it')}</div>`;
 }
 
 /* ---------- focus, keyboard, controllers ---------- */
@@ -3381,7 +3398,7 @@ const Nav = {
   cur() { return this.els().find(e => e.dataset.fk === this.key); },
   use(on) { if (this.on === on) return; this.on = on; document.documentElement.classList.toggle('kb', on); this.refresh(); },
   focus(e) { if (!e) return; this.key = e.dataset.fk; this.refresh(); e.scrollIntoView({ block: 'nearest' }); },
-  refresh() { document.querySelectorAll('.foc').forEach(e => e.classList.remove('foc')); if (!this.on) return; let c = this.cur(); if (!c) { c = this.def(); if (c) this.key = c.dataset.fk; } if (c) c.classList.add('foc'); },
+  refresh() { document.querySelectorAll('.foc').forEach(e => e.classList.remove('foc')); Full.sync(); if (!this.on) return; let c = this.cur(); if (!c) { c = this.def(); if (c) this.key = c.dataset.fk; } if (c) c.classList.add('foc'); },
   def() { const L = this.els(); if (S.screen === 'game' && !S.modal && !S.curtain) return L.find(e => e.classList.contains('rec')) || L.find(e => e.dataset.from === 'stock') || L[0]; return L.find(e => e.classList.contains('btn') && !e.classList.contains('alt')) || L[0]; },
   enter() { this.key = null; this.refresh(); },
   move(dx, dy) { this.use(true); const c = this.cur(); if (!c) return this.refresh(); const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let b = null, bs = 1e9; this.els().forEach(e => { if (e === c) return; const q = e.getBoundingClientRect(), ex = q.left + q.width / 2 - x, ey = q.top + q.height / 2 - y, a = ex * dx + ey * dy, gap = dx ? Math.max(0, Math.abs(ey) - (q.height + r.height) / 2) + Math.abs(ey) * .25 : Math.max(0, Math.abs(ex) - (q.width + r.width) / 2) + Math.abs(ex) * .25; if (a < 6) return; const s = a + gap * 2.6; if (s < bs) { bs = s; b = e; } }); if (b) { this.focus(b); Snd.play('click'); } },
@@ -3397,6 +3414,7 @@ addEventListener('keydown', e => {
   if (inp) { if (e.key === 'Enter' || e.key === 'Escape') { e.target.blur(); grab(); e.preventDefault(); if (e.key === 'Enter') ACT.saveMe(); } return; }
   if (S.screen === 'join' && !S.modal && /^[a-z]$/i.test(e.key) && LET.includes(e.key.toUpperCase())) { ACT.key({ l: e.key.toUpperCase() }); return; } if (S.screen === 'join' && e.key === 'Backspace') { ACT.key({ l: '-' }); e.preventDefault(); return; }
   if (PAD.setup && e.key === 'Escape') { PAD.next(null); e.preventDefault(); return; }
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); if (!e.repeat) Full.toggle(); return; }
   const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'A', Escape: 'B', Backspace: 'B', q: 'L', e: 'R', h: 'Y', ' ': 'X', m: 'Start', Tab: 'Select' }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { e.preventDefault(); Snd.init(); if (!e.repeat || k.length > 1) DO[k](); }
 });
 const PADN = ['A', 'B', 'X', 'Y', 'L', 'R', 'Start', 'Select', 'up', 'down', 'left', 'right'];
