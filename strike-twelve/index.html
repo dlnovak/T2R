@@ -220,6 +220,39 @@ input.txt{width:100%;min-height:50px;border-radius:14px;padding:8px 14px;backgro
 .rays{position:fixed;border-radius:50%;background:repeating-conic-gradient(#ffe09acc 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(#000,transparent 68%);mask:radial-gradient(#000,transparent 68%)}
 .calm .opp.cur,.calm .wildc::after,.calm .hot::before,.calm .few>.card{animation:none}
 @media(max-width:899px),(max-height:539px){.wildc::after{animation-iteration-count:2}.few>.card{animation-iteration-count:3}}
+/* the stockpile: the pile that wins the game */
+.stk{isolation:isolate}
+.mine .stk{--w:calc(var(--cw)*1.16)}
+.stk::before{content:'';position:absolute;z-index:-1;inset:-7px;border-radius:15px;background:linear-gradient(160deg,#fff0b8,#f3b23e 35%,#a9651a 70%,#ffd67a);box-shadow:0 0 22px 4px #ffbf4a99,0 8px 16px #0009;animation:gold 2.2s var(--t) ease-in-out infinite alternate}
+.stk:has(>.slot)::before{opacity:.35}
+@keyframes gold{to{box-shadow:0 0 34px 10px #ffcf66bb,0 8px 16px #0009}}
+.pile.stk{height:max-content}.port .mine .grp.a,.desk .mine .grp,.land .mine .grp{align-items:flex-start}
+.stk .cnt{background:linear-gradient(#ffe08a,#f0a933);color:#3a1a06;box-shadow:0 0 0 2px #5a2c08,0 3px 8px #000a;font-size:14px}.stk .cnt b{font:400 1.35em/1 var(--disp)}
+.mine .stk .cnt{padding:5px 11px;bottom:-15px}
+.desk .mine>div:first-child .lbl{color:#ffd77e;font-size:14px;margin-bottom:12px}.desk .mine>div:first-child{padding:0 7px}
+.port .mine .grp.a{gap:7px;padding-top:4px}.port .mine .stk{margin-right:5px}.land .mine>div:first-child{padding:5px 4px 0 6px}
+.mate .stk{--w:calc(var(--cw)*.72);margin:0 6px}
+.calm .stk::before{animation:none}@media(max-width:899px),(max-height:539px){.stk::before{animation:none;inset:-5px;border-radius:11px}}
+/* opponents, bigger */
+.desk .opp .mini{--w:var(--ow)}.opp .stk{--w:calc(var(--ow)*1.2)}.opp .gap{width:9px}
+.desk .opp{max-width:none;flex:0 1 auto;padding:9px 14px 20px}.desk .opp .hd{margin-bottom:12px}.desk .opp .nm{font-size:17px}.desk .opp .ds{align-items:flex-start;padding-left:6px}
+.desk .opp.tall{padding:9px 11px 13px}.opp.tall .hd{align-items:flex-start;margin-bottom:17px}.opp.tall .hd .nm{display:flex;flex-direction:column;gap:5px;font-size:15px;min-width:0}.opp.tall .hd .mini{margin:6px 6px 0 0}.desk .opp.tall .ds{padding-left:0}.opp.tall .av{--s:36px}
+.tvm .opp .stk{--w:calc(var(--cw)*1.14)}.tvm .opp .gap{width:1vw}.tvm .opp .ds{align-items:flex-start;padding-left:.5vw}.tvm .opp{flex:0 1 auto;padding-bottom:3vh}
+.port .opp .mini,.land .opp .mini{position:relative;--w:34px;margin:3px 5px 3px 4px}.port .opp .stk::before,.land .opp .stk::before{inset:-3px;border-radius:7px;box-shadow:0 0 9px #ffbf4a88}
+.port .opp .sn{font-size:26px;color:#ffd77e}.port .opp .chip{height:25px;font-size:16px;border-radius:6px}.port .opp .chips.sq .chip{height:19px;font-size:14px}.port .opp:has(.sq) .mini{--w:29px}.port .opp:has(.sq) .sn{font-size:20px}
+#game.land{grid-template-columns:152px minmax(0,1fr)}.land .opp .sn{font-size:22px;color:#ffd77e}.land .opp .mini{--w:26px}.land .opp .chip{height:20px;font-size:14px}.land .opp:nth-child(n+4):last-child .chip,.land .opps:has(.opp:nth-child(4)) .chip{height:14px;font-size:11px}.land .opps:has(.opp:nth-child(4)) .mini{--w:17px}.land .opps:has(.opp:nth-child(4)) .hd{margin:0}
+/* recent moves hidden: the table takes the whole width, the coach sits beside it */
+.ic.on{background:var(--brass)}
+#game.desk.open{grid-template-columns:minmax(0,1fr);column-gap:0}
+.desk.open .side{grid-column:1;grid-row:3;align-self:center;justify-self:start;width:calc((100% - var(--bw)*5.26 - 72px)/2 - 22px);max-width:330px;z-index:2}
+.desk.open .table{grid-column:1;grid-row:3}.desk.open .prompt{grid-row:4}.desk.open .minewrap{grid-row:5}
+.nolog #bg .tower{left:89%}
+#sheet .log{max-height:56vh;font-size:16px}
+@media(min-width:600px) and (max-aspect-ratio:1/1){.port .opp{padding:9px}.port .opp .nm{font-size:17px}.port .opp .av{--s:44px}.port .opp .mini,.port .opp:has(.sq) .mini{--w:54px}.port .opp .sn,.port .opp:has(.sq) .sn{font-size:34px}.port .opp .chip{height:34px;font-size:21px}.port .opp .hd{margin-bottom:8px}.port .opp .chips.sq{display:flex}}
+.land .opps:has(.opp:nth-child(4)) .opp{padding:3px 6px;flex:none}.land .opps:has(.opp:nth-child(4)) .chip{height:12px;font-size:10px}.land .opps:has(.opp:nth-child(4)) .mini{margin:1px 4px 2px}.land .opps:has(.opp:nth-child(4)) .nm{font-size:11px;line-height:1.05}.land .opps:has(.opp:nth-child(4)) .av{--s:19px}
+@media(max-width:1100px),(max-height:640px){.desk.open .coach{padding:8px 10px}.desk.open .coach .face,.desk.open .cb .t{display:none}.desk.open .coach .tx{font-size:13px;line-height:1.2;max-height:94px;overflow:hidden}.desk.open .coachbox{gap:7px}.desk.open .cb .btn{padding:4px 8px;min-height:44px}}
+@media(max-width:480px){.port .opp:has(.sq) .mini{--w:25px;margin:3px 3px 2px 3px}.port .opp:has(.sq) .sn{font-size:19px}.port .opp:has(.sq) .hd{gap:3px}}@media(max-width:350px){.port .opp:has(.sq) .mini{--w:21px}.port .opp:has(.sq) .sn{font-size:17px}}
+.tvm .stk .cnt{font-size:2.3vh;bottom:-1.8vh}
 /* fx */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .fly{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform}
@@ -2902,7 +2935,7 @@ const AVATARS = ['🦉', '🐭', '🐈', '🦊', '🐻', '🐼', '🐸', '🦁',
 const BOTS = [{ name: 'Tick', av: '🐇', persona: 'sprinter', blurb: 'always in a hurry' }, { name: 'Tock', av: '🐢', persona: 'keeper', blurb: 'saves every wild' }, { name: 'Cuckoo', av: '🐦', persona: 'gambler', blurb: 'plays the whole hand' }, { name: 'Pendula', av: '🦢', persona: 'steady', blurb: 'calm and even' }, { name: 'Alarmo', av: '🐓', persona: 'blocker', blurb: 'loves to block' }];
 const NAMES = ['Dawn', 'Noon', 'Dusk', 'Midnight', 'Sunny', 'Minute', 'Hourly', 'Moony', 'Early', 'Later'];
 const HUES = ['#2b1238', '#ee5f86', '#f2784f', '#ef9a2d', '#cfa811', '#84ad27', '#3aa657', '#17a083', '#1d94b0', '#2f7bd6', '#5560d8', '#7c47c6', '#33265f'];
-const SET = Object.assign({ sfx: 2, music: 0, speed: 'normal', coach: 'coach', view: 'auto', motion: 'auto' }, store.get('set', {}));
+const SET = Object.assign({ sfx: 2, music: 0, speed: 'normal', coach: 'coach', view: 'auto', motion: 'auto', log: false }, store.get('set', {}));
 const ME = Object.assign({ name: NAMES[Math.floor(Math.random() * NAMES.length)], av: AVATARS[Math.floor(Math.random() * 12)], color: Math.floor(Math.random() * 6) }, store.get('me', {}));
 const saveSet = () => { store.set('set', SET); applySet(); };
 const token = (() => { let t = store.get('token'); if (!t) { t = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('token', t); } return t; })();
@@ -3050,10 +3083,17 @@ const isCtrl = () => SET.view === 'phone' || (SET.view === 'auto' && S.role === 
 function fit(m) {
   const r = document.documentElement.style, cs = getComputedStyle($('app')), W = innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   let cw, bw; const mate = V.opts.teams ? 1 : 0, coach = SET.coach !== 'off' ? 66 : 54;
-  if (m === 'port') { const opp = isCtrl() && !S.expand ? 0 : V.n > 5 ? 114 : 90; cw = Math.min((W - 46) / 5, (H - 44 - opp - 26 - coach - 78 - mate * 22) / (5.1 + mate * .95), 112); bw = cw; }
-  else if (m === 'desk') { const side = W >= 1200 ? 310 : 246; r.setProperty('--side', side + 'px'); cw = Math.min((W - side - 42 - 118) / 10.2, (H - 44 - 158 - 34 - 100 - mate * 16) / (4.1 + mate * .95), 130); bw = Math.min(cw * 1.3, 150); }
-  else if (m === 'land') { cw = Math.min((W - 132 - 26 - 74) / 10.2, (H - 40 - 20 - 44 - 34) / 3.35, 100); bw = cw; }
-  else { cw = Math.min(W / 1920 * 84, H / 1080 * 88); bw = Math.min(W / 1920 * 165, H / 1080 * 165); }
+  const k = V.n - 1; let ow = 40;
+  if (m === 'port') { const opp = isCtrl() && !S.expand ? 0 : W >= 600 ? 172 : k > 3 ? 122 : 116; cw = Math.min((W - 52) / 5.16, (H - 44 - opp - 26 - coach - 84 - mate * 22) / (5.1 + mate * .95), 112); bw = Math.min(cw * 1.03, (W - 46) / 5); }
+  else if (m === 'desk') {
+    const side = SET.log ? (W >= 1200 ? 300 : 236) : 0, mw = W - 28 - (side ? side + 14 : 0); r.setProperty('--side', side + 'px');
+    ow = k > 3 ? Math.max(34, Math.min(((mw - (k - 1) * 10) / k - 26) / 4.3, H * .078, 84)) : Math.max(38, Math.min(((mw - (k - 1) * 10) / k - 34) / 5.75, H * (mate ? .085 : .1), 100));
+    const opp = k > 3 ? ow * 3.3 + 40 : ow * 1.73 + 84;
+    cw = Math.min((mw - 96) / 10.6, (H - 44 - opp - 34 - 96 - mate * 16) / (4.1 + mate * .95), 150); bw = Math.min(cw * 1.3, 180);
+  }
+  else if (m === 'land') { cw = Math.min((W - 152 - 26 - 74) / 10.5, (H - 40 - 20 - 44 - 34) / 3.35, 100); bw = cw; }
+  else { cw = Math.min(W / 1920 * 92, H / 1080 * 92); bw = Math.min(W / 1920 * 155, H / 1080 * 155); ow = cw; }
+  r.setProperty('--ow', ow.toFixed(1) + 'px');
   r.setProperty('--cw', Math.max(30, cw).toFixed(1) + 'px'); r.setProperty('--bw', Math.max(30, bw).toFixed(1) + 'px');
 }
 const myTurn = () => V && V.phase === 'play' && V.me >= 0 && V.cur === V.me && !S.curtain && V.players[V.me].hand;
@@ -3070,8 +3110,8 @@ function isRec(from, o, i) { const r = showRec() && !S.sel && advFor(); if (!r |
 function recDst(kind, q) { const r = showRec() && advFor(); if (!r || !S.sel || r.a.pile !== q) return ''; const a = r.a, same = a.t === 'discard' ? S.sel.from === 'hand' && S.sel.i === a.i : S.sel.from === a.from && (a.from === 'stock' || S.sel.i === a.i); return same && (a.t === 'discard') === (kind === 'disc') ? 'rec' : ''; }
 function stockHTML(p, active, small) {
   const P = V.players[p], sel = S.sel && S.sel.from === 'stock' && S.sel.o === p; const inner = P.stock.top ? cardHTML(P.stock.top, 'own base', `--gc:${pc(p)};${thick(P.stock.n)}`) : '<span class="slot base"><span class="ph">✓</span></span>';
-  const c = `${inner}<span class="cnt" style="--gc:${pc(p)}">${small ? '' : 'Stock '}${P.stock.n}</span>`;
-  return active ? `<button class="pile f ${P.stock.n && P.stock.n <= 3 ? 'few' : ''} ${sel ? 'sel' : ''} ${isRec('stock', p, 0)}" data-loc="s${p}" data-act="src" data-src data-from="stock" data-o="${p}" data-i="0" data-fk="s${p}" aria-label="Stockpile ${P.stock.top ? name(P.stock.top) : ''}">${c}</button>` : `<span class="pile ${P.stock.n && P.stock.n <= 3 ? 'few' : ''}" data-loc="s${p}">${c}</span>`;
+  const c = `${inner}<span class="cnt" style="--gc:${pc(p)}">${small ? '' : 'Stock '}<b>${P.stock.n}</b></span>`;
+  return active ? `<button class="pile stk f ${P.stock.n && P.stock.n <= 3 ? 'few' : ''} ${sel ? 'sel' : ''} ${isRec('stock', p, 0)}" data-loc="s${p}" data-act="src" data-src data-from="stock" data-o="${p}" data-i="0" data-fk="s${p}" aria-label="Stockpile ${P.stock.top ? name(P.stock.top) : ''}">${c}</button>` : `<span class="pile stk ${P.stock.n && P.stock.n <= 3 ? 'few' : ''}" data-loc="s${p}">${c}</span>`;
 }
 const name = c => c.v ? String(c.v) : 'wild';
 function discHTML(p, j, active, own, fan) {
@@ -3087,8 +3127,9 @@ function oppHTML(p, m) {
   const P = V.players[p], big = m === 'desk' || m === 'tvm', cur = V.cur === p && V.phase === 'play', mate = V.opts.teams && V.me >= 0 && V.players[V.me].team === P.team;
   const tag = V.opts.teams ? ` <small>${V.me >= 0 ? (mate ? 'partner' : 'Team ' + 'ABC'[P.team]) : 'Team ' + 'ABC'[P.team]}</small>` : '';
   const sc = V.opts.match === '500' ? ` <small>${P.score} pts</small>` : '';
-  if (big) return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd">${avHTML(P, `data-loc="hb${p}" data-av="${p}"`)}<div class="nm" style="flex:1">${esc(P.name)}${tag}<br><small>${P.hn} in hand</small>${sc}</div></div><div class="ds mini">${stockHTML(p, false, m === 'desk')}<span style="width:4px"></span>${[0, 1, 2, 3].map(j => discHTML(p, j)).join('')}</div></div>`;
-  return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="nm">${esc(P.name)}${tag}</div><div class="hd">${V.n < 6 || m === 'land' ? avHTML(P, `data-loc="hb${p}" data-av="${p}"`) : ''}<span class="mini" data-loc="s${p}">${P.stock.top ? cardHTML(P.stock.top, 'own', `--gc:${pc(p)}`) : ''}</span><span class="sn" aria-label="cards left">${P.stock.n}</span></div><div class="chips ${V.n > 5 && m === 'port' ? 'sq' : ''}">${[0, 1, 2, 3].map(j => chipHTML(p, j)).join('')}</div></div>`;
+  if (big && m === 'desk' && V.n > 4) return `<div class="opp tall ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd"><div class="nm" style="flex:1">${avHTML(P, `data-loc="hb${p}" data-av="${p}"`)}<div>${esc(P.name)}${tag}<br><small>${P.hn} in hand</small>${sc}</div></div><span class="mini">${stockHTML(p, false, true)}</span></div><div class="ds mini">${[0, 1, 2, 3].map(j => discHTML(p, j)).join('')}</div></div>`;
+  if (big) return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd">${avHTML(P, `data-loc="hb${p}" data-av="${p}"`)}<div class="nm" style="flex:1">${esc(P.name)}${tag}<br><small>${P.hn} in hand</small>${sc}</div></div><div class="ds mini">${stockHTML(p, false, m === 'desk')}<span class="gap"></span>${[0, 1, 2, 3].map(j => discHTML(p, j)).join('')}</div></div>`;
+  return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="nm">${esc(P.name)}${tag}</div><div class="hd">${V.n < 6 || m === 'land' ? avHTML(P, `data-loc="hb${p}" data-av="${p}"`) : ''}<span class="mini stk" data-loc="s${p}">${P.stock.top ? cardHTML(P.stock.top, 'own', `--gc:${pc(p)}`) : ''}</span><span class="sn" aria-label="cards left">${P.stock.n}</span></div><div class="chips ${V.n > 5 && m === 'port' ? 'sq' : ''}">${[0, 1, 2, 3].map(j => chipHTML(p, j)).join('')}</div></div>`;
 }
 function tableHTML() {
   const sc = selCard();
@@ -3098,6 +3139,7 @@ function tableHTML() {
     return `<div class="bl"><button class="pile f ${n > 7 ? 'hot' : ''} ${lit ? 'lit' : ''} ${recDst('build', q)}" style="--heat:${((n - 7) / 4).toFixed(2)}" data-loc="b${q}" data-act="build" data-dst="build" data-i="${q}" data-fk="b${q}" aria-label="Building pile ${q + 1}, needs ${n + 1}">${inner}</button><span class="cap">needs <b>${n + 1}</b></span></div>`;
   }).join('')}</div>`;
 }
+const logHTML = () => V.log.slice().reverse().map((l, i) => `<button ${l.loc ? `data-act="flash" data-l="${l.loc}"` : ''}>${l.p >= 0 ? avHTML(V.players[l.p]) : '<span class="av" style="--pc:#6b4668">⏱</span>'}<span>${l.p >= 0 ? `<b>${esc(V.players[l.p].name)}</b> ` : ''}${esc(l.m)}</span></button>`).join('');
 function promptText() {
   if (V.phase !== 'play') return 'Round over'; const P = V.players[V.cur];
   if (!myTurn()) return `${esc(P.name)} ${P.away ? '(computer standing in) ' : ''}is playing…`;
@@ -3106,10 +3148,10 @@ function promptText() {
   return 'Your turn: play, then discard one to finish';
 }
 function renderGame() {
-  const m = layoutMode(), tv = m === 'tvm', ctrl = isCtrl(); document.documentElement.classList.toggle('tv', tv); document.documentElement.classList.remove('start-on'); S.lay = m; fit(m);
+  const m = layoutMode(), tv = m === 'tvm', ctrl = isCtrl(); document.documentElement.classList.toggle('tv', tv); document.documentElement.classList.remove('start-on'); document.documentElement.classList.toggle('nolog', m === 'desk' && !SET.log); S.lay = m; fit(m);
   const me = V.me, order = []; for (let k = me >= 0 && !tv ? 1 : 0; k < V.n; k++) order.push(((me >= 0 && !tv ? me : 0) + k) % V.n);
   const live = me >= 0 && !S.curtain, code = S.code ? ` · ${esc(S.code)}` : '';
-  const top = `<div class="top"><span class="ttl">Strike Twelve<small class="note">${code}${V.opts.match === '500' && me >= 0 && !tv ? ` · ${V.players[me].score} pts` : ''}</small></span>${ctrl && !tv ? `<button class="ic f" data-act="expand" data-fk="expand" aria-label="Show everyone">👥</button>` : ''}<button class="ic f" data-act="mute" data-fk="mute" aria-label="Sound">${SET.sfx ? '🔊' : '🔇'}</button>${fullIc()}<button class="ic f" data-act="menu" data-fk="menu">☰</button></div>`;
+  const top = `<div class="top"><span class="ttl">Strike Twelve<small class="note">${code}${V.opts.match === '500' && me >= 0 && !tv ? ` · ${V.players[me].score} pts` : ''}</small></span>${ctrl && !tv ? `<button class="ic f" data-act="expand" data-fk="expand" aria-label="Show everyone">👥</button>` : ''}<button class="ic f" data-act="mute" data-fk="mute" aria-label="Sound">${SET.sfx ? '🔊' : '🔇'}</button>${m === 'desk' ? `<button class="ic f ${SET.log ? 'on' : ''}" data-act="log" data-fk="log" aria-label="${SET.log ? 'Hide' : 'Show'} recent moves" title="${SET.log ? 'Hide' : 'Show'} recent moves">📜</button>` : ''}${fullIc()}<button class="ic f" data-act="menu" data-fk="menu">☰</button></div>`;
   let h;
   if (tv) {
     const P = V.players[V.cur], half = Math.ceil(V.n / 2);
@@ -3119,10 +3161,10 @@ function renderGame() {
     const handH = hand ? hand.map((c, i) => `<button class="hc f ${S.sel && S.sel.from === 'hand' && S.sel.i === i ? 'sel' : ''} ${isRec('hand', me, i)}" style="--a:${i - (hand.length - 1) / 2}" data-loc="h${c.id}" data-act="src" data-src data-from="hand" data-i="${i}" data-o="${me}" data-fk="h${i}" aria-label="${name(c)}">${cardHTML(c)}</button>`).join('') : Array.from({ length: P.hn }, () => `<span class="hc">${cardHTML(null)}</span>`).join('');
     h = `${top}<div class="opps ${ctrl && !S.expand ? 'shut' : ''}">${order.map(p => oppHTML(p, m)).join('')}</div>${tableHTML()}<div class="prompt ${myTurn() ? 'mine' : ''}"><span>${promptText()}</span>${myTurn() && !hand.length ? btn('pass', 'Pass', 'sm') : ''}</div>
     <div class="minewrap">${mates_.map(p => `<div class="mate" style="margin-bottom:14px">${avHTML(V.players[p], '', '')}${stockHTML(p, live, true)}${[0, 1, 2, 3].map(j => discHTML(p, j, live)).join('')}</div>`).join('')}<div class="mine">${m === 'port' ? `<div class="grp a">${stockHTML(me, live)}${[0, 1, 2, 3].map(j => discHTML(me, j, live, true, true)).join('')}</div><div class="grp hand" data-loc="hb${me}">${handH}</div>` : `<div><div class="lbl">Your stockpile</div>${stockHTML(me, live)}</div><div><div class="lbl">Your hand</div><div class="grp hand" data-loc="hb${me}" style="min-width:calc(var(--cw)*5 + 28px)">${handH}</div></div><div><div class="lbl">Your discard piles</div><div class="grp">${[0, 1, 2, 3].map(j => discHTML(me, j, live, true, true)).join('')}</div></div>`}</div></div>
-    <div class="side"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">🕰️</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '↶<span class="t"> Undo</span>', 'alt sm') : ''}</div></div><div class="log">${V.log.slice().reverse().map((l, i) => `<button ${l.loc ? `data-act="flash" data-l="${l.loc}"` : ''}>${l.p >= 0 ? avHTML(V.players[l.p]) : '<span class="av" style="--pc:#6b4668">⏱</span>'}<span>${l.p >= 0 ? `<b>${esc(V.players[l.p].name)}</b> ` : ''}${esc(l.m)}</span></button>`).join('')}</div></div>`;
+    <div class="side"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">🕰️</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '↶<span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
   }
   if (S.curtain) { const P = V.players[V.me]; h += `<div class="curtain">${avHTML(P)}<h2>Hand the device to ${esc(P.name)}</h2><p class="sub">Everyone else, look away.</p>${btn('curtain', `I'm ${esc(P.name)}`)}${homeBtn()}</div>`; }
-  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${ctrl ? 'ctrl' : ''}">${h}</div>`;
+  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${ctrl ? 'ctrl' : ''} ${m === 'desk' && !SET.log ? 'open' : ''}">${h}</div>`;
   Scene.sync(); Nav.refresh();
 }
 
@@ -3346,6 +3388,7 @@ const addSeat = s => { if (S.seats.length < 6) { S.seats.push(s); if (s.kind !==
 const changed = () => { lobbyCast(); render(); };
 const ACT = {
   full() { Full.toggle(); },
+  log() { const desk = S.lay === 'desk'; if (!desk) return modal(`${shead('Recent moves')}<div class="log">${logHTML()}</div><div class="row">${btn('close', 'Done')}</div>`, 'log'); SET.log = !SET.log; saveSet(); if (S.modal) closeModal(); render(); },
   setup(d) { S.mode = d.m; S.role = 'local'; G = null; S.seats = [{ ...ME, kind: 'human' }]; if (d.m === 'pass') addSeat({ name: 'Player 2', av: '🐭', color: 1, kind: 'human' }); else { addSeat(newBot()); addSeat(newBot()); } show('setup'); },
   host(d) { S.mode = d.m; S.role = d.m === 'tv' ? 'tv' : 'host'; G = null; S.seats = d.m === 'tv' ? [{ kind: 'open' }, { kind: 'open' }] : [{ ...ME, kind: 'human', host: true }, { kind: 'open' }]; show('lobby'); Net.host(); render(); },
   retryHost() { S.netErr = ''; Net.host(); render(); }, join() { S.typed = ''; show('join'); },
@@ -3365,7 +3408,7 @@ const ACT = {
   pickAv(d) { grab(); S.tmp.av = d.v; editor(S.tmp, 1); }, pickCol(d) { grab(); S.tmp.color = +d.v; editor(S.tmp, 1); }, rndName() { S.tmp.name = NAMES[Math.floor(Math.random() * NAMES.length)]; editor(S.tmp, 1); },
   saveMe() { grab(); const t = S.tmp; if (S.edit == null) { Object.assign(ME, t); store.set('me', ME); if (S.role === 'client') Net.send({ t: 'me', ...ME }); else if (S.seats[0] && S.screen !== 'start' && S.role !== 'tv') Object.assign(S.seats[0], t); } else { Object.assign(S.seats[S.edit], t); S.seats.forEach((s, k) => { if (k !== S.edit && s.kind !== 'open') uniq(k); }); } closeModal(); render(); },
   close() { closeModal(); }, rules() { modal(rulesHTML(), 'rules'); },
-  menu() { modal(`${shead('Menu')}<div class="mlist">${btn('close', '▶ Back to the game')}${btn('rules', '📖 How to play', 'alt')}${fullBtn()}${btn('settings', '⚙️ Settings', 'alt')}${btn('pads', '🎮 Controllers', 'alt')}${S.role === 'local' ? btn('quit', '↩ Start screen', 'alt') : ''}${homeBtn('alt')}</div>${S.code ? `<p class="note cen">Room code <b style="color:var(--brass);font-size:22px">${esc(S.code)}</b></p>` : ''}`, 'menu'); },
+  menu() { modal(`${shead('Menu')}<div class="mlist">${btn('close', '▶ Back to the game')}${btn('rules', '📖 How to play', 'alt')}${btn('log', S.lay === 'desk' ? (SET.log ? '📜 Hide recent moves' : '📜 Show recent moves') : '📜 Recent moves', 'alt')}${fullBtn()}${btn('settings', '⚙️ Settings', 'alt')}${btn('pads', '🎮 Controllers', 'alt')}${S.role === 'local' ? btn('quit', '↩ Start screen', 'alt') : ''}${homeBtn('alt')}</div>${S.code ? `<p class="note cen">Room code <b style="color:var(--brass);font-size:22px">${esc(S.code)}</b></p>` : ''}`, 'menu'); },
   settings() {
     const y = $('sheet').scrollTop; modal(`${shead('Settings')}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="opt"><b>Sound effects</b>${seg('sfx', SET.sfx, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Music</b>${seg('music', SET.music, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Speed</b>${seg('speed', SET.speed, [['normal', 'Normal'], ['fast', 'Fast']], 'set')}</div><div class="opt"><b>Animation</b>${seg('motion', SET.motion, [['auto', 'Auto'], ['on', 'Full'], ['off', 'Reduced']], 'set')}</div><div class="opt"><b>Screen view</b>${seg('view', SET.view, [['auto', 'Auto'], ['table', 'Table'], ['phone', 'Hand only'], ['board', 'Board']], 'set')}</div><div class="row">${btn('pads', '🎮 Controllers', 'alt')}${btn('close', 'Done')}</div>`, 'settings'); $('sheet').scrollTop = y;
   },
