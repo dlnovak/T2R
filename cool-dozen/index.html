@@ -177,16 +177,20 @@ h1{color:#fff;text-shadow:0 2px 0 #9fdcff,0 5px 0 #2a6fb4,0 9px 0 rgba(2,10,30,.
 .port .opps{flex-wrap:wrap;gap:5px}.port .opp{flex:0 1 calc((100% - 5px*(var(--pr) - 1))/var(--pr));padding:4px 5px 5px;border-radius:11px;max-width:230px}.port .opp .hd{gap:4px;margin-bottom:3px}.port .opp .av{--s:21px}.port .opp .nm{font-size:12px}.port .opp .sum,.land .opp .sum{font-size:15px}
 .port .opp .sum small,.land .opp .sum small{display:none}
 .port .left{display:contents}.port .piles{justify-self:center;order:0}.port .prompt{font-size:15.5px;min-height:38px}
-.port .board{align-self:center}.port .mebar{position:absolute;left:0;right:0;top:0;display:none}
+.port .board{align-self:center}
 .port .right .log,.land .right .log{display:none}.port .coachbox,.land .coachbox{display:flex;gap:7px}.port .coach{flex:1;height:62px;overflow:hidden}.port .coach .tx{font-size:13px;line-height:1.17}
 .port .cb .btn,.land .cb .btn{padding:4px 11px;min-width:46px}.port .cb .t,.land .cb .t{display:none}
 @media(max-width:350px){.port .coach .tx{font-size:11.5px}.port .coach .face{display:none}}
 @media(min-width:600px){.port .opp .av{--s:32px}.port .opp .nm{font-size:16px}.port .opp .sum{font-size:21px}.port .prompt{font-size:20px}.port .coach{height:76px}.port .coach .tx{font-size:16px}}
+.port .mebar,.land .mebar{height:24px;width:0;min-width:100%;margin-bottom:5px;gap:7px;font-size:15px;line-height:1;white-space:nowrap}.port .mebar .av,.land .mebar .av{--s:22px}.port .mebar br,.land .mebar br{display:none}.port .mebar small,.land .mebar small{font-size:13px;margin-left:5px}
+.port .who,.land .who{display:flex;align-items:baseline;min-width:0;line-height:1.3}.port .who .n,.land .who .n{min-width:0;overflow:hidden;text-overflow:ellipsis}.port .who small,.land .who small{flex:none}.port .mebar .sum,.land .mebar .sum{font-size:22px;flex:none}.port .mebar .sum small,.land .mebar .sum small{display:inline;font-size:12px}
+@media(min-width:600px) and (min-height:900px){.port .mebar{height:40px;font-size:20px;margin-bottom:8px}.port .mebar .av{--s:38px}.port .mebar .sum{font-size:30px}.port .mebar small,.port .mebar .sum small{font-size:16px}}
+@media(max-width:374px),(max-width:600px) and (max-height:374px){.port .mebar .sum small,.land .mebar .sum small{display:none}}
 /* phone landscape */
 #game.land{grid-template-columns:var(--sw) minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:3px 9px;padding:3px 8px 5px}
 .land .top{grid-column:1/3}.land .top .ic{height:36px}.land .opps{grid-row:2;flex-wrap:wrap;gap:4px;align-content:flex-start}.land .opp{padding:3px 5px 4px;border-radius:9px;flex:0 0 calc((100% - 4px*(var(--pr) - 1))/var(--pr))}.land .opp .hd{gap:4px;margin-bottom:2px}.land .opp .av{--s:17px}.land .opp .nm{font-size:11px}
 .land .mid{grid-row:2;grid-column:2;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-width:0;gap:3px}.land .left{display:contents}.land .prompt{font-size:13.5px;order:1}.land .piles{order:0}.land .pl{gap:10px}.land .right{order:2;width:100%}
-.land .board{grid-row:1/3;grid-column:3;align-self:center}.land .mebar{display:none}.land .coach{flex:1;padding:4px 8px}.land .coach .tx{font-size:12px;line-height:1.15;max-height:42px;overflow:hidden}.land .coach .face{display:none}.land .flag{font-size:10px;padding:3px 5px}
+.land .board{grid-row:1/3;grid-column:3;align-self:center}.land .coach{flex:1;padding:4px 8px}.land .coach .tx{font-size:12px;line-height:1.15;max-height:42px;overflow:hidden}.land .coach .face{display:none}.land .flag{font-size:10px;padding:3px 5px}
 .ctrl .opps.shut{display:none}
 /* TV */
 #game.tvm{grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.4vh;padding:1.4vh 1.6vw 1.8vh}.tvm .top .ttl{font-size:3.2vh}.tvm .ic{height:5vh;font-size:2.4vh;padding:0 1.4vh}
@@ -2889,9 +2893,9 @@ function fitTo(m) {
     best = best || { side: 0, c: k, ow: Math.min(30, ((W - 32 - (k - 1) * 9) / k - 24) / 4.24), rw: 0, cw: 44 }; S.slim = best.ow < 44; ow = best.ow; cw = best.cw; S.side = best.side; set('--oc', String(best.c)); const lw = best.side ? W - 76 - cw * 4.5 - (shut ? 0 : best.c * (ow * 4.24 + 24) + (best.c - 1) * 9) : (W - 76 - cw * 4.5) / 2; tw = Math.min(cw * 1.05, lw / 3.42, H * .19);
   } else if (m === 'port') {
     pr = k > 4 ? 4 : k > 3 ? 4 : Math.max(2, k); const rows = Math.ceil(k / pr), big = W >= 600; ch = big ? 34 : H < 620 ? 15 : rows > 1 ? 17 : k === 1 ? 21 : 20; cf = ch * .78; const oh = shut ? 0 : rows * (ch * 3 + (big ? 60 : 42)) + 4;
-    const rest = H - 44 - oh - 38 - (SET.coach !== 'off' ? (big ? 76 : 62) : 46) - 58; cw = Math.max(34, Math.min((W - 18) / 4.55, rest / (4.62 + (rows > 1 ? 1.1 : 1.3)), 150)); tw = cw * (rows > 1 ? .78 : .92);
+    const rest = H - 44 - oh - 38 - (SET.coach !== 'off' ? (big ? 76 : 62) : 46) - 58 - (big ? 48 : 29); cw = Math.max(34, Math.min((W - 18) / 4.55, rest / (4.62 + (rows > 1 ? 1.1 : 1.3)), 150)); tw = cw * (rows > 1 ? .78 : .92);
   } else if (m === 'land') {
-    pr = k > 3 ? 2 : 1; const rows = Math.ceil(k / pr); ch = Math.max(11, Math.min(20, ((H - 48) / rows - 34) / 3)); cf = ch * .82; sw = shut ? 0 : k > 3 ? 186 : 118; cw = Math.min((H - 12) / 4.65, (W - sw - 200) / 4.6, 150); tw = Math.min(cw * .9, (W - sw - cw * 4.6 - 40) / 3.4, (H - 44 - 92) / 1.55);
+    pr = k > 3 ? 2 : 1; const rows = Math.ceil(k / pr); ch = Math.max(11, Math.min(20, ((H - 48) / rows - 34) / 3)); cf = ch * .82; sw = shut ? 0 : k > 3 ? 186 : 118; cw = Math.min((H - 41) / 4.65, (W - sw - 200) / 4.6, 150); tw = Math.min(cw * .9, (W - sw - cw * 4.6 - 40) / 3.4, (H - 44 - 92) / 1.55);
   } else {
     const top = Math.ceil(V.n / 2), one = V.n <= 4, bot = one ? V.n : top; ow = one ? Math.min((W - (V.n - 1) * 24 - 60) / V.n / 4.6, H * .5 / 4.4, 150) : Math.min((W - (top - 1) * 24 - 60) / top / 4.6, H * .262 / 4.36 * 1.05, 110); tw = one ? H * .125 : H * .078; cw = ow; ch = H * .04; cf = ch * .8;
   }
@@ -2955,7 +2959,7 @@ function renderGame() {
     h = one ? `${top}${mid}<div class="opps" style="align-items:center">${order.map(p => oppHTML(p, m)).join('')}</div>` : `${top}<div class="opps">${order.slice(0, half).map(p => oppHTML(p, m)).join('')}</div>${mid}<div class="opps">${order.slice(half).map(p => oppHTML(p, m)).join('')}</div>`;
   } else {
     const P = V.players[me], left = `<div class="left">${pilesHTML(true)}<div class="prompt ${myTurn() ? 'mine' : ''}"><span>${promptText()}</span></div></div>`;
-    const board = `<div class="board ${myTurn() ? 'cur' : ''}" style="--pc:${pc(me)}">${V.ender === me ? '<span class="flag">OUT!</span>' : ''}<div class="mebar">${avHTML(P, `data-av="${me}"`)}<span>${esc(P.name)}${V.opts.goal !== 'one' ? `<br><small class="note">total ${P.score}</small>` : ''}</span>${sumHTML(me)}</div><div class="grid">${gridHTML(me, 'me')}</div></div>`;
+    const board = `<div class="board ${myTurn() ? 'cur' : ''}" style="--pc:${pc(me)}">${V.ender === me ? '<span class="flag">OUT!</span>' : ''}<div class="mebar">${avHTML(P, `data-av="${me}"`)}<span class="who"><span class="n">${esc(P.name)}</span>${V.opts.goal !== 'one' ? `<br><small class="note">total ${P.score}</small>` : ''}</span>${sumHTML(me)}</div><div class="grid">${gridHTML(me, 'me')}</div></div>`;
     const right = `<div class="right"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">⛄</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '↶<span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
     const opps = `<div class="opps ${ctrl && !S.expand ? 'shut' : ''}">${order.map(p => oppHTML(p, m)).join('')}</div>`;
     if (m === 'desk') h = S.side ? `${top}<div class="ctl">${left}${right}</div>${board}${opps}` : `${top}${opps}${left}${board}${right}`; else h = m === 'land' ? `${top}${opps}<div class="mid">${left}${right}</div>${board}` : `${top}${opps}${left}${board}${right}`;
