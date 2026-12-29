@@ -159,11 +159,19 @@ h1{color:#fff;text-shadow:0 2px 0 #9fdcff,0 5px 0 #2a6fb4,0 9px 0 rgba(2,10,30,.
 .cb{display:flex;gap:7px;align-items:center}
 /* desktop and tablet landscape */
 #game.desk{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:10px 22px;padding:8px 16px 12px}
-.desk .top,.desk .opps{grid-column:1/-1}.desk .opp{padding:9px 11px 11px;--w:var(--ow)}.desk .opp .av{--s:38px}.desk .opp .nm{font-size:15px}
+.desk .top,.desk .opps{grid-column:1/-1}.desk .opp{padding:9px 11px 11px;--w:var(--ow)}.desk .opp .av{--s:clamp(30px,calc(var(--ow)*.52),46px)}.desk .opp .nm{font-size:15px}
 .desk .left{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;min-width:0}.desk .left .prompt{font-size:20px;min-height:76px;max-width:380px}
 .desk .board{align-self:center}.desk .right{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;min-height:0;max-width:370px}
 .desk .mebar{padding:0 3px 8px}.desk .coach{align-items:flex-start;padding:13px 14px;border-radius:18px;min-height:104px}.desk .coach .tx{font-size:16px;line-height:1.32}.desk .coachbox{display:flex;flex-direction:column;gap:9px}.desk .cb .btn{flex:1}
-.desk .log{max-height:190px;background:rgba(5,18,46,.6);border-radius:16px;padding:8px}
+.desk .log{max-height:190px;flex:0 1 auto;background:rgba(5,18,46,.6);border-radius:16px;padding:8px}
+.desk .opp{width:calc(var(--ow)*4.24 + 22px);flex:none}
+/* rivals beside your grid: your cards get the full height */
+#game.desk.side{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto minmax(0,1fr)}
+.side .ctl{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.2vh,26px);min-width:0;min-height:0}.side .left{gap:clamp(8px,1.8vh,20px);flex:none}
+.side .left .prompt{font-size:clamp(17px,1.55vw,27px);min-height:2.5em;max-width:none}.side .right{width:100%;max-width:560px;align-self:center;justify-content:flex-start;flex:0 1 auto}.side .right .coachbox{flex:none}
+.side .coach{min-height:92px}.side .coach .tx{font-size:clamp(15px,1.2vw,20px)}.side .log{max-height:min(230px,26vh);min-height:72px}
+.side .opps:not(.shut){grid-column:auto;display:grid;grid-template-columns:repeat(var(--oc),auto);gap:9px;align-content:center;justify-content:center}.side .opp .nm{font-size:clamp(14px,1.15vw,19px)}
+.slim .opp .sum small{display:none}.desk.slim .opp .av{--s:28px}.desk.slim .opp .hd{gap:5px}.desk.slim .opp .nm{font-size:13px}
 /* phone portrait */
 #game.port{grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:6px;padding:4px 8px 8px}
 .port .opps{flex-wrap:wrap;gap:5px}.port .opp{flex:0 1 calc((100% - 5px*(var(--pr) - 1))/var(--pr));padding:4px 5px 5px;border-radius:11px;max-width:230px}.port .opp .hd{gap:4px;margin-bottom:3px}.port .opp .av{--s:21px}.port .opp .nm{font-size:12px}.port .opp .sum,.land .opp .sum{font-size:15px}
@@ -2871,8 +2879,14 @@ function fitTo(m) {
   const r = document.documentElement.style, cs = getComputedStyle($('app')), W = innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), k = V.n - 1, shut = (isCtrl() || S.tight) && !S.expand;
   let cw, ow = 40, tw, ch = 20, cf = 14, pr = 1, sw = 0; const set = (n, v) => r.setProperty(n, typeof v === 'number' ? v.toFixed(1) + 'px' : v);
   if (m === 'desk') {
-    ow = shut ? 0 : Math.min(((W - 32 - (k - 1) * 9) / k - 22) / 4.24, H * (k > 5 ? .05 : k > 2 ? .054 : .064), 84); const oh = shut ? 0 : ow * 4.36 + 66;
-    cw = Math.max(48, Math.min((H - 40 - oh - 78) / 4.62, W * .098, 170)); tw = Math.min(cw * 1.12, (W - 32 - cw * 4.5 - 44) / 2 / 3.4);
+    // try rivals beside your grid (1 to 3 columns) and in a strip on top, and keep whichever gives the biggest cards
+    const cwH = Math.min((H - 146) / 4.62, 240), Lm = Math.max(236, Math.min(W * .25, 480)); let best = null; const consider = o => { if (o.cw >= 40 && (shut || o.ow >= 26)) { o.sc = o.cw + o.ow * .8; if (!best || o.sc > best.sc) best = o; } };
+    if (shut) consider({ side: 1, c: 1, ow: 0, rw: 0, cw: Math.min(cwH, (W - 76 - Lm) / 4.55) });
+    else {
+      for (let c = 1; c <= Math.min(3, k); c++) { const r = Math.ceil(k / c); for (let o = Math.min(((H - 62 - (r - 1) * 9) / r - 76) / 4.36, 120); o >= 26; o -= 2) { const rw = c * (o * 4.24 + 24) + (c - 1) * 9, w = Math.min(cwH, (W - 76 - Lm - rw) / 4.55); consider({ side: 1, c, ow: Math.min(o, w * .82), rw, cw: w }); } }
+      const o = Math.min(((W - 32 - (k - 1) * 9) / k - 24) / 4.24, H * .06, 84); consider({ side: 0, c: k, ow: o, rw: 0, cw: Math.min((H - 156 - o * 4.36 - 76) / 4.62, (W - 76 - Lm * 2) / 4.55) });
+    }
+    best = best || { side: 0, c: k, ow: Math.min(30, ((W - 32 - (k - 1) * 9) / k - 24) / 4.24), rw: 0, cw: 44 }; S.slim = best.ow < 44; ow = best.ow; cw = best.cw; S.side = best.side; set('--oc', String(best.c)); const lw = best.side ? W - 76 - cw * 4.5 - (shut ? 0 : best.c * (ow * 4.24 + 24) + (best.c - 1) * 9) : (W - 76 - cw * 4.5) / 2; tw = Math.min(cw * 1.05, lw / 3.42, H * .19);
   } else if (m === 'port') {
     pr = k > 4 ? 4 : k > 3 ? 4 : Math.max(2, k); const rows = Math.ceil(k / pr), big = W >= 600; ch = big ? 34 : H < 620 ? 15 : rows > 1 ? 17 : k === 1 ? 21 : 20; cf = ch * .78; const oh = shut ? 0 : rows * (ch * 3 + (big ? 60 : 42)) + 4;
     const rest = H - 44 - oh - 38 - (SET.coach !== 'off' ? (big ? 76 : 62) : 46) - 58; cw = Math.max(34, Math.min((W - 18) / 4.55, rest / (4.62 + (rows > 1 ? 1.1 : 1.3)), 150)); tw = cw * (rows > 1 ? .78 : .92);
@@ -2944,9 +2958,9 @@ function renderGame() {
     const board = `<div class="board ${myTurn() ? 'cur' : ''}" style="--pc:${pc(me)}">${V.ender === me ? '<span class="flag">OUT!</span>' : ''}<div class="mebar">${avHTML(P, `data-av="${me}"`)}<span>${esc(P.name)}${V.opts.goal !== 'one' ? `<br><small class="note">total ${P.score}</small>` : ''}</span>${sumHTML(me)}</div><div class="grid">${gridHTML(me, 'me')}</div></div>`;
     const right = `<div class="right"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">⛄</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '↶<span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
     const opps = `<div class="opps ${ctrl && !S.expand ? 'shut' : ''}">${order.map(p => oppHTML(p, m)).join('')}</div>`;
-    h = m === 'land' ? `${top}${opps}<div class="mid">${left}${right}</div>${board}` : `${top}${opps}${left}${board}${right}`;
+    if (m === 'desk') h = S.side ? `${top}<div class="ctl">${left}${right}</div>${board}${opps}` : `${top}${opps}${left}${board}${right}`; else h = m === 'land' ? `${top}${opps}<div class="mid">${left}${right}</div>${board}` : `${top}${opps}${left}${board}${right}`;
   }
-  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${ctrl ? 'ctrl' : ''}">${h}</div>`;
+  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${m === 'desk' && S.side ? 'side' : ''} ${m === 'desk' && S.slim ? 'slim' : ''} ${ctrl ? 'ctrl' : ''}">${h}</div>`;
   const sk = V.seq + step() + S.sel; if (Nav.on && myTurn() && !S.modal && S.sk !== sk) Nav.key = null; S.sk = sk;
   Scene.sync(); Nav.refresh();
 }
