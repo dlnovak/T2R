@@ -13,6 +13,7 @@ Browser board games. Open `index.html` to pick a game.
 | Island Settlers | `island-settlers/` |
 | Strike Twelve | `strike-twelve/` |
 | Cool Dozen | `cool-dozen/` |
+| Hand and Foot | `hand-and-foot/` |
 
 ## Adding a game
 1. Put the game in its own folder with an `index.html`.
