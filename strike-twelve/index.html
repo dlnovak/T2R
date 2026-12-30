@@ -277,6 +277,36 @@ input.txt{width:100%;min-height:50px;border-radius:14px;padding:8px 14px;backgro
 .curtain .av{--s:110px}
 .res{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.res .av{--s:42px}.res .pts{font:400 25px var(--disp);color:var(--brass)}.res div{flex:1}
 .padg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.padg span{min-height:46px;border-radius:11px;background:rgba(0,0,0,.3);display:grid;place-items:center;font-weight:800;font-size:13px}.padg .ask{background:var(--brass);color:#40200a}.padg .got{box-shadow:inset 0 0 0 2px var(--ok)}.padg .dn{background:var(--ok);color:#10301b}
+
+/* the win */
+#modal.party{padding:0;background:radial-gradient(90% 70% at 50% 35%,#4a1d6dcc,#160824f2 75%)}#modal.party.good{background:radial-gradient(80% 60% at 50% 32%,#c4562fcc,#5b1f5ee6 45%,#150722f5 85%)}
+#modal.party #sheet{width:100%;max-width:none;height:100%;background:none;box-shadow:none;border-radius:0;padding:calc(12px + var(--st)) 16px calc(16px + var(--sb));display:flex}
+.tv #modal.party #sheet{width:100%}
+#modal.party~#spk,body:has(#modal.party) #spk{z-index:65}
+.win{margin:auto;width:min(480px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.wleft,.wright{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}.win .row{width:100%;margin-top:4px}
+.whero{position:relative;width:min(60vw,34vh,300px);aspect-ratio:1;margin-top:22px;display:grid;place-items:center}
+.wdial{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 26px #ffb84d99);animation:wzoom .7s cubic-bezier(.2,1.6,.4,1) both}@keyframes wzoom{from{transform:scale(0) rotate(-200deg)}}
+.wn{animation:wlit .35s calc(.45s + var(--i)*.07s) both;transform-origin:center;transform-box:fill-box}@keyframes wlit{from{transform:scale(0)}60%{transform:scale(1.5)}}
+.wrays{position:absolute;inset:-75%;background:repeating-conic-gradient(#ffdf8a66 0 8deg,transparent 8deg 22.5deg);-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:spin 26s linear infinite}
+.wavs{position:relative;display:flex}.wa{position:relative;display:grid;animation:wdrop .7s 1.15s cubic-bezier(.2,1.7,.4,1) both}.wa+.wa{margin-left:-18px}.wa .av{--s:min(27vw,15.5vh,136px)}.wa+.wa .av,.wa:has(+.wa) .av{--s:min(19vw,11vh,96px)}
+@keyframes wdrop{from{transform:scale(0)}}
+.good .wa{animation:wdrop .7s 1.15s cubic-bezier(.2,1.7,.4,1) both,wjig 1.3s 2s ease-in-out infinite}@keyframes wjig{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(-7%) rotate(5deg)}}
+.crown{position:absolute;z-index:3;left:50%;bottom:84%;width:74%;margin-left:-37%;filter:drop-shadow(0 4px 5px #0008);animation:wcrown .6s 1.7s cubic-bezier(.3,1.5,.5,1) both}@keyframes wcrown{from{transform:translateY(-60vh) rotate(-50deg)}}
+.wtitle{font-size:clamp(50px,min(17vw,11vh),120px);line-height:.95;color:#fff;text-shadow:0 .05em 0 #b9782a,0 .11em 0 #0007}.good .wtitle{color:#ffe08a}.wtitle.long{font-size:clamp(34px,min(10vw,8vh),84px)}.wtitle .w{display:inline-block;white-space:nowrap}.wtitle .w:only-child{white-space:normal}
+.wtitle b{display:inline-block;font-weight:400;animation:wlet .55s calc(1.3s + var(--i,0)*.06s) cubic-bezier(.2,1.8,.4,1) both}.good .wtitle b{animation:wlet .55s calc(1.3s + var(--i,0)*.06s) cubic-bezier(.2,1.8,.4,1) both,wwave 1.8s calc(2.6s + var(--i,0)*.09s) ease-in-out infinite}
+@keyframes wlet{from{transform:translateY(-120%) scale(.2) rotate(-30deg);opacity:0}}@keyframes wwave{0%,40%,100%{transform:none}20%{transform:translateY(-14%)}}
+.wpts{display:flex;align-items:baseline;justify-content:center;gap:10px;font-weight:800;font-size:18px;color:#f3dcea}.wpts b{font:400 clamp(46px,8.5vh,84px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}.wpts .pop{color:#ffe08a;animation:wpop .5s}@keyframes wpop{40%{transform:scale(1.5)}}.wpts b{display:inline-block}
+#sheet .wcheer{font-size:18px;font-weight:800;margin:0}
+.wribs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.wribs span{padding:8px 17px;border-radius:99px;font:400 18px var(--disp);color:#40200a;background:linear-gradient(#ffe79a,#f3b23e);box-shadow:0 4px 0 #a8661d,0 0 22px #ffcf6688;animation:wdrop .5s calc(2.3s + var(--i)*.25s) cubic-bezier(.2,1.7,.4,1) both}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.wp{display:flex;align-items:center;gap:8px;background:#160a28b5;border-radius:99px;padding:6px 15px 6px 8px;font-weight:800;transition:transform .2s,box-shadow .2s}.wp .av{--s:32px;box-shadow:0 0 0 2px #fff3}.wp b{font:400 21px var(--disp);color:#ffd77e;min-width:1.2em}.wp small{color:var(--dim)}.wp.pay{transform:scale(1.1);box-shadow:0 0 0 3px #ffcf66}
+.wp:has(.wbar){width:100%;border-radius:16px}.wp:has(.wbar) .wnm{width:76px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbar{flex:1;height:13px;border-radius:9px;background:#0006;overflow:hidden}.wbar i{display:block;height:100%;border-radius:9px;background:var(--pc);animation:wbar 1.4s 1.2s ease-out both}@keyframes wbar{from{width:0}}.many .wp:has(.wbar){padding:3px 13px 3px 7px}.many .wp:has(.wbar) .av{--s:26px}
+.tv .win{width:min(900px,90vw)}.tv .wpts,.tv #sheet .wcheer,.tv .wp{font-size:26px}.tv .wribs span{font-size:27px}.tv .wp b{font-size:31px}.tv .wp .av{--s:46px}.tv .wp:has(.wbar) .wnm{width:150px}
+@media(max-height:560px) and (min-width:560px){.win{flex-direction:row;width:min(820px,100%);gap:26px}.wleft,.wright{gap:9px}.whero{width:min(30vw,48vh);margin-top:26px}.wa .av{--s:22vh}.wa+.wa .av,.wa:has(+.wa) .av{--s:16vh}.wtitle,.wtitle.long{font-size:min(7vw,15vh)}.wpts b{font-size:44px}.win .row{margin-top:0}}
+.calm .win *{animation:none!important}
+#modal.party #sheet{overflow:hidden auto}#modal.party.good{background:radial-gradient(80% 60% at 50% 32%,#a8452fe8,#5b1f5ef2 45%,#150722fa 85%)}
+@media(max-height:680px) and (max-aspect-ratio:1/1){.whero{width:min(50vw,23vh);margin-top:16px}.wa .av{--s:10.5vh}.wa+.wa .av,.wa:has(+.wa) .av{--s:8vh}.win,.wleft,.wright{gap:8px}.wtitle{font-size:min(14vw,8.5vh)}.wtitle.long{font-size:min(9vw,6.5vh)}.wpts b{font-size:6.6vh}.wpts{font-size:15px}.wribs{gap:6px}.wribs span{font-size:14px;padding:5px 11px}.wrow{gap:5px}.many .wp:has(.wbar){padding:1px 12px 1px 6px;font-size:14px}.many .wp:has(.wbar) .av{--s:20px}.many .wp b{font-size:17px}.win .row .btn{flex:1 1 0;padding:7px 8px;font-size:17px;min-width:0}}
+@media(max-height:420px) and (min-width:560px){.whero{width:min(28vw,42vh);margin-top:20px}.wpts b{font-size:36px}.wribs span{font-size:15px;padding:5px 13px}.wleft,.wright{gap:7px}}
+.tv .whero{width:min(40vh,30vw)}.tv .wa .av{--s:18vh}.tv .wa+.wa .av,.tv .wa:has(+.wa) .av{--s:13vh}.tv .wtitle{font-size:13vh}.tv .wtitle.long{font-size:9vh}.tv .win .row .btn{font-size:28px;min-height:64px}
 </style></head><body>
 <div id="bg" aria-hidden="true"></div><div id="syms"></div><main id="app"></main><div id="fx" aria-hidden="true"></div>
 <div id="modal"><div id="sheet" role="dialog" aria-modal="true"></div></div><canvas id="conf" aria-hidden="true"></canvas><div id="toasts" role="status"></div>
@@ -2971,8 +3001,23 @@ function avHTML(p, extra = '', cls = '') { const c = COLORS[p.color] || COLORS[0
 /* ---------- sound, made in the browser ---------- */
 const Snd = {
   ctx: null, mt: null, step: 0,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; this.ctx = new A(); this.s = this.ctx.createGain(); this.m = this.ctx.createGain(); this.s.connect(this.ctx.destination); this.m.connect(this.ctx.destination); this.vol(); this.setMusic(); },
-  vol() { if (!this.ctx) return; this.s.gain.value = [0, .25, .55, 1][SET.sfx]; this.m.gain.value = [0, .12, .28, .5][SET.music]; },
+  /* iPhones mute web sound when the phone is on silent, unless the page says it is playing media */
+  route() {
+    const on = SET.silent !== false && (SET.sfx || SET.music);
+    if (navigator.audioSession) { try { navigator.audioSession.type = on ? 'playback' : 'ambient'; } catch (e) { } return; }
+    if (!/iP(hone|ad|od)/.test(navigator.userAgent)) return; // older iPhones: a silent looping track does the same job
+    if (!on) { if (this.hush) this.hush.pause(); return; }
+    if (!this.hush) { const n = 4000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, k) => { b[o + k] = c.charCodeAt(0); }); w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); this.hush = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); this.hush.loop = true; }
+    if (this.hush.paused) this.hush.play().catch(() => { });
+  },
+  init() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    if (this.ctx && (this.stale || this.ctx.state === 'closed')) { const o = this.ctx; this.ctx = null; try { o.close(); } catch (e) { } } // after an app switch a phone can keep a dead sound channel
+    this.stale = false; this.route();
+    if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume().catch(() => { }); return; }
+    this.ctx = new A(); this.s = this.ctx.createGain(); this.m = this.ctx.createGain(); this.s.connect(this.ctx.destination); this.m.connect(this.ctx.destination); if (this.ctx.state !== 'running') this.ctx.resume().catch(() => { }); this.vol(); this.setMusic();
+  },
+  vol() { if (!this.ctx) return; this.route(); this.s.gain.value = [0, .25, .55, 1][SET.sfx]; this.m.gain.value = [0, .12, .28, .5][SET.music]; },
   tone(f, d, type = 'sine', g = .3, at = 0, bus) { if (!this.ctx) return; const t = this.ctx.currentTime + at, o = this.ctx.createOscillator(), a = this.ctx.createGain(); o.type = type; o.frequency.value = f; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .008); a.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(a); a.connect(bus || this.s); o.start(t); o.stop(t + d + .05); },
   noise(d, f, g = .3, at = 0) { if (!this.ctx) return; const t = this.ctx.currentTime + at, n = this.ctx.sampleRate * d, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = this.ctx.createBufferSource(), q = this.ctx.createBiquadFilter(), a = this.ctx.createGain(); s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; a.gain.value = g; s.connect(q); q.connect(a); a.connect(this.s); s.start(t); },
   quiet() { return S.role === 'client' && S.lobby && S.lobby.tv; },
@@ -2982,7 +3027,8 @@ const Snd = {
       click: () => this.tone(900, .04, 'triangle', .1), draw: () => this.noise(.09, 2600, .35), card: () => { this.noise(.07, 1500, .5); this.tone(230 + x * 38, .16, 'triangle', .2); },
       disc: () => { this.noise(.1, 700, .5); this.tone(150, .12, 'triangle', .22); }, stock: () => [0, .08, .16].forEach((t, i) => this.tone([523, 659, 784][i], .25, 'triangle', .24, t)),
       strike: () => [0, .42].forEach(t => [220, 440, 554, 1108].forEach((f, i) => this.tone(f, 1.7 - i * .3, 'sine', .2 / (i + 1), t))), shuffle: () => { for (let i = 0; i < 9; i++) this.noise(.05, 2000 + i * 120, .28, i * .045); },
-      turn: () => { this.tone(660, .16, 'sine', .25); this.tone(990, .3, 'sine', .25, .13); }, bad: () => this.tone(150, .2, 'sawtooth', .1), win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => this.tone(f, .4, 'triangle', .26, i * .13))
+      turn: () => { this.tone(660, .16, 'sine', .25); this.tone(990, .3, 'sine', .25, .13); }, bad: () => this.tone(150, .2, 'sawtooth', .1), win: () => { [[392, 0], [392, .15], [392, .3], [523, .45], [659, .75], [784, 1.05], [659, 1.35], [784, 1.5]].forEach(([f, t], i) => { this.tone(f, i === 7 ? 1.5 : .3, 'triangle', .26, t); this.tone(f / 2, i === 7 ? 1.5 : .3, 'sawtooth', .05, t); }); [523, 659, 1047, 1319].forEach(f => this.tone(f, 1.8, 'triangle', .13, 1.5)); },
+      lose: () => [392, 349, 330, 262].forEach((f, i) => this.tone(f, .5, 'triangle', .2, i * .2)), tick: () => this.tone(700 + x * 9, .05, 'triangle', .13), total: () => [659, 988, 1319].forEach((f, i) => this.tone(f, .7, 'sine', .22, i * .07)), pop: () => { this.noise(.35, 420, .5); this.tone(90, .3, 'sine', .3); }
     }[k] || (() => { }))();
   },
   setMusic() { clearInterval(this.mt); this.mt = null; if (!this.ctx || !SET.music) return; const sc = [220, 261.6, 293.7, 329.6, 392, 440, 523.3]; this.mt = setInterval(() => { if (document.hidden) return; const s = this.step++; this.tone(s % 2 ? 1500 : 1900, .025, 'square', .05, 0, this.m); if (s % 8 === 0) [110, 165].forEach(f => this.tone(f * (s % 32 < 16 ? 1 : .891), 3.4, 'sine', .3, 0, this.m)); if (Math.random() < .42) this.tone(sc[Math.floor(Math.random() * 7)], 1.3, 'triangle', .16, 0, this.m); }, 500); }
@@ -3008,8 +3054,8 @@ const FI = '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9
 const fullIc = () => Full.app() ? '' : `<button class="ic f" data-act="full" data-fk="full" aria-label="Full screen">${FI}</button>`;
 const fullBtn = () => Full.app() ? '' : btn('full', `${FI} <span class="fl">${Full.el() ? 'Exit full screen' : 'Full screen'}</span>`, 'alt');
 const homeBtn = (cls = 'alt sm') => btn('home', '🏠 Game Table', cls);
-function modal(html, name) { S.modal = name || 'm'; $('sheet').innerHTML = html; $('modal').classList.add('on'); $('sheet').scrollTop = 0; Nav.enter(); }
-function closeModal() { S.modal = null; PAD.setup = null; $('modal').classList.remove('on'); $('sheet').innerHTML = ''; Nav.enter(); if (S.after) { const f = S.after; S.after = null; f(); } }
+function modal(html, name) { $('modal').classList.remove('party', 'good'); S.modal = name || 'm'; $('sheet').innerHTML = html; $('modal').classList.add('on'); $('sheet').scrollTop = 0; Nav.enter(); }
+function closeModal() { S.modal = null; PAD.setup = null; $('modal').classList.remove('on', 'party', 'good'); $('sheet').innerHTML = ''; Nav.enter(); if (S.after) { const f = S.after; S.after = null; f(); } }
 const shead = t => `<div class="shead"><h2>${t}</h2>${btn('close', '✕', 'alt sm')}</div>`;
 
 /* ---------- screens ---------- */
@@ -3247,7 +3293,7 @@ async function animate(view, evs, rush) {
       await Promise.all(js);
     }
     else if (e.k === 'turn') { S.chain = 0; react(e.p, 'bounce'); if (e.p === V.me && !S.curtain && (S.role === 'client' || V.players.filter(p => p.kind === 'human').length < 2 || S.role === 'host')) { Snd.play('turn'); if (S.role === 'client' && navigator.vibrate) try { navigator.vibrate(120); } catch (x) { } } }
-    else if (e.k === 'win') { Snd.play('win'); V.players.forEach((_, i) => react(i, e.win.includes(i) ? 'cheer' : 'slump')); confetti(); Scene.strike(); if (!calm()) for (let i = 0; i < 7; i++) setTimeout(() => Scene.burst(innerWidth * (.12 + Math.random() * .76), innerHeight * (.12 + Math.random() * .35), COLORS[i % 6].c, 55, 2), i * 330); await wait(900); }
+    else if (e.k === 'win') { const mine = V.me < 0 || passyView() || e.win.includes(V.me); Snd.play(mine ? 'win' : 'lose'); V.players.forEach((_, i) => react(i, e.win.includes(i) ? 'cheer' : 'slump')); Scene.strike(); if (mine) confetti(); await wait(mine ? 1100 : 700); }
   }
   done();
 }
@@ -3302,18 +3348,40 @@ function quick() { // shortcut: play the selected or focused card on the best pi
 function wake() { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { S.lock = l; }).catch(() => { }); }
 
 /* ---------- results ---------- */
+const CROWN = '<svg class="crown" viewBox="0 0 120 84" aria-hidden="true"><path d="M10 70 4 20l28 22L60 4l28 38 28-22-6 50Z" fill="#ffd257" stroke="#a9651a" stroke-width="5" stroke-linejoin="round"/><rect x="9" y="66" width="102" height="13" rx="5" fill="#ffe79a" stroke="#a9651a" stroke-width="4"/><circle cx="60" cy="49" r="7" fill="#ff5f7a"/><circle cx="31" cy="54" r="5" fill="#4db8ff"/><circle cx="89" cy="54" r="5" fill="#94df52"/></svg>';
+const winDial = () => `<svg class="wdial" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="#2a1240" stroke="#f3bd5c" stroke-width="10"/><circle cx="150" cy="150" r="99" fill="none" stroke="#f3bd5c55" stroke-width="3"/>${Array.from({ length: 12 }, (_, i) => { const n = i + 1, a = n * Math.PI / 6; return `<g class="wn" style="--i:${i}"><circle cx="${150 + Math.sin(a) * 119}" cy="${150 - Math.cos(a) * 119}" r="17" fill="${HUES[n]}"/><text x="${150 + Math.sin(a) * 119}" y="${157 - Math.cos(a) * 119}" text-anchor="middle" font-family="'Lilita One',sans-serif" font-size="19" fill="#fff">${n}</text></g>`; }).join('')}</svg>`;
+let party = 0;
 function showResults() {
-  const R = V.res, ord = V.players.map((_, i) => i).sort((a, b) => (V.opts.match === '500' ? V.players[b].score - V.players[a].score : 0) || (R.win.includes(b) - R.win.includes(a)) || V.players[a].stock.n - V.players[b].stock.n);
-  const w = R.win.map(i => esc(V.players[i].name)).join(' and '), more = !R.matchOver, lead = isHost() || (S.lobby && S.lobby.leader);
-  let recap = ''; if (V.me >= 0 || S.role === 'tv') {
-    const hi = V.players.map((p, i) => [p.st.best, i]).sort((a, b) => b[0] - a[0])[0], st = V.players.map((p, i) => [p.st.strikes, i]).sort((a, b) => b[0] - a[0])[0];
-    recap = `<h3>How it went</h3><ul><li>Best turn: ${esc(V.players[hi[1]].name)} cleared ${hi[0]} stock card${hi[0] === 1 ? '' : 's'} in one go.</li><li>Clock ringer: ${esc(V.players[st[1]].name)} finished ${st[0]} pile${st[0] === 1 ? '' : 's'}.</li></ul>`;
-    if (V.me >= 0 && !passyView()) { const m = V.players[V.me].st, t = []; if (m.missed) t.push(`You ended ${m.missed} turn${m.missed > 1 ? 's' : ''} with a stock card still playable. Check your stockpile before discarding.`); if (m.wildsTossed) t.push('You discarded a wild. Keep them to bridge the gap to a stock card.'); if (m.refills < 2) t.push('Try to play all five hand cards when you can. You draw five more in the same turn.'); if (m.dry > m.turns * .6) t.push('Many turns had no stock play. Keep discards counting down (9, 8, 7) so they play back as a run.'); if (!t.length) t.push('Sharp play all round. Try a harder computer or a longer match.'); recap += `<h3>For next time</h3><ul>${t.slice(0, 2).map(x => `<li>${x}</li>`).join('')}</ul>`; }
+  const R = V.res, pub = V.me < 0 || passyView(), mine = !pub && R.win.includes(V.me), good = mine || pub, more = !R.matchOver, match = V.opts.match === '500', lead = isHost() || (S.lobby && S.lobby.leader), names = R.win.map(i => esc(V.players[i].name)).join(' & ');
+  const ord = V.players.map((_, i) => i).sort((a, b) => (match ? V.players[b].score - V.players[a].score : 0) || (R.win.includes(b) - R.win.includes(a)) || V.players[a].stock.n - V.players[b].stock.n);
+  // wins, streaks and records are kept on this device and counted once per game
+  const rec = Object.assign({ wins: 0, streak: 0, best: 0 }, store.get('rec', {})), id = [V.round, V.turnNo, R.pts, V.players.map(p => p.name + p.stock.n)].join(), ribs = S.ribs && S.counted === id ? S.ribs : [];
+  if (!pub && S.counted !== id) {
+    S.counted = id; if (mine) { if (rec.best && R.pts > rec.best) ribs.push(`⭐ New record: ${R.pts} points`); rec.best = Math.max(rec.best, R.pts); }
+    if (R.matchOver) { if (mine) { rec.wins++; rec.streak++; if (rec.wins === 1) ribs.push('🎉 Your first win!'); else if (rec.streak > 1) ribs.push(`🔥 ${rec.streak} wins in a row`); else ribs.push(`🏆 ${rec.wins} wins`); } else rec.streak = 0; }
+    store.set('rec', rec); S.ribs = ribs;
   }
-  modal(`<div class="cen"><h2>${R.win.includes(V.me) && !passyView() ? 'You win' : `${w} win${R.win.length > 1 ? '' : 's'}`}${more ? ' the round' : V.opts.match === '500' ? ' the match' : ''}!</h2><p class="note">25 for winning + 5 × ${R.left} cards left in other stockpiles = <b>${R.pts} points</b></p></div>
-  ${ord.map(i => { const P = V.players[i]; return `<div class="res">${avHTML(P, '', R.win.includes(i) ? 'cheer' : '')}<div><b>${esc(P.name)}</b><br><span class="note">${P.stock.n ? `${P.stock.n} stock left` : 'Stockpile empty'}</span></div><span class="pts">${P.score}</span></div>`; }).join('')}${recap}
-  <div class="row">${lead ? btn('again', more ? 'Next round' : 'Play again') : '<p class="note">Waiting for the host to deal again…</p>'}${homeBtn('alt')}</div>`, 'results');
+  const title = mine ? 'You win!' : `${names} win${R.win.length > 1 ? '' : 's'}!`, left = V.me >= 0 ? V.players[V.me].stock.n : 0;
+  const sub = more ? 'Round won' : match ? 'Match won' : '', cheer = good ? '' : left <= 5 ? `So close! Only ${left} card${left === 1 ? '' : 's'} to go.` : 'Get them back in the rematch!';
+  let li = 0; const word = title.split(' ').map(w => `<span class="w">${[...w.replace(/&amp;/g, '&')].map(c => `<b style="--i:${li++}">${esc(c)}</b>`).join('')}</span>`).join(' ');
+  modal(`<div class="win ${good ? 'good' : ''}"><div class="wleft"><div class="whero">${good ? '<div class="wrays"></div>' : ''}${winDial()}<div class="wavs">${R.win.map(i => `<span class="wa">${CROWN}${avHTML(V.players[i])}</span>`).join('')}</div></div><h2 class="wtitle ${li > 16 ? 'long' : ''}" aria-label="${title}">${title.includes('&') ? `<span class="w"><b>${title}</b></span>` : word}</h2></div>
+  <div class="wright"><div class="wpts"><b id="wnum">${R.pts}</b><span>points${sub ? ` · ${sub}` : ''}</span></div>${cheer ? `<p class="wcheer">${cheer}</p>` : ''}${ribs.length ? `<div class="wribs">${ribs.map((r, i) => `<span style="--i:${i}">${r}</span>`).join('')}</div>` : ''}
+  <div class="wrow ${V.n > 4 ? 'many' : ''}">${ord.filter(i => match || !R.win.includes(i)).map(i => { const P = V.players[i]; return `<div class="wp">${avHTML(P)}<span class="wnm">${esc(P.name)}</span>${match ? `<span class="wbar"><i style="width:${Math.min(100, P.score / GOAL * 100)}%;--pc:${pc(i)}"></i></span><b>${P.score}</b>` : `<b data-left="${R.win.includes(i) ? 0 : P.stock.n}">${P.stock.n}</b><small>left</small>`}</div>`; }).join('')}</div>
+  <div class="row">${lead ? btn('again', more ? 'Next round' : good ? 'Play again' : 'Rematch') : '<p class="note">Waiting for the host to deal again…</p>'}${homeBtn('alt')}</div></div></div>`, 'results');
+  $('modal').classList.add('party'); $('modal').classList.toggle('good', good); celebrate(R, good);
 }
+async function celebrate(R, good) {
+  const me = ++party, on = () => party === me && S.modal === 'results', num = $('wnum'); if (calm()) return;
+  if (good) (async () => { await wait(500); for (let i = 0; i < 16 && on(); i++) { firework(innerWidth * (.1 + Math.random() * .8), innerHeight * (.08 + Math.random() * .4)); await wait(i < 5 ? 330 : 750 + Math.random() * 500); } })();
+  // count the score up while the leftover stock cards count down
+  const els = [...document.querySelectorAll('.wrow [data-left]')].filter(e => +e.dataset.left), all = Math.max(1, R.left); els.forEach(e => { e.textContent = e.dataset.left; });
+  num.textContent = 0; await wait(850); if (!on()) return; num.textContent = 25; Snd.play('tick', 1); await wait(350);
+  const step = Math.max(1, Math.ceil(all / 34)), gap = Math.min(110, 1900 / (all / step)); let done = 0;
+  for (const e of els.length ? els : [null]) { let n = e ? +e.dataset.left : R.left; if (e) e.parentNode.classList.add('pay'); while (n > 0) { const k = Math.min(step, n); n -= k; done += k; if (!on()) return; if (e) e.textContent = n; num.textContent = 25 + done * 5; Snd.play('tick', done / all * 60); await wait(gap); } if (e) e.parentNode.classList.remove('pay'); }
+  if (!on()) return; num.textContent = R.pts; els.forEach(e => { e.textContent = e.dataset.left; }); num.classList.add('pop'); Snd.play('total'); const b = num.getBoundingClientRect(); if (good) Scene.burst(b.left + b.width / 2, b.top + b.height / 2, '#ffcf5c', 60, 1.7);
+}
+function firework(x, y) { const c = COLORS[Math.floor(Math.random() * 6)].c; Scene.burst(x, y, c, 46, 1.6); Scene.burst(x, y, '#fff3cf', 14, .8); Snd.play('pop'); }
+addEventListener('pointerdown', e => { if (S.modal === 'results' && $('modal').classList.contains('good') && !e.target.closest('button') && !calm()) { Snd.init(); firework(e.clientX, e.clientY); } });
 const passyView = () => S.mode === 'pass' && V.players.filter(p => p.kind === 'human').length > 1;
 function again() { closeModal(); S.undo = []; S.fb = S.lesson = null; S.curtain = false; const ev = nextRound(G); if (S.mode === 'pass') { S.viewer = nextHuman(G.cur); S.curtain = passy() && !S.opts.open && G.players[G.cur].kind === 'human'; } cast(ev); }
 
@@ -3402,7 +3470,7 @@ const ACT = {
   rmSeat(d) { const s = S.seats[d.i]; if (!s) return; if (s.conn) s.conn.send({ t: 'kick' }); if (S.seats.length > 2 || S.mode === 'online' || S.mode === 'tv') S.seats.splice(d.i, 1); else toast('A game needs at least 2 players'); changed(); },
   diff(d) { const s = S.seats[d.i]; s.diff = { easy: 'medium', medium: 'hard', hard: 'easy' }[s.diff]; changed(); },
   opt(d) { S.opts[d.k] = d.v === 'true' ? true : d.v === 'false' ? false : d.v; changed(); },
-  set(d) { SET[d.k] = isNaN(+d.v) ? d.v : +d.v; saveSet(); Snd.init(); Snd.play('click'); if (S.modal === 'settings') ACT.settings(); render(); },
+  set(d) { SET[d.k] = d.v === 'true' ? true : d.v === 'false' ? false : isNaN(+d.v) ? d.v : +d.v; saveSet(); Snd.init(); Snd.play(d.k === 'sfx' || d.k === 'silent' ? 'turn' : 'click'); if (S.modal === 'settings') ACT.settings(); render(); },
   share() { const u = link(); if (navigator.share) navigator.share({ title: 'Strike Twelve', text: `Join my game! Room ${S.code}`, url: u }).catch(() => { }); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast('Link copied'), () => toast(u)); else toast(u); },
   resume() { const s = store.get('save'); if (!s) return; G = s.G; S.seats = s.seats; S.mode = s.mode; S.opts = s.opts; S.viewer = s.viewer; S.role = 'local'; S.undo = []; S.fb = S.lesson = null; S.curtain = passy() && !S.opts.open; V = null; pushView(localView()); },
   me() { S.edit = null; editor(ME); }, editSeat(d) { S.edit = +d.i; editor(S.seats[d.i]); },
@@ -3411,12 +3479,12 @@ const ACT = {
   close() { closeModal(); }, rules() { modal(rulesHTML(), 'rules'); },
   menu() { modal(`${shead('Menu')}<div class="mlist">${btn('close', '▶ Back to the game')}${btn('rules', '📖 How to play', 'alt')}${btn('log', S.lay === 'desk' ? (SET.log ? '📜 Hide recent moves' : '📜 Show recent moves') : '📜 Recent moves', 'alt')}${fullBtn()}${btn('settings', '⚙️ Settings', 'alt')}${btn('pads', '🎮 Controllers', 'alt')}${S.role === 'local' ? btn('quit', '↩ Start screen', 'alt') : ''}${homeBtn('alt')}</div>${S.code ? `<p class="note cen">Room code <b style="color:var(--brass);font-size:22px">${esc(S.code)}</b></p>` : ''}`, 'menu'); },
   settings() {
-    const y = $('sheet').scrollTop; modal(`${shead('Settings')}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="opt"><b>Sound effects</b>${seg('sfx', SET.sfx, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Music</b>${seg('music', SET.music, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Speed</b>${seg('speed', SET.speed, [['normal', 'Normal'], ['fast', 'Fast']], 'set')}</div><div class="opt"><b>Animation</b>${seg('motion', SET.motion, [['auto', 'Auto'], ['on', 'Full'], ['off', 'Reduced']], 'set')}</div><div class="opt"><b>Screen view</b>${seg('view', SET.view, [['auto', 'Auto'], ['table', 'Table'], ['phone', 'Hand only'], ['board', 'Board']], 'set')}</div><div class="row">${btn('pads', '🎮 Controllers', 'alt')}${btn('close', 'Done')}</div>`, 'settings'); $('sheet').scrollTop = y;
+    const y = $('sheet').scrollTop; modal(`${shead('Settings')}<div class="opt"><b>Coach</b>${seg('coach', SET.coach, [['off', 'Off'], ['hints', 'Hints'], ['coach', 'Coach']], 'set')}</div><div class="opt"><b>Sound effects</b>${seg('sfx', SET.sfx, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div><div class="opt"><b>Music</b>${seg('music', SET.music, [[0, 'Off'], [1, 'Low'], [2, 'Mid'], [3, 'High']], 'set')}</div>${navigator.audioSession || /iP(hone|ad|od)/.test(navigator.userAgent) ? `<div class="opt"><b>Sound in silent mode</b>${seg('silent', SET.silent !== false, [[true, 'On'], [false, 'Off']], 'set')}</div>` : ''}<div class="opt"><b>Speed</b>${seg('speed', SET.speed, [['normal', 'Normal'], ['fast', 'Fast']], 'set')}</div><div class="opt"><b>Animation</b>${seg('motion', SET.motion, [['auto', 'Auto'], ['on', 'Full'], ['off', 'Reduced']], 'set')}</div><div class="opt"><b>Screen view</b>${seg('view', SET.view, [['auto', 'Auto'], ['table', 'Table'], ['phone', 'Hand only'], ['board', 'Board']], 'set')}</div><div class="row">${btn('pads', '🎮 Controllers', 'alt')}${btn('close', 'Done')}</div>`, 'settings'); $('sheet').scrollTop = y;
   },
   home() { if (S.screen === 'game' && V && V.phase === 'play') modal(`<h2>Leave this game?</h2><p>${S.role === 'client' ? 'A computer will take over your seat. You can rejoin with the same code on this device.' : S.role === 'local' ? 'Your game is saved on this device, so you can continue it later.' : 'You are hosting, so leaving ends the game for everyone.'}</p><div class="row">${btn('close', 'Keep playing')}${btn('goHome', '🏠 Game Table', 'alt')}</div>`, 'leave'); else ACT.goHome(); },
   goHome() { if (S.role !== 'local') leaveAll(); setTimeout(() => { location.href = '../'; }, S.role === 'local' ? 0 : 200); },
   quit() { closeModal(); clearTimeout(botT); G = null; V = null; Q.items = []; S.curtain = false; show('start'); },
-  again() { if (isHost()) again(); else Net.send({ t: 'again' }); }, mute() { SET.sfx = SET.sfx ? 0 : 2; Snd.init(); saveSet(); render(); }, expand() { S.expand = !S.expand; render(); },
+  again() { if (isHost()) again(); else Net.send({ t: 'again' }); }, mute() { SET.sfx = SET.sfx ? 0 : 2; saveSet(); Snd.init(); Snd.play('turn'); render(); }, expand() { S.expand = !S.expand; render(); },
   curtain() { S.curtain = false; pushView(localView()); Snd.play('turn'); },
   src(d) { const s = { from: d.from, i: +d.i, o: +d.o }; if (!V.players[V.me].hand) return; if (S.sel && S.sel.from === s.from && S.sel.i === s.i && S.sel.o === s.o) { if (myTurn() && [0, 1, 2, 3].some(q => canPlayOn(selCard(), q))) return quick(); S.sel = null; return render(); } if (!srcCard(V, V.me, s)) { S.sel = null; return render(); } S.sel = s; Snd.play('click'); render(); if (Nav.on && myTurn()) Nav.toTarget(); },
   disc(d) { if (S.sel && S.sel.from === 'hand' && +d.o === V.me) { if (!myTurn()) return toast("It isn't your turn yet"); return userAct({ t: 'discard', i: S.sel.i, pile: +d.i }); } ACT.src(d); },
@@ -3524,6 +3592,9 @@ addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) dr
 addEventListener('touchend', e => { if (!e.touches.length && drag) setTimeout(() => { if (drag) { if (drag.g) drop(drag.x + drag.dx, drag.y + drag.dy); else drag = null; } }, 60); }, { passive: true });
 addEventListener('touchcancel', () => dragOver(), { passive: true }); addEventListener('blur', () => dragOver()); document.addEventListener('visibilitychange', () => { if (document.hidden) dragOver(); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'INPUT') return; render(); }, 120); });
+// phones only unlock sound when the finger lifts
+['touchend', 'click', 'keydown'].forEach(n => addEventListener(n, () => { if (!Snd.ctx || Snd.stale || Snd.ctx.state !== 'running') Snd.init(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Snd.stale = true; if (Snd.hush) Snd.hush.pause(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (S.screen === 'game') wake(); if (S.role === 'client' && Net.conn && Date.now() - Net.beat > 7000) Net.redial(); });
 addEventListener('beforeunload', () => { if (S.role === 'client' && Net.peer) try { Net.peer.destroy(); } catch (e) { } });
 
