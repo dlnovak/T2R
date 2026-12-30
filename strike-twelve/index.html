@@ -108,7 +108,7 @@ input.txt{width:100%;min-height:50px;border-radius:14px;padding:8px 14px;backgro
 .pile{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;width:var(--w,var(--cw));flex:none}
 .pile>.card,.pile>.slot{position:absolute;left:0}
 .pile>.base{position:relative}
-.cnt{position:absolute;z-index:3;left:50%;bottom:-9px;transform:translateX(-50%);background:#1d0c20;color:var(--ink);font:900 13px/1 var(--body);border-radius:99px;padding:5px 9px;white-space:nowrap;box-shadow:0 0 0 2px var(--gc,rgba(255,244,228,.35))}
+.cnt{font-style:normal;position:absolute;z-index:3;left:50%;bottom:-9px;transform:translateX(-50%);background:#1d0c20;color:var(--ink);font:900 13px/1 var(--body);border-radius:99px;padding:5px 9px;white-space:nowrap;box-shadow:0 0 0 2px var(--gc,rgba(255,244,228,.35))}
 .lit>.card:last-of-type,.lit>.slot,.card.lit,.slot.lit{box-shadow:0 0 0 4px #ffe9b0,0 0 22px 5px var(--brass);animation:lit 1s infinite alternate}
 @keyframes lit{to{box-shadow:0 0 0 4px #fff,0 0 30px 10px var(--brass)}}
 .calm .lit>.card,.calm .lit>.slot{animation:none}
@@ -3110,7 +3110,7 @@ function isRec(from, o, i) { const r = showRec() && !S.sel && advFor(); if (!r |
 function recDst(kind, q) { const r = showRec() && advFor(); if (!r || !S.sel || r.a.pile !== q) return ''; const a = r.a, same = a.t === 'discard' ? S.sel.from === 'hand' && S.sel.i === a.i : S.sel.from === a.from && (a.from === 'stock' || S.sel.i === a.i); return same && (a.t === 'discard') === (kind === 'disc') ? 'rec' : ''; }
 function stockHTML(p, active, small) {
   const P = V.players[p], sel = S.sel && S.sel.from === 'stock' && S.sel.o === p; const inner = P.stock.top ? cardHTML(P.stock.top, 'own base', `--gc:${pc(p)};${thick(P.stock.n)}`) : '<span class="slot base"><span class="ph">✓</span></span>';
-  const c = `${inner}<span class="cnt" style="--gc:${pc(p)}">${small ? '' : 'Stock '}<b>${P.stock.n}</b></span>`;
+  const c = `${inner}<em class="cnt" style="--gc:${pc(p)}">${small ? '' : 'Stock '}<b>${P.stock.n}</b></em>`;
   return active ? `<button class="pile stk f ${P.stock.n && P.stock.n <= 3 ? 'few' : ''} ${sel ? 'sel' : ''} ${isRec('stock', p, 0)}" data-loc="s${p}" data-act="src" data-src data-from="stock" data-o="${p}" data-i="0" data-fk="s${p}" aria-label="Stockpile ${P.stock.top ? name(P.stock.top) : ''}">${c}</button>` : `<span class="pile stk ${P.stock.n && P.stock.n <= 3 ? 'few' : ''}" data-loc="s${p}">${c}</span>`;
 }
 const name = c => c.v ? String(c.v) : 'wild';
@@ -3119,7 +3119,7 @@ function discHTML(p, j, active, own, fan) {
   const f = fan ? (innerHeight < 500 ? .17 : .26) : 0;
   const cards = shown.length ? shown.map((c, k) => { const top = k === shown.length - 1, [lc, ls] = top ? lastAttr(`d${p}-${j}`, c) : ['', '']; return cardHTML(c, `own ${k ? '' : 'base'} ${lc}`, `--gc:${pc(p)};${ls};${k ? `top:calc(var(--w,var(--cw))*${(k * f).toFixed(2)})` : ''}`); }).join('') : `<span class="slot base"><span class="ph">${fan ? '↓' : ''}</span></span>`;
   const h = fan ? `style="height:calc(var(--cw)*${(1.44 + f * 3).toFixed(2)})"` : '';
-  const cnt = d.length > shown.length && fan ? `<span class="cnt" style="top:-7px;bottom:auto;font-size:11px;padding:3px 7px">${d.length}</span>` : '';
+  const cnt = d.length > shown.length && fan ? `<em class="cnt" style="top:-7px;bottom:auto;font-size:11px;padding:3px 7px">${d.length}</em>` : '';
   return active ? `<button class="pile f ${tgt ? 'lit' : ''} ${sel ? 'sel' : ''} ${isRec('disc', p, j)} ${recDst('disc', j)}" ${h} data-loc="d${p}-${j}" data-act="disc" data-src data-dst="disc" data-from="disc" data-o="${p}" data-i="${j}" data-fk="d${p}-${j}" aria-label="Discard pile ${j + 1}">${cards}${cnt}</button>` : `<span class="pile" ${h} data-loc="d${p}-${j}">${cards}${cnt}</span>`;
 }
 const chipHTML = (p, j) => { const d = V.players[p].disc[j], c = d[d.length - 1], [lc, ls] = lastAttr(`d${p}-${j}`, c); return `<span class="chip ${c ? '' : 'e'} ${lc}" data-loc="d${p}-${j}" style="--h:${c ? (c.v ? HUES[c.v] : '#e09a2a') : ''};${ls}">${c ? c.v || '★' : ''}</span>`; };
@@ -3133,7 +3133,7 @@ function oppHTML(p, m) {
 }
 function tableHTML() {
   const sc = selCard();
-  return `<div class="table"><div class="bl dr"><span class="pile" data-loc="draw">${V.draw ? cardHTML(null, 'base', thick(V.draw)) : '<span class="slot base"><span class="ph">–</span></span>'}<span class="cnt">${V.draw}</span></span><span class="cap" style="margin-top:9px">Draw</span></div>${[0, 1, 2, 3].map(q => {
+  return `<div class="table"><div class="bl dr"><span class="pile" data-loc="draw">${V.draw ? cardHTML(null, 'base', thick(V.draw)) : '<span class="slot base"><span class="ph">–</span></span>'}<em class="cnt">${V.draw}</em></span><span class="cap" style="margin-top:9px">Draw</span></div>${[0, 1, 2, 3].map(q => {
     const b = V.build[q], n = b.length, lit = sc && canPlayOn(sc, q); const at = (k, base) => { const c = b[k], [lc, ls] = k === n - 1 ? lastAttr('b' + q, c) : ['', '']; return cardHTML(c, `own ${base ? 'base' : 'topc'} ${lc}`, `--gc:${pc(c.by)};${ls};${base ? '' : 'top:0;' + thick(n * 1.7)}`, k + 1); };
     const inner = n ? (n > 1 ? at(n - 2, true) : '<span class="slot base"></span>') + at(n - 1) : '<span class="slot base"><span class="ph">1</span></span>';
     return `<div class="bl"><button class="pile f ${n > 7 ? 'hot' : ''} ${lit ? 'lit' : ''} ${recDst('build', q)}" style="--heat:${((n - 7) / 4).toFixed(2)}" data-loc="b${q}" data-act="build" data-dst="build" data-i="${q}" data-fk="b${q}" aria-label="Building pile ${q + 1}, needs ${n + 1}">${inner}</button><span class="cap">needs <b>${n + 1}</b></span></div>`;
@@ -3161,7 +3161,7 @@ function renderGame() {
     const handH = hand ? hand.map((c, i) => `<button class="hc f ${S.sel && S.sel.from === 'hand' && S.sel.i === i ? 'sel' : ''} ${isRec('hand', me, i)}" style="--a:${i - (hand.length - 1) / 2}" data-loc="h${c.id}" data-act="src" data-src data-from="hand" data-i="${i}" data-o="${me}" data-fk="h${i}" aria-label="${name(c)}">${cardHTML(c)}</button>`).join('') : Array.from({ length: P.hn }, () => `<span class="hc">${cardHTML(null)}</span>`).join('');
     h = `${top}<div class="opps ${ctrl && !S.expand ? 'shut' : ''}">${order.map(p => oppHTML(p, m)).join('')}</div>${tableHTML()}<div class="prompt ${myTurn() ? 'mine' : ''}"><span>${promptText()}</span>${myTurn() && !hand.length ? btn('pass', 'Pass', 'sm') : ''}</div>
     <div class="minewrap">${mates_.map(p => `<div class="mate" style="margin-bottom:14px">${avHTML(V.players[p], '', '')}${stockHTML(p, live, true)}${[0, 1, 2, 3].map(j => discHTML(p, j, live)).join('')}</div>`).join('')}<div class="mine">${m === 'port' ? `<div class="grp a">${stockHTML(me, live)}${[0, 1, 2, 3].map(j => discHTML(me, j, live, true, true)).join('')}</div><div class="grp hand" data-loc="hb${me}">${handH}</div>` : `<div><div class="lbl">Your stockpile</div>${stockHTML(me, live)}</div><div><div class="lbl">Your hand</div><div class="grp hand" data-loc="hb${me}" style="min-width:calc(var(--cw)*5 + 28px)">${handH}</div></div><div><div class="lbl">Your discard piles</div><div class="grp">${[0, 1, 2, 3].map(j => discHTML(me, j, live, true, true)).join('')}</div></div>`}</div></div>
-    <div class="side"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">🕰️</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '↶<span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
+    <div class="side"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">🕰️</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3.5 9H14a6 6 0 0 1 0 12H9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
   }
   if (S.curtain) { const P = V.players[V.me]; h += `<div class="curtain">${avHTML(P)}<h2>Hand the device to ${esc(P.name)}</h2><p class="sub">Everyone else, look away.</p>${btn('curtain', `I'm ${esc(P.name)}`)}${homeBtn()}</div>`; }
   $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${ctrl ? 'ctrl' : ''} ${m === 'desk' && !SET.log ? 'open' : ''}">${h}</div>`;
@@ -3218,6 +3218,7 @@ async function fly(id, a, b, col, ms, trail = true) {
 }
 function react(p, cls) { document.querySelectorAll(`[data-av="${p}"], .banner .av`).forEach(e => { if (e.dataset.av == null && V.cur !== p) return; e.classList.remove('bounce', 'cheer', 'slump'); void e.offsetWidth; e.classList.add(cls); }); }
 async function animate(view, evs, rush) {
+  if (drag) { drag = null; justDragged = Date.now(); } DRAGS().forEach(e => e.remove());
   const before = S.screen === 'game' && V ? rects() : {}, first = !V || S.screen !== 'game';
   V = view; S.sel = null; if (evs.length) S.hint = false; if (first) { S.screen = 'game'; }
   renderGame(); if (!evs.length) return;
@@ -3444,7 +3445,7 @@ const Nav = {
   refresh() { document.querySelectorAll('.foc').forEach(e => e.classList.remove('foc')); Full.sync(); if (!this.on) return; let c = this.cur(); if (!c) { c = this.def(); if (c) this.key = c.dataset.fk; } if (c) c.classList.add('foc'); },
   def() { const L = this.els(); if (S.screen === 'game' && !S.modal && !S.curtain) return L.find(e => e.classList.contains('rec')) || L.find(e => e.dataset.from === 'stock') || L[0]; return L.find(e => e.classList.contains('btn') && !e.classList.contains('alt')) || L[0]; },
   enter() { this.key = null; this.refresh(); },
-  move(dx, dy) { this.use(true); const c = this.cur(); if (!c) return this.refresh(); const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let b = null, bs = 1e9; this.els().forEach(e => { if (e === c) return; const q = e.getBoundingClientRect(), ex = q.left + q.width / 2 - x, ey = q.top + q.height / 2 - y, a = ex * dx + ey * dy, gap = dx ? Math.max(0, Math.abs(ey) - (q.height + r.height) / 2) + Math.abs(ey) * .25 : Math.max(0, Math.abs(ex) - (q.width + r.width) / 2) + Math.abs(ex) * .25; if (a < 6) return; const s = a + gap * 2.6; if (s < bs) { bs = s; b = e; } }); if (b) { this.focus(b); Snd.play('click'); } },
+  move(dx, dy) { this.use(true); const c = this.cur(); if (!c) return this.refresh(); const r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let b = null, bs = 1e9; this.els().forEach(e => { if (e === c) return; const q = e.getBoundingClientRect(), ex = q.left + q.width / 2 - x, ey = q.top + q.height / 2 - y, a = ex * dx + ey * dy, gap = dx ? Math.max(0, Math.abs(ey) - (q.height + r.height) / 2) + Math.abs(ey) * .25 : Math.max(0, Math.abs(ex) - (q.width + r.width) / 2) + Math.abs(ex) * .25; if (a < 6) return; const s = a + gap * 2.6 + (dx && Math.abs(ey) > (q.height + r.height) * .4 ? 1e5 : 0); if (s < bs) { bs = s; b = e; } }); if (b) { this.focus(b); Snd.play('click'); } },
   ok() { this.use(true); const c = this.cur(); if (!c) return this.refresh(); if (c.tagName === 'INPUT') { c.focus(); return; } c.click(); },
   back() { if (S.modal) { if (S.modal !== 'results') closeModal(); } else if (S.sel) { S.sel = null; render(); } else if (S.screen === 'game') ACT.menu(); else if (S.screen !== 'start') ACT.back(); },
   group(d) { this.use(true); if (S.screen !== 'game' || S.modal || !V || V.me < 0) return; const G_ = [['h0'], ['s' + V.me], [`d${V.me}-0`], ['b0'], ['hint', 'menu']], k = this.key || ''; let i = k[0] === 'h' && k !== 'hint' ? 0 : k[0] === 's' ? 1 : k[0] === 'd' ? 2 : k[0] === 'b' ? 3 : 4; for (let n = 0; n < 5; n++) { i = (i + d + 5) % 5; const e = this.els().find(x => G_[i].includes(x.dataset.fk)); if (e) return this.focus(e); } },
@@ -3491,14 +3492,37 @@ addEventListener('gamepadconnected', () => { PAD.any = true; toast('🎮 Control
 /* ---------- pointer: taps and drags ---------- */
 let drag = null, justDragged = 0;
 addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (Date.now() - justDragged < 120) return; if (!el) { if (S.sel && !S.modal && e.target.closest('#game')) { S.sel = null; render(); } return; } if (el.disabled) return; Snd.init(); const a = el.dataset.act; if (el.classList.contains('btn') || el.classList.contains('pill')) Snd.play('click'); if (ACT[a]) ACT[a]({ ...el.dataset }); });
-addEventListener('pointerdown', e => { Nav.use(false); Snd.init(); const el = e.target.closest('[data-src]'); if (!el || S.modal || !myTurn() || Q.busy) return; const s = { from: el.dataset.from, i: +el.dataset.i, o: +el.dataset.o }, c = srcCard(V, V.me, s); if (!c) return; const k = el.querySelector('.card:last-of-type').getBoundingClientRect(); drag = { s, c, x: e.clientX, y: e.clientY, r: k, id: e.pointerId }; });
+const DRAGS = () => document.querySelectorAll('#fx .drag');
+function dragOver() { // always leaves the table clean, however the drag ended
+  const d = drag; drag = null; DRAGS().forEach(e => e.remove()); if (!d || !d.g) return null;
+  justDragged = Date.now(); S.sel = null; if (V && S.screen === 'game') renderGame(); return d;
+}
+addEventListener('pointerdown', e => {
+  if (drag && drag.g && !e.isPrimary) return; // a second finger never disturbs a drag
+  dragOver(); Nav.use(false); Snd.init(); const el = e.target.closest('[data-src]'); if (!el || !e.isPrimary || S.modal || !myTurn() || Q.busy) return;
+  const s = { from: el.dataset.from, i: +el.dataset.i, o: +el.dataset.o }, c = srcCard(V, V.me, s), k = el.querySelector('.card:last-of-type'); if (!c || !k) return;
+  drag = { s, c, el, k, x: e.clientX, y: e.clientY, r: k.getBoundingClientRect(), id: e.pointerId };
+});
 addEventListener('pointermove', e => {
-  if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (!drag.g) { if (Math.hypot(dx, dy) < 9) return; if (Q.busy || !myTurn()) { drag = null; return; } S.sel = drag.s; render(); drag.g = document.createElement('div'); drag.g.className = 'fly'; drag.g.style.cssText = `width:${drag.r.width}px;height:${drag.r.height}px;--gc:${pc(V.me)}`; drag.g.innerHTML = svgCard(face(drag.c)); $('fx').append(drag.g); }
+  if (!drag || e.pointerId !== drag.id) return; if (e.pointerType === 'mouse' && !e.buttons) return dragOver(); const dx = drag.dx = e.clientX - drag.x, dy = drag.dy = e.clientY - drag.y;
+  if (!drag.g) {
+    if (Math.hypot(dx, dy) < 9) return; if (Q.busy || !myTurn() || !drag.el.isConnected) { drag = null; return; }
+    // light up the targets in place: redrawing here would remove the card under the finger, and phones then lose track of the touch
+    S.sel = drag.s; document.querySelectorAll('.sel,.lit,.rec').forEach(x => x.classList.remove('sel', 'lit', 'rec')); drag.k.style.opacity = .3;
+    document.querySelectorAll('[data-dst]').forEach(t => { if (t.dataset.dst === 'build' ? canPlayOn(drag.c, +t.dataset.i) : drag.s.from === 'hand' && +t.dataset.o === V.me) t.classList.add('lit'); });
+    const g = drag.g = document.createElement('div'); g.className = 'fly drag'; g.style.cssText = `width:${drag.r.width}px;height:${drag.r.height}px;--gc:${pc(V.me)}`; g.innerHTML = svgCard(face(drag.c)); $('fx').append(g);
+  }
   drag.g.style.transform = `translate(${drag.r.left + dx}px,${drag.r.top + dy}px) scale(1.06) rotate(3deg)`;
 });
-function endDrag(e, ok) { const d = drag; drag = null; if (!d || !d.g) return; d.g.remove(); justDragged = Date.now(); S.sel = null; if (ok) { const pts = [[e.clientX, e.clientY], [d.r.left + d.r.width / 2 + e.clientX - d.x, d.r.top + d.r.height / 2 + e.clientY - d.y]]; for (const [x, y] of pts) { const u = document.elementFromPoint(x, y), t = u && u.closest('[data-dst]'); if (!t) continue; const p = +t.dataset.i; if (t.dataset.dst === 'build' && canPlayOn(d.c, p)) return userAct({ t: 'play', ...d.s, pile: p }); if (t.dataset.dst === 'disc' && d.s.from === 'hand' && +t.dataset.o === V.me) return userAct({ t: 'discard', i: d.s.i, pile: p }); } } render(); }
-addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) endDrag(e, true); }); addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) endDrag(e, false); });
+function drop(x, y) {
+  const d = dragOver(); if (!d) return; const pts = [[x, y], [d.r.left + d.r.width / 2 + x - d.x, d.r.top + d.r.height / 2 + y - d.y]];
+  for (const [a, b] of pts) { const u = document.elementFromPoint(a, b), t = u && u.closest('[data-dst]'); if (!t) continue; const p = +t.dataset.i; if (t.dataset.dst === 'build' && canPlayOn(d.c, p)) return userAct({ t: 'play', ...d.s, pile: p }); if (t.dataset.dst === 'disc' && d.s.from === 'hand' && +t.dataset.o === V.me) return userAct({ t: 'discard', i: d.s.i, pile: p }); }
+}
+addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) { if (drag.g) drop(e.clientX, e.clientY); else drag = null; } });
+addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) dragOver(); });
+// safety nets: if the phone never reports the release, or the app is left mid-drag, put the card back
+addEventListener('touchend', e => { if (!e.touches.length && drag) setTimeout(() => { if (drag) { if (drag.g) drop(drag.x + drag.dx, drag.y + drag.dy); else drag = null; } }, 60); }, { passive: true });
+addEventListener('touchcancel', () => dragOver(), { passive: true }); addEventListener('blur', () => dragOver()); document.addEventListener('visibilitychange', () => { if (document.hidden) dragOver(); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'INPUT') return; render(); }, 120); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (S.screen === 'game') wake(); if (S.role === 'client' && Net.conn && Date.now() - Net.beat > 7000) Net.redial(); });
 addEventListener('beforeunload', () => { if (S.role === 'client' && Net.peer) try { Net.peer.destroy(); } catch (e) { } });
