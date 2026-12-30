@@ -140,7 +140,7 @@ h1{color:#fff;text-shadow:0 2px 0 #9fdcff,0 5px 0 #2a6fb4,0 9px 0 rgba(2,10,30,.
 .opp.cur{animation:breathe 1.5s var(--t) ease-in-out infinite alternate}@keyframes breathe{from{box-shadow:inset 0 0 0 3px var(--pc),0 0 10px var(--pc)}to{box-shadow:inset 0 0 0 3px var(--pc),0 0 30px var(--pc)}}.calm .opp.cur{animation:none;box-shadow:inset 0 0 0 3px var(--pc),0 0 18px var(--pc)}
 .opp .hd{display:flex;align-items:center;gap:7px;margin-bottom:6px}.opp .nm{flex:1;min-width:0;font-weight:800;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opp .nm small{color:var(--dim);font-weight:700}
 .sum{font:400 21px/1 var(--disp);color:#ffe39a;text-align:right}.sum small{display:block;font:700 10px/1.1 var(--body);color:var(--dim)}
-.flag{position:absolute;right:-5px;top:-9px;z-index:4;background:#ff5a3c;color:#fff;font:400 13px/1 var(--disp);padding:5px 8px;border-radius:9px;transform:rotate(5deg);box-shadow:0 3px 8px #0009}
+.flag{flex:none;background:#ff5a3c;color:#fff;font:400 14px/1 var(--disp);padding:5px 8px;border-radius:9px;transform:rotate(-4deg);box-shadow:0 2px 6px #0007}
 .cell{display:grid;place-items:center;border-radius:5px;font:400 var(--cf)/1 var(--disp);height:var(--ch);color:#fff;background:var(--h);text-shadow:0 1px 2px #0009;min-width:0}
 .cell.h{background:linear-gradient(135deg,#2c62a8,#143a78);box-shadow:inset 0 0 0 1px #8fd0ff66;color:#bfe6ff88;font-size:calc(var(--cf)*.8)}.cell.x{background:rgba(255,255,255,.05)}
 .cell.lastm{box-shadow:0 0 0 2px #fff,0 0 9px 2px var(--gc)}
@@ -190,7 +190,7 @@ h1{color:#fff;text-shadow:0 2px 0 #9fdcff,0 5px 0 #2a6fb4,0 9px 0 rgba(2,10,30,.
 #game.land{grid-template-columns:var(--sw) minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:3px 9px;padding:3px 8px 5px}
 .land .top{grid-column:1/3}.land .top .ic{height:36px}.land .opps{grid-row:2;flex-wrap:wrap;gap:4px;align-content:flex-start}.land .opp{padding:3px 5px 4px;border-radius:9px;flex:0 0 calc((100% - 4px*(var(--pr) - 1))/var(--pr))}.land .opp .hd{gap:4px;margin-bottom:2px}.land .opp .av{--s:17px}.land .opp .nm{font-size:11px}
 .land .mid{grid-row:2;grid-column:2;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;min-width:0;gap:3px}.land .left{display:contents}.land .prompt{font-size:13.5px;order:1}.land .piles{order:0}.land .pl{gap:10px}.land .right{order:2;width:100%}
-.land .board{grid-row:1/3;grid-column:3;align-self:center}.land .coach{flex:1;padding:4px 8px}.land .coach .tx{font-size:12px;line-height:1.15;max-height:42px;overflow:hidden}.land .coach .face{display:none}.land .flag{font-size:10px;padding:3px 5px}
+.land .board{grid-row:1/3;grid-column:3;align-self:center}.land .coach{flex:1;padding:4px 8px}.land .coach .tx{font-size:12px;line-height:1.15;max-height:42px;overflow:hidden}.land .coach .face{display:none}
 .ctrl .opps.shut{display:none}
 /* TV */
 #game.tvm{grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.4vh;padding:1.4vh 1.6vw 1.8vh}.tvm .top .ttl{font-size:3.2vh}.tvm .ic{height:5vh;font-size:2.4vh;padding:0 1.4vh}
@@ -232,6 +232,10 @@ body:has(#modal.party) #spk{z-index:65}
 .fi{width:1.25em;height:1.25em;vertical-align:-.25em}
 .tv .win .row .btn{font-size:28px;min-height:64px}
 @media(max-height:560px) and (min-width:560px){#modal.party #sheet{overflow:hidden}.win .row .btn{flex:1 1 0;min-width:0;font-size:16px;padding:7px 6px;white-space:nowrap}}
+.mebar .flag{margin-left:auto}.mebar .flag+.sum{margin-left:0}
+.port .flag,.land .flag{font-size:11px;padding:3px 5px;border-radius:6px}.slim .opp .flag{font-size:11px;padding:3px 5px}.port .mebar .flag,.land .mebar .flag{font-size:13px}.crowd .isout .nm{display:none}.crowd .isout .sum{margin-left:auto}
+.port.crowd .opp .flag{font-size:10px;padding:3px;letter-spacing:-.2px}.port.crowd .isout .hd{gap:2px}
+@media(max-width:374px){.port.crowd .opp .flag{font-size:9px;padding:2px 3px}.port.crowd .isout .av{--s:18px}.port.crowd .isout .sum{font-size:14px}}
 
 </style></head><body>
 <div id="bg" aria-hidden="true"></div><div id="syms"></div><main id="app"></main><div id="fx" aria-hidden="true"></div>
@@ -2956,7 +2960,7 @@ function gridHTML(p, mode) {
 const sumHTML = p => `<span class="sum" data-sum="${p}">${nm(showing(V.players[p].grid))}<small>showing</small></span>`;
 function oppHTML(p, m) {
   const P = V.players[p], cur = V.cur === p && V.phase === 'play', big = m === 'desk' || m === 'tvm', tot = V.opts.goal !== 'one' ? `<small>${big ? 'total ' : ''}${P.score}</small>` : '';
-  return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}">${V.ender === p ? '<span class="flag">OUT!</span>' : ''}<div class="hd">${avHTML(P, `data-av="${p}"`)}<div class="nm">${esc(P.name)}${tot ? (big ? '<br>' : ' ') + tot : ''}</div>${sumHTML(p)}</div><div class="${big ? 'grid' : 'cells'}">${gridHTML(p, big ? 'view' : 'cell')}</div></div>`;
+  return `<div class="opp ${V.ender === p ? 'isout' : ''} ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd">${avHTML(P, `data-av="${p}"`)}<div class="nm">${esc(P.name)}${tot ? (big ? '<br>' : ' ') + tot : ''}</div>${V.ender === p ? '<span class="flag">OUT!</span>' : ''}${sumHTML(p)}</div><div class="${big ? 'grid' : 'cells'}">${gridHTML(p, big ? 'view' : 'cell')}</div></div>`;
 }
 function pilesHTML(live) {
   const st = live ? step() : null, d2 = V.disc.length > 1 ? V.disc[0] : null, d = topDisc(), h = V.held, by = V.players.findIndex((_, i) => isLast(i, 'disc'));
@@ -2988,12 +2992,12 @@ function renderGame() {
     h = one ? `${top}${mid}<div class="opps" style="align-items:center">${order.map(p => oppHTML(p, m)).join('')}</div>` : `${top}<div class="opps">${order.slice(0, half).map(p => oppHTML(p, m)).join('')}</div>${mid}<div class="opps">${order.slice(half).map(p => oppHTML(p, m)).join('')}</div>`;
   } else {
     const P = V.players[me], left = `<div class="left">${pilesHTML(true)}<div class="prompt ${myTurn() ? 'mine' : ''}"><span>${promptText()}</span></div></div>`;
-    const board = `<div class="board ${myTurn() ? 'cur' : ''}" style="--pc:${pc(me)}">${V.ender === me ? '<span class="flag">OUT!</span>' : ''}<div class="mebar">${avHTML(P, `data-av="${me}"`)}<span class="who"><span class="n">${esc(P.name)}</span>${V.opts.goal !== 'one' ? `<br><small class="note">total ${P.score}</small>` : ''}</span>${sumHTML(me)}</div><div class="grid">${gridHTML(me, 'me')}</div></div>`;
+    const board = `<div class="board ${myTurn() ? 'cur' : ''}" style="--pc:${pc(me)}"><div class="mebar">${avHTML(P, `data-av="${me}"`)}<span class="who"><span class="n">${esc(P.name)}</span>${V.opts.goal !== 'one' ? `<br><small class="note">total ${P.score}</small>` : ''}</span>${V.ender === me ? '<span class="flag">OUT!</span>' : ''}${sumHTML(me)}</div><div class="grid">${gridHTML(me, 'me')}</div></div>`;
     const right = `<div class="right"><div class="coachbox">${SET.coach !== 'off' ? `<div class="coach"><span class="face">⛄</span><div class="tx">${coachText()}</div></div>` : ''}<div class="cb">${SET.coach !== 'off' ? btn('hint', '💡<span class="t"> Hint</span>', 'alt sm') : ''}${S.undo && S.undo.length && S.mode === 'solo' ? btn('undo', '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3.5 9H14a6 6 0 0 1 0 12H9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t"> Undo</span>', 'alt sm') : ''}</div></div>${m === 'desk' && SET.log ? `<div class="log">${logHTML()}</div>` : ''}</div>`;
     const opps = `<div class="opps ${ctrl && !S.expand ? 'shut' : ''}">${order.map(p => oppHTML(p, m)).join('')}</div>`;
     if (m === 'desk') h = S.side ? `${top}<div class="ctl">${left}${right}</div>${board}${opps}` : `${top}${opps}${left}${board}${right}`; else h = m === 'land' ? `${top}${opps}<div class="mid">${left}${right}</div>${board}` : `${top}${opps}${left}${board}${right}`;
   }
-  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${m === 'desk' && S.side ? 'side' : ''} ${m === 'desk' && S.slim ? 'slim' : ''} ${ctrl ? 'ctrl' : ''}">${h}</div>`;
+  $('app').innerHTML = `<div id="game" style="--t:-${Math.round(performance.now())}ms" class="${m} ${m === 'desk' && S.side ? 'side' : ''} ${m === 'desk' && S.slim ? 'slim' : ''} ${(m === 'port' || m === 'land') && V.n > 4 ? 'crowd' : ''} ${ctrl ? 'ctrl' : ''}">${h}</div>`;
   const sk = V.seq + step() + S.sel; if (Nav.on && myTurn() && !S.modal && S.sk !== sk) Nav.key = null; S.sk = sk;
   Scene.sync(); Nav.refresh();
 }
