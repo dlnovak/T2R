@@ -307,6 +307,13 @@ input.txt{width:100%;min-height:50px;border-radius:14px;padding:8px 14px;backgro
 @media(max-height:680px) and (max-aspect-ratio:1/1){.whero{width:min(50vw,23vh);margin-top:16px}.wa .av{--s:10.5vh}.wa+.wa .av,.wa:has(+.wa) .av{--s:8vh}.win,.wleft,.wright{gap:8px}.wtitle{font-size:min(14vw,8.5vh)}.wtitle.long{font-size:min(9vw,6.5vh)}.wpts b{font-size:6.6vh}.wpts{font-size:15px}.wribs{gap:6px}.wribs span{font-size:14px;padding:5px 11px}.wrow{gap:5px}.many .wp:has(.wbar){padding:1px 12px 1px 6px;font-size:14px}.many .wp:has(.wbar) .av{--s:20px}.many .wp b{font-size:17px}.win .row .btn{flex:1 1 0;padding:7px 8px;font-size:17px;min-width:0}}
 @media(max-height:420px) and (min-width:560px){.whero{width:min(28vw,42vh);margin-top:20px}.wpts b{font-size:36px}.wribs span{font-size:15px;padding:5px 13px}.wleft,.wright{gap:7px}}
 .tv .whero{width:min(40vh,30vw)}.tv .wa .av{--s:18vh}.tv .wa+.wa .av,.tv .wa:has(+.wa) .av{--s:13vh}.tv .wtitle{font-size:13vh}.tv .wtitle.long{font-size:9vh}.tv .win .row .btn{font-size:28px;min-height:64px}
+
+/* four opponents on a phone: avatar beside the name, so the stock count has room */
+.port .opp.five .nm{display:flex;align-items:center;gap:5px;margin-bottom:4px}.port .opp.five .nm span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.port .opp.five .hd{justify-content:center;gap:4px}
+@media(max-width:599px){.port .opp.five .nm .av{--s:19px}.port .opp.five .mini{--w:31px}.port .opp.five .sn{font-size:25px}.port .opp.five .chip{font-size:14px;height:23px}}
+@media(max-width:380px){.port .opp.five .mini{--w:25px;margin:3px}.port .opp.five .sn{font-size:21px}.port .opp.five .nm{font-size:11px}}
+@media(max-width:389px){.port .opp:not(.five):has(.av) .hd{gap:3px}.port .opp:not(.five):has(.av) .av{--s:22px}.port .opp:not(.five):has(.av) .mini{--w:28px;margin:3px}.port .opp:not(.five):has(.av) .sn{font-size:22px}}
+@media(max-width:340px){.port .opp:not(.five):has(.av) .av{--s:19px}.port .opp:not(.five):has(.av) .mini{--w:24px}.port .opp:not(.five):has(.av) .sn{font-size:20px}}
 </style></head><body>
 <div id="bg" aria-hidden="true"></div><div id="syms"></div><main id="app"></main><div id="fx" aria-hidden="true"></div>
 <div id="modal"><div id="sheet" role="dialog" aria-modal="true"></div></div><canvas id="conf" aria-hidden="true"></canvas><div id="toasts" role="status"></div>
@@ -3177,7 +3184,8 @@ function oppHTML(p, m) {
   const sc = V.opts.match === '500' ? ` <small>${P.score} pts</small>` : '';
   if (big && m === 'desk' && V.n > 4) return `<div class="opp tall ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd"><div class="nm" style="flex:1">${avHTML(P, `data-loc="hb${p}" data-av="${p}"`)}<div>${esc(P.name)}${tag}<br><small>${P.hn} in hand</small>${sc}</div></div><span class="mini">${stockHTML(p, false, true)}</span></div><div class="ds mini">${[0, 1, 2, 3].map(j => discHTML(p, j)).join('')}</div></div>`;
   if (big) return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="hd">${avHTML(P, `data-loc="hb${p}" data-av="${p}"`)}<div class="nm" style="flex:1">${esc(P.name)}${tag}<br><small>${P.hn} in hand</small>${sc}</div></div><div class="ds mini">${stockHTML(p, false, m === 'desk')}<span class="gap"></span>${[0, 1, 2, 3].map(j => discHTML(p, j)).join('')}</div></div>`;
-  return `<div class="opp ${cur ? 'cur' : ''}" style="--pc:${pc(p)}"><div class="nm">${esc(P.name)}${tag}</div><div class="hd">${V.n < 6 || m === 'land' ? avHTML(P, `data-loc="hb${p}" data-av="${p}"`) : ''}<span class="mini stk" data-loc="s${p}">${P.stock.top ? cardHTML(P.stock.top, 'own', `--gc:${pc(p)}`) : ''}</span><span class="sn" aria-label="cards left">${P.stock.n}</span></div><div class="chips ${V.n > 5 && m === 'port' ? 'sq' : ''}">${[0, 1, 2, 3].map(j => chipHTML(p, j)).join('')}</div></div>`;
+  const five = m === 'port' && V.n === 5, av = avHTML(P, `data-loc="hb${p}" data-av="${p}"`);
+  return `<div class="opp ${cur ? 'cur' : ''} ${five ? 'five' : ''}" style="--pc:${pc(p)}"><div class="nm">${five ? av : ''}<span>${esc(P.name)}${tag}</span></div><div class="hd">${!five && (V.n < 6 || m === 'land') ? av : ''}<span class="mini stk" data-loc="s${p}">${P.stock.top ? cardHTML(P.stock.top, 'own', `--gc:${pc(p)}`) : ''}</span><span class="sn" aria-label="cards left">${P.stock.n}</span></div><div class="chips ${V.n > 5 && m === 'port' ? 'sq' : ''}">${[0, 1, 2, 3].map(j => chipHTML(p, j)).join('')}</div></div>`;
 }
 function tableHTML() {
   const sc = selCard();
